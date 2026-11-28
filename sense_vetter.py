@@ -331,6 +331,23 @@ for group in senses_by_word.values():
     group.sort(key=order_key)
 orders_by_tag = {}
 
+# Function words (user 2026-11-28: vet them on their own): by the part of speech the English
+# gloss names (the WordClass codes are not reliable for this), plus every correlative
+# ("tabel:" moyte, moywatu, denmaner); the most frequent in the corpus first.
+_FUNCTION_POS_RE = re.compile(r"^\s*(pron|poss adj|poss pron|det|prep|conj|par|v\.aux|v\.cop)\b")
+
+
+def is_function_word(word):
+    entry = glosses.get(word, {})
+    if text(entry.get("WordClass")).startswith("tabel"):
+        return True
+    return any(_FUNCTION_POS_RE.match(segment) for segment in text(entry.get("TranslationEng")).split(";"))
+
+
+function_order = sorted((s for s in senses.values() if is_function_word(s["word"].lower())),
+                        key=lambda s: (-len(usages.get(s["word"].lower(), ())), order_key(s)))
+print(f"  Function words: {len({s['word'].lower() for s in function_order})} words, {len(function_order)} senses")
+
 # Countries (dexa), languages (basa) and the proper adjectives (su t) derived from them.
 COUNTRY_TAGS = {"dexa": "country", "basa": "language"}
 _COUNTRY_RE = re.compile(r"\b(country|nation|republic|kingdom|empire|emirate|principality|microstate|"
@@ -684,6 +701,8 @@ def matching(scope, query, include_vetted=False, tag=""):
         source = [senses[key] for key in relabel_order]
     elif scope == "countries":
         source = country_order
+    elif scope == "function":
+        source = function_order
     elif scope.startswith("pivot-"):
         source = pivot_senses(query, scope[len("pivot-"):]) if query else []
     else:

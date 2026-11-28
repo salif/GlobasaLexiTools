@@ -2443,3 +2443,5 @@
 | 19:32 | gender filter for fem-/man- words in the extension builder (gender_filter.py; tags, eo pairs, slash pairs; split languages only); 12 tables narrowed over 7 words | gender_filter.py, Wiktionary extension builder.py | OK | ~25k |
 | 19:36 | gender filter gated on m/f pairs (>=2 languages, single words), common-gender kept, eo ge- dropped; femkuzin/mankuzin verified on the cousin table | gender_filter.py, Wiktionary extension builder.py | OK | ~15k |
 | 19:46 | single-word preference list (daysodar, lilsodar) in the extension builder: per lookup word, plain singles else multi-word (labelled fallback) | prefer_single_word.tsv, Wiktionary extension builder.py | OK | ~15k |
+| 20:45 | vetter view Function words (322 words, 1754 senses, by gloss PoS + tabel:, corpus frequency order) | sense_vetter.py, sense_vetter.html | OK | ~8k |
+| 21:45 | session wrap: function-word progress checked (171 scores/106 words since 21:00); next steps saved to memory project_function_word_vetting | memory | OK | ~3k |

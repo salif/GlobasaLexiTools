@@ -82,6 +82,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0.75rem 1rem 40vh; }
     <option value="unmarked">Words with no sense marked yet (per part of speech)</option>
     <option value="unsure">Senses marked unsure or undecided</option>
     <option value="queue">Queue: French words Le Petit Prince lacks</option>
+    <option value="align">Aligned translations: senses the parallel texts support (most supported first)</option>
     <option value="relabel">Relabel: words left with no sense (Wiktionary label changed)</option>
     <option value="countries">Countries, languages and their adjectives (A accepts the proposal)</option>
     <option value="function">Function words: pronouns, determiners, prepositions, conjunctions, particles (most frequent first)</option>
@@ -151,6 +152,15 @@ function cardHtml(r, i) {
       <span class="small">×${esc(e.freq)} in the text · pivots point here in ${esc(e.support)} · ${esc(e.flag)}${e.unit_status ? ` · ${esc(e.unit_status)}` : ""}</span>
       <br><span class="small">en: ${esc(e.en)} &nbsp; zh: ${esc(e.zh)}</span>
       ${e.ex_fr ? `<br>${esc(e.ex_fr)}<br><span class="en">${esc(e.ex_en)}</span><br><span class="en">${esc(e.ex_zh)}</span>` : ""}</div>`).join("");
+  // Evidence from the aligned parallel texts (sense_vetter.py ALIGN_QUEUE_FILE): per language the
+  // aligned word this sense's translation table lists; "only this sense" = distinctive.
+  const as = r.aligned_summary;
+  const aligned = as ? `<div class="usage"><b>aligned translations</b>
+      <span class="small">only this sense: ${as.distinct_families} language families, ${as.distinct_occurrences}× ·
+      all matches: ${as.families} families, ${as.occurrences}×</span>
+      ${r.aligned.map(e => `<br><span class="${e.distinctive ? "hit" : "small"}">${esc(e.lang)}: ${esc(e.matched)}</span>
+        <span class="small">×${esc(e.count)}${e.distinctive ? " · only this sense" : " · shared"}</span>
+        <br><span class="small">${esc(e.ex_glb)}</span><br><span class="en">${esc(e.ex_tgt)}</span>`).join("")}</div>` : "";
   const usages = r.usages.map(u => `<div class="usage">${markWord(u.glb, r.word)}${u.en ? `<br><span class="en">${esc(u.en)}</span>` : ""}</div>`).join("");
   return `<div class="card ${done[r.id] || ""}" id="c${i}" data-i="${i}">
     <div>
@@ -161,6 +171,7 @@ function cardHtml(r, i) {
       <div class="small gloss">${translations}</div>
       <div class="chips">${r.why.map(w => `<span class="chip ${w[0]}">${esc(w[1])}</span>`).join("")}</div>
       ${queue}
+      ${aligned}
       ${r.other_count ? `<button class="peek-toggle" data-peek="${i}" title="Compare with this word's other senses (P)">Other senses (${r.other_count})</button>` : ""}
     </div>
     <div>

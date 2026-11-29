@@ -28,6 +28,15 @@ parallel_lexsel/vetting_queue.py writes) in the queue's order, each with its evi
 French word of Le Petit Prince it would give the qgb-fra pair, how often the text needs it, and
 what the English and Chinese translations aligned to it.
 
+The view "Aligned translations" lists the senses of wordlist_align/sense_queue.py
+(SV_ALIGN_QUEUE): Wiktionary senses of Globasa words and multi-word expressions that the
+aligned parallel texts (Pepper & Carrot, the UDHR, and the whole TMX for Spanish and
+Esperanto) support with distinctive evidence, i.e. a translation that only this sense of the
+word lists (Swahili haki, Esperanto rajto: "legal entitlement", not "right side"). Words come
+in order of their best-supported sense; each card shows the languages, the aligned words and
+an example pair. Positive evidence only: nothing is scored for you, and a sense missing from
+the view is not thereby rejected.
+
 The view "Relabel" lists the vetted senses the Menalari extension could not find any more
 (menalariExtension_unmatched.tsv, SV_RELABEL) of words left with no sense at all: after a dump
 refresh Wiktionary had reworded or replaced their table labels. Words that still have a matched
@@ -93,6 +102,10 @@ PORT = int(os.environ.get("SV_PORT", 8090))
 QUEUE_FILE = os.environ.get("SV_QUEUE", os.path.join("parallel_lexsel_cache", "lpp", "fra_glb",
                                                      "vetting_queue.tsv"))
 QUEUE_EVIDENCE = 3  # French words shown per queued sense
+# Senses the aligned parallel texts support (wordlist_align/sense_queue.py), the view "align".
+ALIGN_QUEUE_FILE = os.environ.get("SV_ALIGN_QUEUE", os.path.join("wordlist_align_cache",
+                                                                 "sense_queue.tsv"))
+ALIGN_EVIDENCE = 8  # languages shown per aligned sense
 # Vetted senses the extension builder could not find in the current dump (its report).
 RELABEL_FILE = os.environ.get("SV_RELABEL", "menalariExtension_unmatched.tsv")
 EXTENSION_FILE = "menalariExtension.tsv"
@@ -261,6 +274,33 @@ def load_queue():
 
 
 queue_order, queue_evidence = load_queue()
+
+
+def load_align_queue():
+    """Senses of wordlist_align/sense_queue.py in its order (words by their best-supported
+    sense), each with its summary (distinctive language families and occurrences, then all)
+    and one evidence entry per language: the aligned word the sense's translation table
+    lists, whether only this sense lists it (distinctive), and an example pair."""
+    order, evidence, summary = [], collections.defaultdict(list), {}
+    if not os.path.exists(ALIGN_QUEUE_FILE):
+        return order, evidence, summary
+    with open(ALIGN_QUEUE_FILE, encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            if row["id"] not in summary:
+                order.append(row["id"])
+                summary[row["id"]] = {k: int(row[k]) for k in (
+                    "distinct_families", "distinct_occurrences", "families", "occurrences")}
+            evidence[row["id"]].append({
+                "lang": row["lang"], "family": row["family"], "distinctive": row["distinctive"] == "yes",
+                "matched": row["matched"], "count": row["count"],
+                "ex_glb": row["example_glb"], "ex_tgt": row["example_tgt"]})
+    missing = [key for key in order if key not in senses]
+    print(f"  Aligned translations {ALIGN_QUEUE_FILE}: {len(order)} senses"
+          + (f" ({len(missing)} not among this sheet's senses, left out)" if missing else ""))
+    return [key for key in order if key in senses], evidence, summary
+
+
+align_order, align_evidence, align_summary = load_align_queue()
 
 
 def words_with_senses():
@@ -644,6 +684,8 @@ def card(sense):
         "proposal": proposal(sense),
         "queue": (queue_evidence.get(sense["id"], [])[:QUEUE_EVIDENCE]
                   + relabel_evidence.get(sense["id"], [])),
+        "aligned": align_evidence.get(sense["id"], [])[:ALIGN_EVIDENCE],
+        "aligned_summary": align_summary.get(sense["id"]),
     }
 
 
@@ -697,6 +739,8 @@ def matching(scope, query, include_vetted=False, tag=""):
     query = query.strip().lower()
     if scope == "queue":
         source = [senses[key] for key in queue_order]
+    elif scope == "align":
+        source = [senses[key] for key in align_order]
     elif scope == "relabel":
         source = [senses[key] for key in relabel_order]
     elif scope == "countries":

@@ -3,7 +3,7 @@
 #     NOTE="wider vowel box" make -C print_script    the same, with a note shown on the review page
 #     make -C print_script free               the older search with free (minor-gated) reductions
 #     make -C print_script test               Rust vs Python search tests
-#     make -C print_script rust               rebuild the Rust search (your shell: needs cargo)
+#     make -C print_script rust               rebuild the Rust search (cargo, or the shared toolchain)
 # Each stage reruns only when its inputs are newer (code, settings in the scripts, data).
 PY      := ../venv/bin/python
 ROOT    := ..
@@ -43,7 +43,7 @@ test:
 	cd $(ROOT) && venv/bin/python -m pytest tests/test_globasa_fast.py -q -k "slot or strict"
 
 rust:
-	cd $(ROOT) && ./setup.sh --fast
+	cd $(ROOT) && rust/build_fast.sh
 
 clean-cache:
 	rm -rf cache

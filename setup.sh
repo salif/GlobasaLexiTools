@@ -65,14 +65,10 @@ if [ "$FAST" = 1 ]; then
     # Rust versions of the hot loops (word alignment, edition diffs, dependency-tree decoding),
     # identical results; tests/test_globasa_fast.py compares them with the Python originals
     echo "== Rust extension (rust/globasa_fast)"
-    if command -v cargo >/dev/null 2>&1; then
-        venv/bin/python -m pip install --quiet -r requirements-fast.txt
-        # always into the repo venv, also from a conda shell (maturin refuses VIRTUAL_ENV + CONDA_PREFIX)
-        env -u CONDA_PREFIX VIRTUAL_ENV="$PWD/venv" venv/bin/maturin develop --release -m rust/globasa_fast/Cargo.toml
-        venv/bin/python -c "import globasa_fast" && echo "globasa_fast installed"
-    else
-        echo "cargo not found, so the Rust extension was not built (everything runs without it,"
-        echo "only slower). Install Rust from https://rustup.rs, then run ./setup.sh --fast again."
+    # cargo from PATH, else the shared toolchain next to the repo (rust/shared_toolchain.sh)
+    if ! rust/build_fast.sh; then
+        echo "The Rust extension was not built (everything runs without it, only slower). Install Rust"
+        echo "from https://rustup.rs, or rust/shared_toolchain.sh install, then run ./setup.sh --fast again."
     fi
 fi
 

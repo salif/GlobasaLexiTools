@@ -77,15 +77,15 @@ These are recorded in `.wolf/cerebrum.md` (2026-11-29 entries). In short:
 
 ## Rebuilding Rust
 
-My shell cannot see your Rust toolchain, so rebuild in yours:
-
 ```
-. "$HOME/.cargo/env"
 make -C print_script rust
 make -C print_script test
 ```
 
-`setup.sh` builds into the repo venv even from a conda shell.
+`rust/build_fast.sh` uses `cargo` from PATH if there is one (rustup). Otherwise it uses a shared
+toolchain in `../.rust`, next to the repo, which `rust/shared_toolchain.sh install` sets up without
+root from the distribution's `rustc-1.84` packages. That is what lets Claude's sandboxed shell,
+which cannot see `~/.cargo`, rebuild on its own. It builds into the repo venv, from a conda shell too.
 
 ## Known open points
 

@@ -70,3 +70,7 @@ wordlist_align_cache/
 
 # print-script observer tables (rebuilt by print_script/glyph_pool.py)
 print_script/cache/
+# print-script run history and review page (print_script/snapshot.py)
+print_script/out/history/
+print_script/out/review.html
+print_script/out/.snapshot

@@ -1,0 +1,92 @@
+# Globasa print script
+
+An optimiser for a compact, phonemic block script for Globasa. It turns corpus statistics and a model of
+early vision into glyph choices, then renders a Doxo passage so you can judge the result by eye.
+
+## Running it
+
+From the repo root:
+
+```
+NOTE="what you changed" make -C print_script
+```
+
+This reruns only the stages whose inputs changed, renders `out/key.png` and `out/sample.png`, and saves the
+run in `out/history/<time>/`. Open `print_script/out/review.html` in a browser to compare every run,
+newest first, with its note, rules, cost and images.
+
+| Command | What it does |
+|---|---|
+| `make -C print_script` | Full pipeline: statistics → pool and observer → search → render → snapshot |
+| `make -C print_script free` | The older search, where reduced forms are chosen freely (minor-gated) instead of by rule |
+| `make -C print_script test` | Rust vs Python search tests |
+| `make -C print_script rust` | Rebuild the Rust search (in your own shell, with cargo on PATH) |
+| `make -C print_script clean-cache` | Delete the observer tables (about 1 GB); the next run rebuilds them |
+
+Typical times on the CPU: observer tables about 2–4 min (only when `glyph_pool.py` or `topo.py` change),
+search about 2–4 min (all rule combinations, Rust), render and snapshot a few seconds. Without the Rust
+module the search falls back to Python, roughly 10× slower, and labels the run as a fallback.
+
+## Pipeline
+
+| Stage | Script | Output |
+|---|---|---|
+| Block grammar and morpheme segmentation | `blockgram.py` (imported) | — |
+| Corpus statistics | `block_stats.py` | `out/block_stats.json`: slot rates, per-slot misreading %, boundary rates |
+| Glyph pool and observer | `glyph_pool.py` (+ `topo.py`) | `cache/`: pool, complexity, blob and small flags, distance tables upright and rotated |
+| Search | `assign_rules.py` (+ `problem.py`, `search.py`, Rust `globasa_fast.anneal_slot`) | `out/assignment.json`, `out/rule_combinations.json` |
+| Render | `render_sample.py` | `out/sample.png`, `out/key.png` |
+| Snapshot | `snapshot.py` | `out/history/<time>/`, `out/review.html` |
+
+## Settings worth changing
+
+Settings are constants at the top of each script, as elsewhere in the repo.
+
+| Where | Setting | Effect |
+|---|---|---|
+| `glyph_pool.py` `PARAMS` | `boxes` | Slot layout inside a block (onset, medial, vowel, final, half) |
+| | `pen`, `px` | Stroke width and render resolution |
+| | `max_strokes`, `sweeps`, `max_curved_in_3` | What candidate glyphs look like: stroke count, arc types, curves in 3-stroke shapes |
+| | `min_extent`, `small_max_strokes` | Full glyphs must span their slot; small marks and dots (vowels and reduced forms only) |
+| | `min_counter_pens` | How open a loop must stay (bans ink-filled lenses) |
+| | `cycles_per_block`, `orientations` | The Gabor observer |
+| `problem.py` | `CONFUSION`, `TIE`, `FLOOR` | Weight of look-alikes against simplicity; tie-breaker (writing time); baseline risk for every pair |
+| | `STRICT_PCT`, `STRICT_TAU` | Hard constraint: pairs with misreading ≥ `STRICT_PCT` % must be ≥ `STRICT_TAU`·τ apart (upright and rotated) |
+| | `HARD_TAU`, `TAU_FACTOR` | Glyph pairs too alike to coexist at all; distance scale of the penalty |
+| | `RESTARTS`, `STEPS`, `T0`, `T1` | Search effort and annealing schedule |
+| `assign_rules.py` | `RULES`, `EXCEPTION` | Reduction rules tried per position; cost of a letter the rule can't reduce |
+| `render_sample.py` | `MARKS` | The filled punctuation marks and compound separator |
+| | `HAIRLINE`, `WORD_SPACE`, `BLOCK_GAP`, `MARGIN` | Spacing: affix and root boundaries, words, blocks, lines |
+| | `SOURCE`, `SENTENCES`, `LINE_BLOCKS` | Which passage to render, and the line width |
+
+Changing `glyph_pool.py` (settings or code) rebuilds the observer tables. Changing `problem.py`,
+`search.py` or `assign_rules.py` reruns only the search. Changing `render_sample.py` rerenders only.
+
+## Design decisions behind it
+
+These are recorded in `.wolf/cerebrum.md` (2026-11-29 entries). In short:
+- **Blocks:** first consonant + r/l/y/w mark + vowel + final (*n l r m s y w*). Diphthongs are a vowel plus final *y/w*. Rare finals go in half blocks.
+- **Morpheme boundaries:** blocks are cut at them. Affix and root boundaries get a hairline gap; Latin-hyphenated compounds get the separator mark.
+- **Reading order:** rongorongo boustrophedon, with whole lines and blocks turned 180°.
+- **Reduced forms** (mark, final, half block) follow from the first-consonant form by one rule per position, like human simplification. They may only remove or collapse features.
+- **Hard constraints, not weights,** wherever a requirement is absolute: distinct glyphs, risky pairs kept apart, open loops, the reduction rules.
+- **Punctuation and the separator** are a different visual language: solid filled marks.
+
+## Rebuilding Rust
+
+My shell cannot see your Rust toolchain, so rebuild in yours:
+
+```
+. "$HOME/.cargo/env"
+make -C print_script rust
+make -C print_script test
+```
+
+`setup.sh` builds into the repo venv even from a conda shell.
+
+## Known open points
+
+- **Writing order** for `keep_start` and `collapse` is estimated top-left first (marked as a fallback). A pen-path generator would make it real.
+- **Blocks are top-heavy**, so rotated lines look paired.
+- **More human-like letters:** non-accidental-property penalties, Omniglot stroke statistics and an alphabet-coherence term.
+- **A Lagrangian budget** for total misreading risk (bisection on `CONFUSION`).

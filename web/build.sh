@@ -9,6 +9,7 @@
 #             TAGGER_EXPORT / PARSER_EXPORT, default on Warehouse2)
 #   coref/en/ the LitBank mode's coreference model, only if exported
 #             (tagger/export_litbank_coref.py; COREF_EXPORT, default on Warehouse2)
+#   mecab/ipadic-utf8/  MeCab's dictionary for jpn->qgb, gzipped (MECAB_DIC)
 #   src/ py/  the pipeline runner;  index.html, worker.js      (site/)
 #
 #   web/build.sh            everything
@@ -52,6 +53,36 @@ if [ -f "$COREF_EXPORT/coref.json" ]; then
 else
   echo "no LitBank export in $COREF_EXPORT: the page is built without the LitBank mode" >&2
 fi
+# MeCab's IPAdic for jpn->qgb (src/mecab.mjs), gzipped: the installed mecab-ipadic-utf8 files
+# unchanged (the dictionary native tokenize.py uses), with the upstream COPYING and mecab.json
+# (raw sizes and sha256). Hosted on Hugging Face once models.json pins a revision.
+MECAB_DIC="${MECAB_DIC:-/var/lib/mecab/dic/ipadic-utf8}"
+MECAB_SRC="${WASM_WORK:-/media/paleos/Warehouse2/Language/Claude/wasm}/src/mecab"
+if [ -f "$MECAB_DIC/sys.dic" ]; then
+  "$PY" - "$MECAB_DIC" "$MECAB_SRC/mecab-ipadic/COPYING" "$HERE/dist/mecab/ipadic-utf8" <<'PY'
+import gzip, hashlib, json, os, shutil, sys
+dic, copying, out = sys.argv[1:4]
+shutil.rmtree(out, ignore_errors=True)
+os.makedirs(out)
+files = []
+for name in ["char.bin", "dicrc", "matrix.bin", "sys.dic", "unk.dic"]:
+    with open(os.path.join(dic, name), "rb") as f:
+        raw = f.read()
+    with open(os.path.join(out, name + ".gz"), "wb") as f:
+        f.write(gzip.compress(raw, compresslevel=9, mtime=0))
+    files.append({"name": name, "url": name + ".gz", "size": len(raw),
+                  "gz_size": os.path.getsize(os.path.join(out, name + ".gz")),
+                  "sha256": hashlib.sha256(raw).hexdigest()})
+shutil.copyfile(copying, os.path.join(out, "COPYING"))
+json.dump({"dictionary": "mecab-ipadic 2.7.0-20070801, UTF-8 (Debian/Ubuntu mecab-ipadic-utf8 "
+                         "2.7.0-20070801+main-3, compiled files unchanged)",
+           "files": files}, open(os.path.join(out, "mecab.json"), "w"), indent=1)
+print(f"mecab/ipadic-utf8: {sum(f['gz_size'] for f in files) / 1e6:.1f} MB gzipped")
+PY
+else
+  echo "no MeCab dictionary at $MECAB_DIC: jpn->qgb will not load (apt install mecab-ipadic-utf8)" >&2
+fi
+
 cp "$HERE/src/"*.mjs "$HERE/dist/src/"
 cp "$HERE/py/runner.py" "$HERE/dist/py/"
 cp "$HERE/site/index.html" "$HERE/site/worker.js" "$HERE/models.json" "$HERE/dist/"

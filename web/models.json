@@ -7,5 +7,9 @@
   "coref/en": {
     "repo": "Paleos/globasa-translator-litbank-coref",
     "revision": "743d46a0e1bf28370ee8a0a43d9ad0be5cb3bcf0"
+  },
+  "mecab/ipadic-utf8": {
+    "repo": "Paleos/mecab-ipadic-utf8",
+    "revision": null
   }
 }

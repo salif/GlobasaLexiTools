@@ -158,7 +158,9 @@ worker.onmessage = (e) => {
   if (d.type === "status") status(d.text);
   else if (d.type === "ready") {
     modes = d.modes;
-    $("mode").replaceChildren(...modes.map((m) => new Option(`${m.label}  (${(m.bytes / 1e6).toFixed(1)} MB)`, m.mode)));
+    const extra = (m) => (m.needs || []).includes("mecab") && d.mecabBytes
+      ? ` + ${(d.mecabBytes / 1e6).toFixed(0)} MB dictionary` : "";
+    $("mode").replaceChildren(...modes.map((m) => new Option(`${m.label}  (${(m.bytes / 1e6).toFixed(1)} MB${extra(m)})`, m.mode)));
     const last = recall("mode");
     if (last && modes.some((m) => m.mode === last)) $("mode").value = last;
     $("mode").disabled = false; $("go").disabled = false;

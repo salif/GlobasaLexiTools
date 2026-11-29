@@ -15,6 +15,8 @@
 //                        to update web/wasm/icu_items.txt
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { Mecab } from "../src/mecab.mjs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,7 +34,9 @@ const SETVAR = process.env.PARITY_SETVAR || "";
 const NATIVE_KB = Math.round(Number(process.env.PARITY_NATIVE_GB || 4) * 1024 * 1024);
 // every native pipeline runs under ulimit -v, so a blow-up (rtx-proc) fails, never swaps
 const capped = (cmd) => `ulimit -v ${NATIVE_KB}; ${cmd}`;
-const NEURAL_OFF = { QGB_NEURAL: "0", ENG_QGB_NEURAL: "0", FRA_QGB_NEURAL: "0" };
+// the native side gets the same neural switches the page sets: those of the mode's steps
+// (build_modes.py "neural"); a step without one (qgb-neural.py jpn focus) runs natively too
+const neuralOff = (m) => Object.fromEntries((m.neural || []).map((k) => [k, "0"]));
 
 const index = JSON.parse(readFileSync(path.join(dist, "pairs", "index.json"), "utf8"));
 const only = process.argv.slice(2);
@@ -53,6 +57,17 @@ function sample(m) {
       }
     }
   }
+  // no gold cache (jpn): the source column of the pair's own test/*-gold.tsv
+  const pairTest = path.join(repo, "GlobasaTranslation", `apertium-qgb-${lang}`, "test");
+  if (!lines.length && m.src !== "qgb" && existsSync(pairTest)) {
+    for (const f of readdirSync(pairTest).filter((f) => f.startsWith(`${m.src}-`) && f.endsWith("-gold.tsv")).sort()) {
+      for (const line of readFileSync(path.join(pairTest, f), "utf8").split("\n")) {
+        if (!line || line.startsWith("#")) continue;
+        const cell = (line.split("\t")[0] || "").trim();
+        if (cell && !lines.includes(cell)) lines.push(cell);
+      }
+    }
+  }
   // spread over the files rather than the first N lines of one
   const step = Math.max(1, Math.floor(lines.length / N));
   return lines.filter((_, i) => i % step === 0).slice(0, N);
@@ -67,7 +82,7 @@ function nativeRun(m, text) {
   writeFileSync(inFile, text + "\n");
   const out = execFileSync("bash", ["-c", capped(`apertium -d '${pairDir}' ${m.mode} '${inFile}'`)], {
     encoding: "utf8", maxBuffer: 1 << 28,
-    env: { ...process.env, ...NEURAL_OFF, AP_SETVAR: SETVAR }, stdio: ["pipe", "pipe", "pipe"],
+    env: { ...process.env, ...neuralOff(m), AP_SETVAR: SETVAR }, stdio: ["pipe", "pipe", "pipe"],
   });
   return out.trim();
 }
@@ -80,7 +95,7 @@ async function firstDivergence(m, manifest, line) {
     const step = manifest.steps[i];
     if (step.tool === "apertium-retxt") stream = stream.replace(/\[<STREAMCMD:[^\]]*>\]/g, "");
     const nat = execFileSync("bash", ["-c", capped(step.cmd)], { input: stream, encoding: "utf8",
-      env: { ...process.env, ...NEURAL_OFF, AP_SETVAR: SETVAR }, stdio: ["pipe", "pipe", "pipe"] });
+      env: { ...process.env, ...neuralOff(m), AP_SETVAR: SETVAR }, stdio: ["pipe", "pipe", "pipe"] });
     t.modes.set("__step", { ...manifest, mode: "__step", steps: [step] });
     let w;
     try { w = (await t.translate("__step", stream.replace(/\n$/, ""), "")).output; } catch (e) { w = "ERROR " + e.message; }
@@ -117,9 +132,19 @@ if (process.env.ICU_FULL) {
   setIcuData(items, (name) => opened.add(name));
 }
 
+// MeCab for the modes that need it (jpn->qgb), from the bundle's gzipped dictionary
+async function mecab() {
+  const dir = path.join(dist, "mecab", "ipadic-utf8");
+  const meta = JSON.parse(readFileSync(path.join(dir, "mecab.json"), "utf8"));
+  const files = Object.fromEntries(meta.files.map((f) => [f.name, gunzipSync(readFileSync(path.join(dir, f.url)))]));
+  const create = (await import(path.join(dist, "wasm", "mecab.mjs"))).default;
+  return Mecab.create(create, files, readFileSync(path.join(dist, "wasm", "mecab.wasm")));
+}
+
 let failed = 0;
 for (const m of modes) {
   const manifest = JSON.parse(readFileSync(path.join(dist, "pairs", `${m.mode}.json`), "utf8"));
+  if ((manifest.needs || []).includes("mecab") && !t.mecab) t.setMecab(await mecab());
   await t.loadMode(manifest, async (f) => readFileSync(path.join(dist, "pairs", f.url)));
   const lines = sample(m);
   if (!lines.length) { console.log(`skip ${m.mode}: no sample text`); continue; }

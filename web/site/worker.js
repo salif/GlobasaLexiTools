@@ -5,6 +5,7 @@
 import { Translator } from "./src/pipeline.mjs";
 import { EnglishTagger } from "./src/tagger.mjs";
 import { LitBankCoref, PROFILES } from "./src/coref.mjs";
+import { Mecab } from "./src/mecab.mjs";
 import { loadPyodide } from "./pyodide/pyodide.mjs";
 
 let index = null;
@@ -63,7 +64,13 @@ async function init() {
     const r = await fetch(new URL("coref.json", modelBase("coref/en")).href, { cache: "no-cache" });
     if (r.ok) litbankBytes = Object.values((await r.json()).models).flat().reduce((n, p) => n + p.size, 0);
   } catch { litbankBytes = 0; }
-  post("ready", { modes: index.modes, excluded: index.excluded, version: index.version, litbankBytes });
+  // MeCab's dictionary for jpn->qgb: its size for the mode list (loaded only with such a mode)
+  let mecabBytes = 0;
+  try {
+    const r = await fetch(new URL("mecab.json", modelBase("mecab/ipadic-utf8")).href, { cache: "no-cache" });
+    if (r.ok) mecabBytes = (await r.json()).files.reduce((n, f) => n + f.gz_size, 0);
+  } catch { mecabBytes = 0; }
+  post("ready", { modes: index.modes, excluded: index.excluded, version: index.version, litbankBytes, mecabBytes });
 }
 
 // Browser models that stand in for a pair's NLP service (build_modes.py BROWSER_NLP),
@@ -108,6 +115,37 @@ async function setLitbank(on, profile) {
   tagger.setCoref(m);
 }
 
+// MeCab (src/mecab.mjs) and its IPAdic, for modes whose manifest needs it (jpn->qgb): loaded
+// once, the files gzipped (cached like the pair files) and unpacked here.
+let mecabLoading = null;
+async function gunzip(gz) {
+  const stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function loadMecab() {
+  if (!mecabLoading) {
+    mecabLoading = (async () => {
+      post("status", { text: "Loading the Japanese dictionary (MeCab IPAdic)…" });
+      const base = modelBase("mecab/ipadic-utf8");
+      const meta = await (await fetch(new URL("mecab.json", base).href, { cache: "no-cache" })).json();
+      const total = meta.files.reduce((n, f) => n + f.gz_size, 0);
+      let done = 0;
+      const files = {};
+      await Promise.all(meta.files.map(async (f) => {
+        const gz = await bytes(new URL(f.url, base).href);
+        done += f.gz_size;
+        post("progress", { mode: "Japanese dictionary", done, total });
+        files[f.name] = await gunzip(gz);
+      }));
+      const create = (await import(new URL("wasm/mecab.mjs", self.location.href).href)).default;
+      const m = await Mecab.create(create, files, await bytes("wasm/mecab.wasm"));
+      translator.setMecab(m);
+      return m;
+    })().catch((err) => { mecabLoading = null; throw err; });
+  }
+  return mecabLoading;
+}
+
 async function load(mode) {
   if (translator.modes.has(mode)) return post("loaded", { mode });
   const manifest = await (await fetch(`pairs/${mode}.json`)).json();
@@ -118,6 +156,7 @@ async function load(mode) {
     }
     await nlpLoading[lang];
   }
+  if ((manifest.needs || []).includes("mecab")) await loadMecab();
   await translator.loadMode(manifest, (f) => bytes(`pairs/${f.url}`),
     (done, total) => post("progress", { mode, done, total }));
   post("loaded", { mode });

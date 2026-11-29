@@ -31,9 +31,15 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 from apertium_common import APERTIUM_ROOT  # noqa: E402
 
-PAIRS = ["qgb-eng", "qgb-fra", "qgb-spa", "qgb-epo", "qgb-deu", "qgb-nld"]
-# Not in the browser yet: jpn (MeCab front end), grc (treebank corpus pipelines).
-EXCLUDED = {"qgb-jpn": "needs MeCab in the browser", "qgb-grc": "corpus pipelines, not text"}
+PAIRS = ["qgb-eng", "qgb-fra", "qgb-spa", "qgb-epo", "qgb-deu", "qgb-nld", "qgb-jpn"]
+# Not in the browser: grc (treebank corpus pipelines); qgb->jpn is empty by choice (no Japanese
+# lexicon yet), so only jpn->qgb of qgb-jpn is built.
+EXCLUDED = {"qgb-grc": "corpus pipelines, not text",
+            "Globasa → Japanese": "no Japanese lexicon yet; Japanese → Globasa only"}
+SKIP_MODES = {"qgb-jpn": lambda src, tgt: src == "qgb"}
+# sed steps run as web/py/sed.py (a GNU sed subset) in Pyodide, at /web/sed.py
+SED = os.path.join(HERE, "py", "sed.py")
+EXTRA_FILES = {SED: "/web/sed.py"}
 OUT = os.path.join(HERE, "dist", "pairs")
 TOOLS = {"lt-proc", "cg-proc", "apertium-tagger", "apertium-pretransfer", "lrx-proc",
          "lsx-proc", "apertium-anaphora", "rtx-proc", "apertium-destxt", "apertium-retxt",
@@ -42,7 +48,7 @@ TOOLS = {"lt-proc", "cg-proc", "apertium-tagger", "apertium-pretransfer", "lrx-p
 SYSTEM_FILES = {"/usr/share/apertium/nfcn.nrm": "/icu/nfcn.nrm"}
 DATA_EXT = (".py", ".tsv", ".json", ".lst")
 LANG_NAMES = {"qgb": "Globasa", "eng": "English", "deu": "German", "fra": "French",
-              "nld": "Dutch", "spa": "Spanish", "epo": "Esperanto"}
+              "nld": "Dutch", "spa": "Spanish", "epo": "Esperanto", "jpn": "Japanese"}
 # Same as the Word Viewer's translation aide: choice = one option at a time.
 PREF_KINDS = {"eng_variety": "choice"}
 
@@ -52,6 +58,11 @@ PREF_KINDS = {"eng_variety": "choice"}
 NEURAL = {"qgb-neural.py": ("QGB_NEURAL", {"parse", "coref", "focus"}),
           "eng-qgb-neural.py": ("ENG_QGB_NEURAL", None),
           "fra-qgb-neural.py": ("FRA_QGB_NEURAL", None)}
+# ... except for these languages: qgb-neural.py jpn builds its analysis from the stream itself
+# (glb-neural-jpn.py plugin, no service), so its focus stage runs as it is.
+NO_SERVICE = {("qgb-neural.py", "jpn")}
+# a Python step importing MeCab (tokenize.py of jpn->qgb): the page loads src/mecab.mjs first
+MECAB_RE = re.compile(r"^\s*import MeCab\b", re.M)
 
 # Steps whose service the page can stand in for with a model of its own (src/tagger.mjs), keyed
 # by the step's script and arguments: the step's client is pointed at http://browser-nlp
@@ -90,7 +101,9 @@ JOIN_RE = re.compile(r'os\.path\.join\(\s*(?:HERE|_HERE)\s*,\s*"\.\."\s*,\s*"([^
 
 
 def virtual(path):
-    """Absolute pair path -> /p/<dir>/<file>."""
+    """Absolute pair path -> /p/<dir>/<file> (or the EXTRA_FILES path)."""
+    if path in EXTRA_FILES:
+        return EXTRA_FILES[path]
     rel = os.path.relpath(path, APERTIUM_ROOT)
     if rel.startswith(".."):
         raise ValueError(f"outside {APERTIUM_ROOT}: {path}")
@@ -143,8 +156,14 @@ def script_refs(script, d):
     return refs
 
 
+def url_path(v):
+    """virtual path -> path under pairs/files/ (/p/a/b -> a/b, /web/sed.py -> _web/sed.py)"""
+    return v[len("/p/"):] if v.startswith("/p/") else "_" + v.lstrip("/")
+
+
 def build_mode(pair, d, name):
     steps, files = [], set(dir_data(d))
+    needs = set()
     mode = subprocess.run(["apertium-wblank-mode", os.path.join(d, "modes", name + ".mode")],
                           capture_output=True, text=True, check=True).stdout.strip()
     # $1 = -g (generator), $2 = "" (tagger option), as the apertium command passes them
@@ -165,7 +184,9 @@ def build_mode(pair, d, name):
                     args.append(a)
             step = {"py": virtual(script), "args": args, "cmd": cmd}
             base = os.path.basename(script)
-            if base in NEURAL:
+            if MECAB_RE.search(open(script, encoding="utf-8").read()):
+                needs.add("mecab")
+            if base in NEURAL and (base, argv[1] if len(argv) > 1 else "") not in NO_SERVICE:
                 env, stages = NEURAL[base]
                 stage = argv[-1] if len(argv) > 1 else ""
                 if stages is None or stage in stages:
@@ -184,12 +205,22 @@ def build_mode(pair, d, name):
                 else:
                     args.append(a)
             steps.append({"tool": argv[0], "args": args, "cmd": cmd})   # cmd: native, for tests
+        elif argv[0] == "sed":
+            files.add(SED)
+            args = []
+            for a in argv[1:]:           # sed -E -f <pair>/apertium-qgb-jpn.jpn-qgb.case.sed
+                if a.startswith("/"):
+                    files.add(a)
+                    args.append(virtual(a))
+                else:
+                    args.append(a)
+            steps.append({"py": EXTRA_FILES[SED], "args": args, "cmd": cmd})
         else:
             raise ValueError(f"{name}: unsupported step {argv[0]!r}")
     missing = sorted(f for f in files if not os.path.exists(f))
     if missing:
         raise FileNotFoundError(f"{name}: missing {missing[0]}")
-    return steps, files
+    return steps, files, sorted(needs)
 
 
 def main():
@@ -205,9 +236,11 @@ def main():
             src, tgt, variant = mode_langs(name)
             if 'install="yes"' not in attrs or "qgb" not in (src, tgt):
                 continue
+            if pair in SKIP_MODES and SKIP_MODES[pair](src, tgt):
+                continue
             if not os.path.exists(os.path.join(d, "modes", name + ".mode")):
                 continue
-            steps, files = build_mode(pair, d, name)
+            steps, files, needs = build_mode(pair, d, name)
             text = open(os.path.join(d, "modes", name + ".mode"), encoding="utf-8").read()
             prefs = read_prefs(os.path.join(d, "prefs", name + ".xml"))
             if "qgb-story.py" in text and not any(p["id"] == "story" for p in prefs):
@@ -216,17 +249,17 @@ def main():
             entries = []
             for f in sorted(files):
                 v = virtual(f)
-                dst = os.path.join(OUT, "files", v[len("/p/"):])
+                dst = os.path.join(OUT, "files", url_path(v))
                 if v not in copied:
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     shutil.copyfile(f, dst)
                     copied.add(v)
-                entries.append({"path": v, "url": "files/" + v[len("/p/"):],
+                entries.append({"path": v, "url": "files/" + url_path(v),
                                 "size": os.path.getsize(f)})
             label = f"{LANG_NAMES.get(src, src)} → {LANG_NAMES.get(tgt, tgt)}"
             if variant:
                 label += f" ({variant})"
-            manifest = {"mode": name, "label": label, "src": src, "tgt": tgt,
+            manifest = {"mode": name, "label": label, "src": src, "tgt": tgt, "needs": needs,
                         "steps": steps, "files": entries}
             with open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8") as f:
                 json.dump(manifest, f, ensure_ascii=False, indent=1)
@@ -234,7 +267,7 @@ def main():
                           "neural": sorted({s["neural"] for s in steps if "neural" in s}),
                           # the page offers its LitBank mode (src/coref.mjs) for this direction
                           "litbank": any("note_coref" in s.get("browser_nlp", {}) for s in steps),
-                          "bytes": sum(e["size"] for e in entries)})
+                          "needs": needs, "bytes": sum(e["size"] for e in entries)})
     index.sort(key=lambda p: (p["mode"] not in ("eng-qgb", "qgb-eng"), p["label"]))
     # content hash of everything copied: the page's cache name, so a rebuild invalidates it
     h = hashlib.sha256()

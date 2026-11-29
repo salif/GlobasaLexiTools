@@ -398,6 +398,53 @@ def greedy(cands, order, w, h):
     T = np.array([tier(n) for n in names_of])
     cost = np.array([c[1] for c in cands])
     chosen = {}
+    # shared strokes (user): if two letters share a stroke, the other stroke of each must be distinct
+    # enough on its own; a one-stroke letter inside a two-stroke one leaves the added stroke to be distinct
+    # from nothing. Single-stroke images, blurred once per reader, compared like whole letters.
+    poly = {}
+    for c, nm in zip(cands, names_of):
+        for n, l in zip(nm, c[0][-len(nm):]):
+            poly.setdefault(n, l)
+    singles = list(poly)
+    s_index = {n: i for i, n in enumerate(singles)}
+    s_views = [views([poly[n]], w, h) for n in singles]
+    s_stacks = {}
+    for r in READERS:
+        A = np.stack([blurred(v[r]) for v in s_views]).astype(np.float32)
+        s_stacks[r] = (A, np.ascontiguousarray(A[:, ::-1, ::-1]))
+
+    def single_conf(j=None):
+        """(S,) confusion of every single stroke with stroke j (None = the blank)."""
+        out = np.zeros(len(singles))
+        for r in READERS:
+            A, Ar = s_stacks[r]
+            b, br = (A[j], Ar[j]) if j is not None else (np.zeros_like(A[0]), np.zeros_like(A[0]))
+            out = np.maximum(out, conf_against(A, Ar, b, br, NOISE_R[r]))
+        return out
+    blank_single = single_conf(None)
+    sets = [set(n) for n in names_of]
+
+    def shared_stroke_conf(k):
+        """(C,) residual confusion with the newly placed letter k for candidates sharing a stroke with it."""
+        out = np.zeros(C)
+        Nk = sets[k]
+        cache = {}
+        for c in range(C):
+            sh = sets[c] & Nk
+            if not sh or c == k:
+                continue
+            oc, ok_ = sets[c] - sh, Nk - sh
+            if len(oc) != 1:
+                continue                                                  # identical stroke sets: whole-letter test
+            jc = s_index[next(iter(oc))]
+            if not ok_:
+                out[c] = blank_single[jc]
+            elif len(ok_) == 1:
+                jk = s_index[next(iter(ok_))]
+                if jk not in cache:
+                    cache[jk] = single_conf(jk)
+                out[c] = cache[jk][jc]
+        return out
     for x in order:
         placed_single = {names_of[k][0] for k in chosen.values() if len(names_of[k]) == 1}
         share = np.array([0 if T[k] and len(names_of[k]) == 2 and placed_single & set(names_of[k]) else 1
@@ -417,7 +464,7 @@ def greedy(cands, order, w, h):
             print(f"    {x}: (fallback: no candidate distinct enough; closest)", flush=True)
         chosen[x] = pick
         used[pick] = True
-        worst = np.maximum(worst, conf_with(pick))
+        worst = np.maximum(worst, np.maximum(conf_with(pick), shared_stroke_conf(pick)))
     return {x: (cands[k], imgs[k]) for x, k in chosen.items()}, [x for x in order if x not in chosen]
 
 

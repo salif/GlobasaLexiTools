@@ -1,0 +1,16 @@
+# Contexts that keep "glb" in the glb -> qgb rename (rename_apertium_code.py): data, not the
+# Apertium code. One regular expression per line, or PATH_RE<TAB>CONTEXT_RE.
+# Column keys of user-edited lists (cast-list supplements, curated bidix lists, epo affix table)
+^["']glb["']:?$
+glb_(pos|lemma|class|marking)
+(curated/.*|_affixes)\.tsv$	^glb$
+# outside data files and the old system install keep their names
+data/Gen_1_glb\.tsv
+old-apertium-2024/share/apertium/apertium-glb
+# GlobasaLexiTools: data and UI names, the legacy pair, logs and data files
+glb-row
+apertium-glb-en([^a-z]|$)
+\.tmx$	.
+^\.wolf/(memory\.md|buglog\.json)$	.
+# submodules move with git mv (path), urls are set afterwards
+^\.gitmodules$	.

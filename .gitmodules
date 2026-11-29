@@ -8,22 +8,22 @@
 	path = giza-pp
 	url = https://github.com/moses-smt/giza-pp.git
 [submodule "GlobasaTranslation/apertium-glb"]
-	path = GlobasaTranslation/apertium-glb
-	url = https://github.com/Palaeos/apertium-glb.git
+	path = GlobasaTranslation/apertium-qgb
+	url = https://github.com/Palaeos/apertium-qgb.git
 	branch = master
 [submodule "GlobasaTranslation/apertium-glb-eng"]
-	path = GlobasaTranslation/apertium-glb-eng
-	url = https://github.com/Palaeos/apertium-glb-eng.git
+	path = GlobasaTranslation/apertium-qgb-eng
+	url = https://github.com/Palaeos/apertium-qgb-eng.git
 	branch = master
 [submodule "GlobasaTranslation/apertium-glb-fra"]
-	path = GlobasaTranslation/apertium-glb-fra
-	url = https://github.com/Palaeos/apertium-glb-fra.git
+	path = GlobasaTranslation/apertium-qgb-fra
+	url = https://github.com/Palaeos/apertium-qgb-fra.git
 	branch = master
 [submodule "GlobasaTranslation/apertium-glb-deu"]
-	path = GlobasaTranslation/apertium-glb-deu
-	url = https://github.com/Palaeos/apertium-glb-deu.git
+	path = GlobasaTranslation/apertium-qgb-deu
+	url = https://github.com/Palaeos/apertium-qgb-deu.git
 	branch = master
 [submodule "GlobasaTranslation/apertium-glb-nld"]
-	path = GlobasaTranslation/apertium-glb-nld
-	url = https://github.com/Palaeos/apertium-glb-nld.git
+	path = GlobasaTranslation/apertium-qgb-nld
+	url = https://github.com/Palaeos/apertium-qgb-nld.git
 	branch = master

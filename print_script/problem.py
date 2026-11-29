@@ -243,3 +243,43 @@ def stem_with_appendage(shape):
 
 TEMPLATE = np.array([stem_with_appendage(sh) for sh in meta["shapes"]])
 
+
+# ---- template families (generalised tengwaritis, user 2026-11-29: "too much tengwaritis" with only the
+# stem template capped, alphabets drifted into other families: arches, bar+hook) ----
+TEMPLATE_MAX = 4               # most onset letters per template family
+
+
+def template_family(lines):
+    """Coarse structural template from the shape's strokes (one polyline per stroke): stem-like strokes
+    span >= 80% of the height and <= half the width (any position or slope, curved or not), bar-like
+    strokes the same sideways; the family is (stems, bars, where the other strokes sit: t/m/b)."""
+    stems = bars = 0
+    rest = []
+    for line in lines:
+        pts = np.array(line)
+        if len(pts) < 2:
+            rest.append("m")
+            continue
+        w, h = np.ptp(pts[:, 0]), np.ptp(pts[:, 1])
+        if h >= .8 and w <= .5:
+            stems += 1
+        elif w >= .8 and h <= .5:
+            bars += 1
+        else:
+            cy = pts[:, 1].mean()
+            rest.append("t" if cy < 1 / 3 else "b" if cy > 2 / 3 else "m")
+    return stems, bars, tuple(sorted(rest))
+
+
+def _family(i):
+    sh = meta["shapes"][i]
+    if not sh or sh[0] == "dot":
+        return None
+    g = topo.graph(sh, meta["prims"])
+    return template_family(meta["polylines"][i]) + (len(g[1]) - g[0] + 1 > 0,)
+
+
+_fams = [_family(i) for i in range(len(meta["shapes"]))]
+FAMILY_LIST = sorted({f for f in _fams if f is not None}, key=str)
+FAMILY = np.array([FAMILY_LIST.index(f) if f is not None else -1 for f in _fams])
+

@@ -18,7 +18,18 @@ def graph(shape, prims):
         return canon(1, ())
     nodes = sorted({v for e in shape for v in prims[e][:2]})
     ix = {v: i for i, v in enumerate(nodes)}
-    return canon(len(nodes), tuple((ix[prims[e][0]], ix[prims[e][1]]) for e in shape))
+    edges, n = [], len(nodes)
+    for e in shape:
+        a, b, kind = prims[e][:3]
+        if isinstance(kind, str) and kind[:2] == "tk":        # tick: node a to a free end
+            edges.append((ix[a], n))
+            n += 1
+        elif isinstance(kind, str) and kind[:2] == "hk":      # hook: a to b, then on to a free end
+            edges += [(ix[a], ix[b]), (ix[b], n)]
+            n += 1
+        else:
+            edges.append((ix[a], ix[b]))
+    return canon(n, tuple(edges))
 
 
 def _smooth(n, edges):

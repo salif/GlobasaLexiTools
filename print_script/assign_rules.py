@@ -116,6 +116,14 @@ def derived_map(rule):
     return r, exc
 
 
+# held: 5 slot problems (Q float32 + close + close_strict); per combination: 3 remapped Q and their
+# strict bans, the 4-term stack, plus slot_problem's transients while building
+_K = len(meta["shapes"])
+membudget.check("assign_rules (5 slots + one combination)",
+                5 * (membudget.table_bytes(_K) + 2 * membudget.table_bytes(_K, 1))
+                + 3 * (membudget.table_bytes(_K) + membudget.table_bytes(_K, 1))
+                + 4 * (membudget.table_bytes(_K) + membudget.table_bytes(_K, 1))
+                + slot_problem_bytes(_K))
 problems = {s: slot_problem(s) for s in ("onset", "vowel") + REDUCED}
 names_on, f_on, W_on, Q_on, close_on, unit_on, fixed_on, strict_on, cstrict_on = problems["onset"]
 n_on, m_on = len(names_on), len(unit_on)
@@ -152,6 +160,8 @@ def slot_terms(slot, r, exc):
 
 
 def run_search(W3, Q3, close, unit, fixed, S3, C3):
+    # Rust borrows the buffers without copying: they must be C-contiguous (no-op when they already are)
+    W3, Q3, close, unit, S3, C3 = (np.ascontiguousarray(x) for x in (W3, Q3, close, unit, S3, C3))
     if fast is not None and hasattr(fast, "anneal_slot"):
         return fast.anneal_slot(W3, Q3, close, unit, [list(p) for p in fixed], SEED, RESTARTS, STEPS,
                                 CONFUSION, T0, T1, S3, C3)

@@ -30,9 +30,15 @@ sys.path.insert(0, B.ROOT)
 from fast_ext import fast
 import search
 
-from problem import *       # settings, stats, meta, slot_problem, reduction_cost (problem.py)
+from problem import *       # settings, stats, meta, slot_problem, reduction_tables (problem.py)
+
+reduction_cost = reduction_tables()
 
 
+_K = len(meta["shapes"])
+membudget.check("assign (5 slots + reduction tables)",
+                5 * (membudget.table_bytes(_K) + 2 * membudget.table_bytes(_K, 1))
+                + membudget.table_bytes(_K) + slot_problem_bytes(_K))
 problems = {slot: slot_problem(slot) for slot in SYMBOLS}
 chosen = {}                       # slot -> {symbol: glyph}
 

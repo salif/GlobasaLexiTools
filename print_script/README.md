@@ -21,11 +21,13 @@ newest first, with its note, rules, cost and images.
 | `make -C print_script free` | The older search, where reduced forms are chosen freely (minor-gated) instead of by rule |
 | `make -C print_script test` | Rust vs Python search tests |
 | `make -C print_script rust` | Rebuild the Rust search (in your own shell, with cargo on PATH) |
-| `make -C print_script clean-cache` | Delete the observer tables (about 1 GB); the next run rebuilds them |
+| `make -C print_script clean-cache` | Delete the observer tables (several GB); the next run rebuilds them |
 
 Typical times on the CPU: observer tables about 2–4 min (only when `glyph_pool.py` or `topo.py` change),
 search about 2–4 min (all rule combinations, Rust), render and snapshot a few seconds. Without the Rust
 module the search falls back to Python, roughly 10× slower, and labels the run as a fallback.
+
+`print_script/cache` is a symlink to `/media/paleos/Warehouse2/Language/Claude/print_script_cache`, because the repo disk is nearly full.
 
 ## Pipeline
 
@@ -33,10 +35,12 @@ module the search falls back to Python, roughly 10× slower, and labels the run 
 |---|---|---|
 | Block grammar and morpheme segmentation | `blockgram.py` (imported) | — |
 | Corpus statistics | `block_stats.py` | `out/block_stats.json`: slot rates, per-slot misreading %, boundary rates |
-| Glyph pool and observer | `glyph_pool.py` (+ `topo.py`) | `cache/`: pool, complexity, blob and small flags, distance tables upright and rotated |
+| Glyph pool and observer | `glyph_pool.py` (+ `glyph_lib.py`, `topo.py`) | `cache/`: pool, complexity, blob and small flags, distance tables upright and rotated |
 | Search | `assign_rules.py` (+ `problem.py`, `search.py`, Rust `globasa_fast.anneal_slot`) | `out/assignment.json`, `out/rule_combinations.json` |
 | Render | `render_sample.py` | `out/sample.png`, `out/key.png` |
 | Snapshot | `snapshot.py` | `out/history/<time>/`, `out/review.html` |
+| Benchmark (on demand) | `bench_tejameskri.py` | `out/bench_tejameskri.json` and `.png`: a human-made script scored by the same measures |
+| Stroke coverage (on demand) | `stroke_coverage.py` | `out/stroke_coverage.png`: Katakana, Hiragana and Hangul letters drawn from the stroke vocabulary |
 
 ## Settings worth changing
 
@@ -44,9 +48,11 @@ Settings are constants at the top of each script, as elsewhere in the repo.
 
 | Where | Setting | Effect |
 |---|---|---|
-| `glyph_pool.py` `PARAMS` | `boxes` | Slot layout inside a block (onset, medial, vowel, final, half) |
+| `glyph_lib.py` `PARAMS` | `boxes` | Slot layout inside a block (onset, medial, vowel, final, half) |
 | | `pen`, `px` | Stroke width and render resolution |
-| | `max_strokes`, `sweeps`, `max_curved_in_3` | What candidate glyphs look like: stroke count, arc types, curves in 3-stroke shapes |
+| | `max_strokes`, `max_pen_strokes` | At most 2 segments and 2 pen strokes per glyph |
+| | `sweeps`, `kana_hangul_strokes`, `sweep_bulge`, `hook_len`, `tick_len` | Stroke vocabulary: arcs, plus the sweeps, hooks and ticks of Katakana, Hiragana and Hangul |
+| | `pool_max` | Cap on the pool (memory grows with its square); the earlier shapes and every single stroke are always kept |
 | | `min_extent`, `small_max_strokes` | Full glyphs must span their slot; small marks and dots (vowels and reduced forms only) |
 | | `min_counter_pens` | How open a loop must stay (bans ink-filled lenses) |
 | | `cycles_per_block`, `orientations` | The Gabor observer |

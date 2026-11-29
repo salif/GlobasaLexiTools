@@ -29,21 +29,17 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glyph_lib as GL
+from pixel_lib import *     # grid geometry: valid, pixel_graph, path_geometry, skeleton_lines, ... (pixel_lib.py)
 from problem import *       # settings, stats, meta (problem.py)
 
 PX_PER_EM = 16
 STEPS = int(os.environ.get("PIXEL_STEPS", 4000))   # annealing steps per slot
 T_START, T_END = .05, .0005
-MIN_HOLE = 2
-MAX_PARTS = 2                 # separate parts (calibrate_sdf.py: Latin i j, Kana ハ ニ)
 # easy to write (user: even in pixel form): from the traced skeleton path, at most MAX_CORNERS corners,
 # no turn sharper than MIN_TURN_DEG interior angle, i.e. no near-retrace; sharp apexes like A or Λ
 # (~40 deg) stay allowed (user; Callendar: sharp joins under 90 deg are the easiest to write); writing
 # time (Cao & Zhai stroke time over the simplified path + corners + pen lifts) in the objective with
 # weight WRITE per unit of frequency, like the stroke pool's tie-breaker
-MAX_CORNERS = 4
-CORNER_DEG = 35               # a turn of at least this between digital straight segments is a corner
-MIN_TURN_DEG = 20
 WRITE = TIE
 SEED = 11
 PARTS = ("onset", "medial", "vowel", "final")
@@ -96,106 +92,9 @@ def pixel_complexity(g):
     return float(perim ** 2 / ink)
 
 
-NB8 = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
 
 
-def pixel_graph(g):
-    """Adjacency of ink pixels: orthogonal neighbours, plus diagonal ones unless an orthogonal path of
-    two steps already joins them (so a thin line's corners don't form triangles)."""
-    pts = list(zip(*np.nonzero(g)))
-    S = set(pts)
-    adj = {p: set() for p in pts}
-    for (y, x) in pts:
-        for dy, dx in NB8:
-            q = (y + dy, x + dx)
-            if q not in S:
-                continue
-            if dy and dx and ((y + dy, x) in S or (y, x + dx) in S):
-                continue
-            adj[(y, x)].add(q)
-    return adj
 
-
-def path_geometry(g):
-    """(corners, sharpest interior angle in degrees, writing time in ms) of a glyph's skeleton path."""
-    lines = skeleton_lines(g)
-    corners, sharpest, t = 0, 180., 0.
-    h, w = g.shape
-    for line in lines:
-        pts = [(x * (w - 1) / max(w, h), y * (h - 1) / max(w, h)) for x, y in line]   # true proportions
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-            d = math.degrees(math.atan2(-(y1 - y0), x1 - x0)) % 360
-            t += GL.SG.stroke_time((d, math.hypot(x1 - x0, y1 - y0) * 2, 0))       # box = 2 stroke units
-        for a, b, c in zip(pts, pts[1:], pts[2:]):
-            v1, v2 = (a[0] - b[0], a[1] - b[1]), (c[0] - b[0], c[1] - b[1])
-            n1, n2 = math.hypot(*v1), math.hypot(*v2)
-            if n1 and n2:
-                ang = math.degrees(math.acos(max(-1, min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / (n1 * n2)))))
-                if 180 - ang >= CORNER_DEG:                  # a corner; smaller turns follow a curve
-                    corners += 1
-                sharpest = min(sharpest, ang)
-    strokes = max(1, len(lines))
-    t += GL.PARAMS["corner_ms"] * corners + GL.PARAMS["lift_ms"] * (strokes - 1)
-    return corners, sharpest, t
-
-
-def valid(g, part):
-    """Hard constraints for one glyph (empty grids only for the empty symbol)."""
-    if g.sum() == 0:
-        return False
-    if (g[:-1, :-1] & g[1:, :-1] & g[:-1, 1:] & g[1:, 1:]).any():        # 1-px strokes
-        return False
-    adj = pixel_graph(g)
-    # up to MAX_PARTS separate parts (calibrated on real scripts: Latin i j, Kana ハ ニ have two), and
-    # at most 2 strokes in all: each part needs max(1, odd-degree pixels / 2) strokes
-    left, strokes, parts = set(adj), 0, 0
-    while left:
-        start = left.pop()
-        comp, todo = {start}, [start]
-        while todo:
-            p = todo.pop()
-            for q in adj[p] - comp:
-                comp.add(q)
-                todo.append(q)
-        left -= comp
-        parts += 1
-        strokes += max(1, sum(len(adj[p]) % 2 for p in comp) // 2)
-    if parts > MAX_PARTS or strokes > 2:
-        return False
-    # counters: background components not touching the border must have >= MIN_HOLE pixels
-    bg = ~g.astype(bool)
-    lab = np.zeros(g.shape, dtype=int)
-    n = 0
-    for y in range(g.shape[0]):
-        for x in range(g.shape[1]):
-            if bg[y, x] and not lab[y, x]:
-                n += 1
-                stack, size, edge = [(y, x)], 0, False
-                lab[y, x] = n
-                while stack:
-                    cy, cx = stack.pop()
-                    size += 1
-                    edge |= cy in (0, g.shape[0] - 1) or cx in (0, g.shape[1] - 1)
-                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                        ny, nx = cy + dy, cx + dx
-                        if 0 <= ny < g.shape[0] and 0 <= nx < g.shape[1] and bg[ny, nx] and not lab[ny, nx]:
-                            lab[ny, nx] = n
-                            stack.append((ny, nx))
-                if not edge and size < MIN_HOLE:
-                    return False
-    corners, sharpest, _ = path_geometry(g)                              # easy to write
-    if corners > MAX_CORNERS or sharpest < MIN_TURN_DEG:
-        return False
-    if part == "onset":                                                  # fill the zone
-        ys, xs = np.nonzero(g)
-        h, w = g.shape
-        if ys.min() > 0 or ys.max() < h - 1 or xs.min() > 0 or xs.max() < w - 1:
-            return False
-        cy, cx = (h - 1) / 2, (w - 1) / 2
-        quads = {(y > cy, x > cx) for y, x in zip(ys, xs) if y != cy and x != cx}
-        if len(quads) < 3 or abs(ys.mean() - cy) > .25 * h or abs(xs.mean() - cx) > .25 * w:
-            return False
-    return True
 
 
 def rasterise(lines, h, w):
@@ -310,72 +209,8 @@ def anneal(part):
     return names, best[1], best[2], best[3], start, accepted, seeded
 
 
-def skeleton_lines(g):
-    """Trace the thin pixel graph into polylines (unit box), simplified by Douglas-Peucker."""
-    adj = pixel_graph(g)
-    h, w = g.shape
-    used, lines = set(), []
-    nodes = [p for p in adj if len(adj[p]) != 2] or list(adj)[:1]
-    for s in nodes:
-        for q in adj[s]:
-            if (s, q) in used:
-                continue
-            path, prev, cur = [s], s, q
-            used |= {(s, q), (q, s)}
-            while True:
-                path.append(cur)
-                nxt = [r for r in adj[cur] if r != prev]
-                if len(adj[cur]) != 2 or not nxt or (cur, nxt[0]) in used:
-                    break
-                used |= {(cur, nxt[0]), (nxt[0], cur)}
-                prev, cur = cur, nxt[0]
-            lines.append(dss_vertices(path))
-    if not lines and adj:
-        lines = [[next(iter(adj))]]
-    return [[(x / max(1, w - 1), y / max(1, h - 1)) for y, x in line] for line in lines]
 
 
-def is_dss(pts):
-    """Digital straight segment test (naive 8-connected line through the end points): every pixel's
-    offset a*x - b*y from the end points' line lies within one lattice band of width max(|a|, |b|)
-    (Debled-Rennesson & Reveilles 1995; recognition simplified to the end-point direction)."""
-    (y0, x0), (y1, x1) = pts[0], pts[-1]
-    a, b = y1 - y0, x1 - x0
-    if a == 0 and b == 0:
-        return True
-    v = [a * (x - x0) - b * (y - y0) for y, x in pts]
-    return max(v) - min(v) < max(abs(a), abs(b))
-
-
-def dss_vertices(path):
-    """Vertices of the path split greedily into maximal digital straight segments: no tolerance
-    parameter, and staircases of a straight or diagonal run stay one segment."""
-    if len(path) < 3:
-        return list(path)
-    out, i = [path[0]], 0
-    while i < len(path) - 1:
-        j = i + 1
-        while j + 1 < len(path) and is_dss(path[i:j + 2]):
-            j += 1
-        out.append(path[j])
-        i = j
-    return out
-
-
-def douglas_peucker(pts, eps):
-    if len(pts) < 3:
-        return pts
-    (y0, x0), (y1, x1) = pts[0], pts[-1]
-    dmax, k = 0., 0
-    for i in range(1, len(pts) - 1):
-        y, x = pts[i]
-        num = abs((x1 - x0) * (y0 - y) - (x0 - x) * (y1 - y0))
-        d = num / max(1e-9, math.hypot(x1 - x0, y1 - y0))
-        if d > dmax:
-            dmax, k = d, i
-    if dmax <= eps:
-        return [pts[0], pts[-1]]
-    return douglas_peucker(pts[:k + 1], eps)[:-1] + douglas_peucker(pts[k:], eps)
 
 
 def print_score(lines_list, part, names, f, W, strict):

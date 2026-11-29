@@ -120,3 +120,16 @@ Plan: `~/.claude/plans/mossy-dreaming-bentley.md`. One entry per milestone, newe
 - **Results:** Latin lowercase 16 (anchor), capitals 14, Hiragana 11, Katakana 12, Hangul syllable blocks 17 px/em. These are relative estimates from one model and one calibration point.
 - A first version used the cycles-per-em observer, which is nearly scale-invariant and gave Kana 8 px/em: the eye and the pixel grid must be physical.
 - **This is the measure your goal needs:** a passage's pixels = area at 1 em × (comfortable px/em)². Our script's alphabets should be scored this way next.
+
+## Your goal: fewest pixels per passage at comfortable reading (hybrid SDF + pixels)
+`hybrid_glyphs.py` → `out/hybrid_glyphs.json`, `out/hybrid_key.png`, with `pixel_lib.py` (shared grid geometry).
+- **Method:**
+  - the SDF at 32 px/em holds topology (started from the pixel font; every step projected back: parts and counters unchanged, at most 2 strokes, writing rules, calibrated thickness, zone fill);
+  - screen pixels at s px/em (coarser) judge distinctness through the calibrated screen-pixel ideal observer.
+- **Result on the Hangul-like square block:**
+  - **comfortable size 20 px/em,** set by the **r/l/y/w mark** (7×3 px at 16 px/em: 7.85% identification error; every other slot ≤ 1%);
+  - **the six-sentence passage needs 175,000 px² against 95,800 px² in Latin letters at 16 px/em, i.e. 1.83× as many.** Causes: a full cell per syllable, block leading 1.6 against 1.35, and the mark forcing a larger size.
+- **Flaws found:**
+  1. The objective weights confusions by misreading cost, and the mark's costs are tiny, so the optimiser traded its distinctness away (5.8% → 7.85%). The objective must target the goal directly: the worst slot's identification error sets the size.
+  2. The topology projection rejects almost every first-consonant step (5,940 of 6,000), mostly through the fill check on the finer grid.
+- **Next (proposed), M7: optimise the goal metric end to end.** Pixels per passage at the comfortable size, set by the worst slot, inside the layout DP: zones sized by what each part needs to reach the comfort threshold (the mark small but not a bottleneck, or marginal), variable cell widths, each tradition's leading. Then the hybrid with a worst-slot objective and a looser fill check.

@@ -13,6 +13,8 @@ import subprocess
 from functools import lru_cache
 from pathlib import Path
 
+import unicodedata
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -285,3 +287,34 @@ def gdfa(fwd, rev):
 @lru_cache(maxsize=None)
 def pharaoh(line):
     return frozenset(tuple(map(int, p.split("-"))) for p in line.split() if "-" in p)
+
+
+# --- Wiktionary (English edition, WiktionaryLMDB) ---------------------------------------
+
+# TMX language -> Wiktionary translation-table codes
+WIKT_CODES = {"zh": ["cmn", "zh"], "es-MX": ["es"], "fil": ["tl", "fil"], "no": ["nb", "no", "nn"],
+              "sr": ["sh", "sr"], "ko": ["ko"], "fa": ["fa", "pes"]}
+STRESS_LANGS = {"ru", "uk", "be", "bg", "sr"}
+
+
+def norm_tok(tok, lang):
+    t = unicodedata.normalize("NFD", tok.lower())
+    if lang in STRESS_LANGS:
+        t = t.replace("́", "").replace("̀", "")
+    return unicodedata.normalize("NFC", t)
+
+
+def english_entries(db, expr):
+    """[(word, pos)] entries of a wiktionary_db.WiktionaryDB spelled exactly like expr (prefix scan
+    over its senses keys "word\0pos", every part of speech)."""
+    pref = expr.encode() + b"\x00"
+    out = []
+    with db.env.begin(db=db.db_senses) as txn:
+        cur = txn.cursor()
+        if cur.set_range(pref):
+            for k, _ in cur:
+                k = bytes(k)
+                if not k.startswith(pref):
+                    break
+                out.append(tuple(k.decode("utf-8").split("\x00", 1)))
+    return out

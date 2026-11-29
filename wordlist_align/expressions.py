@@ -25,26 +25,15 @@ import csv
 import json
 import os
 import sys
-import unicodedata
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from align_common import CACHE, ROOT, load_glosses, tokenize_lang
-from wiktionary_db import WiktionaryDB, decode_key
+from align_common import (CACHE, ROOT, WIKT_CODES, english_entries, load_glosses, norm_tok,
+                          tokenize_lang)
+from wiktionary_db import WiktionaryDB
 
 MIN_VOTES = 2
-# TMX language -> Wiktionary translation-table codes
-WIKT_CODES = {"zh": ["cmn", "zh"], "es-MX": ["es"], "fil": ["tl", "fil"], "no": ["nb", "no", "nn"],
-              "sr": ["sh", "sr"], "ko": ["ko"], "fa": ["fa", "pes"]}
-STRESS_LANGS = {"ru", "uk", "be", "bg", "sr"}
-
-
-def norm_tok(tok, lang):
-    t = unicodedata.normalize("NFD", tok.lower())
-    if lang in STRESS_LANGS:
-        t = t.replace("́", "").replace("̀", "")
-    return unicodedata.normalize("NFC", t)
 
 
 def phrase_matches(phrase, toks, lang):
@@ -82,21 +71,6 @@ def show(toks, idx, lang=None):
             out.append("" if lang in ("zh", "ja") else " ")
         out.append(toks[b])
     return "".join(out)
-
-
-def english_entries(db, expr):
-    """[(word, pos)] Wiktionary entries spelled exactly like expr."""
-    pref = expr.encode() + b"\x00"
-    out = []
-    with db.env.begin(db=db.db_senses) as txn:
-        cur = txn.cursor()
-        if cur.set_range(pref):
-            for k, _ in cur:
-                k = bytes(k)
-                if not k.startswith(pref):
-                    break
-                out.append(decode_key(k))
-    return out
 
 
 # blocks from the pivot alignments: unit key -> {Globasa indices: {pivot: (tokens, target indices)}}

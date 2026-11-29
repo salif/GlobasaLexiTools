@@ -65,5 +65,8 @@ lovecraft/private/
 # Static GitHub Pages build (export_word_viewer_site.py)
 site_build/
 
+# word-list alignment (wordlist_align/): generated, rebuilt by align.py / project.py
+wordlist_align_cache/
+
 # print-script observer tables (rebuilt by print_script/glyph_pool.py)
 print_script/cache/

@@ -9,7 +9,7 @@
 //! be symmetric (checked): the step reads their rows contiguously. Every 4th step a swap of two
 //! symbols (Metropolis). Chains run in parallel (rayon); the random numbers differ from numpy's, so
 //! results agree in cost, not bit for bit.
-use numpy::{PyReadonlyArray2, PyReadonlyArray3};
+use numpy::{PyReadonlyArray2, PyReadonlyArray3, PyUntypedArrayMethods};
 use pyo3::prelude::*;
 use rayon::prelude::*;
 
@@ -31,22 +31,24 @@ impl Rng {
     }
 }
 
-struct Problem {
+/// The tables are BORROWED from the numpy arrays (zero copy: copying the K x K tables helped
+/// exhaust RAM on 2026-11-29); the arrays must be C-contiguous and outlive the search.
+struct Problem<'a> {
     t: usize,
     n: usize,
     m: usize,
     k: usize,
-    w: Vec<f32>,      // t x n x n
-    q: Vec<f32>,      // t x k x k
-    close: Vec<bool>, // k x k
-    ts: usize,        // strict terms (0 = none)
-    strict: Vec<bool>,       // ts x n x n: symbol pairs under a hard distinctness constraint
-    close_strict: Vec<bool>, // ts x k x k: glyph pairs too alike for them
-    unit: Vec<f32>,   // m x k
+    w: &'a [f32],      // t x n x n
+    q: &'a [f32],      // t x k x k
+    close: &'a [bool], // k x k (empty: no bans, cost evaluation only)
+    ts: usize,         // strict terms (0 = none)
+    strict: &'a [bool],       // ts x n x n: symbol pairs under a hard distinctness constraint
+    close_strict: &'a [bool], // ts x k x k: glyph pairs too alike for them
+    unit: &'a [f32],   // m x k
     confusion: f64,
 }
 
-impl Problem {
+impl Problem<'_> {
     fn cost(&self, a: &[usize]) -> f64 {
         let mut c = 0.0f64;
         for i in 0..self.m {
@@ -196,42 +198,54 @@ impl Problem {
     }
 }
 
-fn problem(w: &PyReadonlyArray3<f32>, q: &PyReadonlyArray3<f32>, close: Option<&PyReadonlyArray2<bool>>,
-           unit: &PyReadonlyArray2<f32>, confusion: f64, strict: Option<&PyReadonlyArray3<bool>>,
-           close_strict: Option<&PyReadonlyArray3<bool>>) -> PyResult<Problem> {
-    let (wv, qv, uv) = (w.as_array(), q.as_array(), unit.as_array());
-    let (t, n, k, m) = (wv.shape()[0], wv.shape()[1], qv.shape()[1], uv.shape()[0]);
-    if qv.shape()[0] != t || wv.shape()[2] != n || qv.shape()[2] != k || uv.shape()[1] != k || m > n {
+fn contiguous<'a, T: numpy::Element, D: numpy::ndarray::Dimension>(x: &'a numpy::PyReadonlyArray<'_, T, D>, what: &str)
+    -> PyResult<&'a [T]> {
+    x.as_slice().map_err(|_| pyo3::exceptions::PyValueError::new_err(
+        format!("{what} must be C-contiguous (np.ascontiguousarray)")))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn problem<'a>(w: &'a PyReadonlyArray3<'_, f32>, q: &'a PyReadonlyArray3<'_, f32>,
+               close: Option<&'a PyReadonlyArray2<'_, bool>>, unit: &'a PyReadonlyArray2<'_, f32>,
+               confusion: f64, strict: Option<&'a PyReadonlyArray3<'_, bool>>,
+               close_strict: Option<&'a PyReadonlyArray3<'_, bool>>) -> PyResult<Problem<'a>> {
+    let (ws, qs, us) = (w.shape(), q.shape(), unit.shape());
+    let (t, n, k, m) = (ws[0], ws[1], qs[1], us[0]);
+    if qs[0] != t || ws[2] != n || qs[2] != k || us[1] != k || m > n {
         return Err(pyo3::exceptions::PyValueError::new_err("inconsistent array shapes"));
     }
-    let p = Problem {
+    let close_s: &[bool] = match close {
+        Some(c) => {
+            if c.shape() != [k, k] {
+                return Err(pyo3::exceptions::PyValueError::new_err("close must be K x K"));
+            }
+            contiguous(c, "close")?
+        }
+        None => &[],
+    };
+    let mut p = Problem {
         t,
         n,
         m,
         k,
-        w: wv.iter().cloned().collect(),
-        q: qv.iter().cloned().collect(),
-        close: match close {
-            Some(c) => c.as_array().iter().cloned().collect(),
-            None => vec![false; k * k],
-        },
-        unit: uv.iter().cloned().collect(),
+        w: contiguous(w, "W")?,
+        q: contiguous(q, "Q")?,
+        close: close_s,
+        unit: contiguous(unit, "unit")?,
         confusion,
         ts: 0,
-        strict: Vec::new(),
-        close_strict: Vec::new(),
+        strict: &[],
+        close_strict: &[],
     };
-    let mut p = p;
     if let (Some(s), Some(c)) = (strict, close_strict) {
-        let (sv, cv) = (s.as_array(), c.as_array());
-        let ts = sv.shape()[0];
-        if sv.shape()[1] != n || sv.shape()[2] != n || cv.shape()[0] != ts || cv.shape()[1] != k
-            || cv.shape()[2] != k {
+        let (ss, cs) = (s.shape(), c.shape());
+        if ss[1] != n || ss[2] != n || cs[0] != ss[0] || cs[1] != k
+            || cs[2] != k {
             return Err(pyo3::exceptions::PyValueError::new_err("inconsistent strict shapes"));
         }
-        p.ts = ts;
-        p.strict = sv.iter().cloned().collect();
-        p.close_strict = cv.iter().cloned().collect();
+        p.ts = ss[0];
+        p.strict = contiguous(s, "strict")?;
+        p.close_strict = contiguous(c, "close_strict")?;
     }
     // the search reads rows a_y of Q and close in place of columns: both must be symmetric
     for i in 0..k {
@@ -241,7 +255,8 @@ fn problem(w: &PyReadonlyArray3<f32>, q: &PyReadonlyArray3<f32>, close: Option<&
                 (a - b).abs() > 1e-6 * (1.0 + a.abs())
             });
             let sasym = (0..p.ts).any(|s| p.close_strict[s * k * k + i * k + j] != p.close_strict[s * k * k + j * k + i]);
-            if asym || sasym || p.close[i * k + j] != p.close[j * k + i] {
+            let casym = !p.close.is_empty() && p.close[i * k + j] != p.close[j * k + i];
+            if asym || sasym || casym {
                 return Err(pyo3::exceptions::PyValueError::new_err("Q and close must be symmetric"));
             }
         }

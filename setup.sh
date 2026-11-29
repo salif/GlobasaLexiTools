@@ -67,7 +67,8 @@ if [ "$FAST" = 1 ]; then
     echo "== Rust extension (rust/globasa_fast)"
     if command -v cargo >/dev/null 2>&1; then
         venv/bin/python -m pip install --quiet -r requirements-fast.txt
-        VIRTUAL_ENV="$PWD/venv" venv/bin/maturin develop --release -m rust/globasa_fast/Cargo.toml
+        # always into the repo venv, also from a conda shell (maturin refuses VIRTUAL_ENV + CONDA_PREFIX)
+        env -u CONDA_PREFIX VIRTUAL_ENV="$PWD/venv" venv/bin/maturin develop --release -m rust/globasa_fast/Cargo.toml
         venv/bin/python -c "import globasa_fast" && echo "globasa_fast installed"
     else
         echo "cargo not found, so the Rust extension was not built (everything runs without it,"

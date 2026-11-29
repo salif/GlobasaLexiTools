@@ -10,6 +10,6 @@
   },
   "mecab/ipadic-utf8": {
     "repo": "Paleos/mecab-ipadic-utf8",
-    "revision": null
+    "revision": "050e93fe944accb81920902ea84915eb90e3b134"
   }
 }

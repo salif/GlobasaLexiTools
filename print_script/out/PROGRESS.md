@@ -169,3 +169,14 @@ Plan: `~/.claude/plans/mossy-dreaming-bentley.md`. One entry per milestone, newe
 - Frequency-ordered reassignment, simplification moves, a greedy frequency-ordered construction.
 
 Results were not good enough: letters too similar and too complicated. The thin zones of every structure tested can't hold distinct letters with a 2 px pen, and the greedy construction's exact rules (fill all four edges, derived forms in 3-pixel zones) leave few or no admissible single strokes. Stopped here at your request to rethink letter generation.
+
+## Survey: script principles and layouts to add to the spirit space (2026-11-29, not built yet)
+Next session's starting point (`grammar_preview.py`, human feature reader, per-syllable-type layouts).
+- **Ethiopic (fidel):** the vowel is a small modification of the consonant itself (a stroke at the mid-right, a foot at the right leg, a ring, a shortened/lengthened leg); 6th order = bare consonant (virama-like). → *Attached-vowel layout:* vowel signs as appendages at fixed anchor points ON the consonant (no bands, no extra height or width); the human reader judges the whole letter + appendage.
+- **Burmese (Mon–Burmese):** onset medials *y r w h* are attached marks: *ya* hooks on the right, *ra* wraps around starting on the left, *wa*/*ha* hang below; up to three combine in a fixed order. → Globasa's *r l y w* medials map one-to-one onto this: *attached medial* positions (right bracket, enclosing stroke, below), searched per spirit.
+- **Thai / Lao:** vowel signs sit in one of four positions (before, after, above, below) depending on the vowel; tone marks above. → *Vowel position per vowel* (position itself carries identity, as in Pollard), chosen by the optimiser per vowel instead of one band for all.
+- **Pollard (Miao):** one vowel letter whose position relative to the consonant (above, upper right, right, lower right) changes the reading. → position-as-feature for reduced signs with a single mark shape.
+- **Javanese / Balinese (pasangan), Tibetan, Brahmic conjuncts:** coda/cluster consonants as subjoined reduced forms stacked below. → kept; plus Tibetan-style vertical stacking as a variant.
+- **Hangul:** block arrangement depends on the vowel's shape (vertical vowel → beside, horizontal → below) and a final row only when there is a final. → *variable blocks* (zones expand into unused parts), which the fixed blocks lacked.
+- **Latin / Shavian / Quikscript:** letters on a body band with ascenders and descenders ("tall", "deep", "short" classes) for silhouette variety. → *extension classes* in the stroke frame (body + optional ascender/descender), costed by eye movement (line height).
+- **Cross-script regularities to keep as priors:** cardinal dominance and no cardinal/oblique mixing, vertical symmetry (Morin 2018); junction-type frequencies of natural scenes (Changizi et al. 2006); frequent letters simpler (Han et al. 2022; Kelly et al. 2021).

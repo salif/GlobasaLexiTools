@@ -218,13 +218,29 @@ def confusion(a, b):
     return sum(scipy.stats.norm.cdf(-x / (2 * NOISE)) for x in d)
 
 
+CHARACTERISTIC = ("arc", "sweep", "hook", "circle")
+
+
+def tier(names):
+    """0: only the spirit's plain strokes; 1: uses a characteristic stroke (bowl, sweep, hook, circle)."""
+    return int(any(n.startswith(CHARACTERISTIC) for n in names))
+
+
 def greedy(cands, order, w, h):
-    """Letters in order of frequency take the simplest candidate distinct from those already placed."""
+    """Letters in order of frequency take the simplest candidate distinct from those already placed.
+    The spirit's characteristic strokes are a FALLBACK (user): plain shapes first; a characteristic stroke
+    only when no plain shape keeps the letter distinct from the more common letters, preferring a more
+    common one-stroke letter plus one characteristic stroke (the featural pattern of Hangul ㄱ -> ㅋ)."""
     imgs = [raster(c[0], w, h) for c in cands]
     blank = np.zeros((h, w), dtype=np.float32)
     chosen, used = {}, set()
-    by_cost = sorted(range(len(cands)), key=lambda k: cands[k][1])
+    names_of = [c[2] if isinstance(c[2], list) else [c[2]] for c in cands]
     for x in order:
+        placed_single = {names_of[k][0] for k in chosen.values() if len(names_of[k]) == 1}
+        by_cost = sorted(range(len(cands)), key=lambda k: (
+            tier(names_of[k]),
+            0 if tier(names_of[k]) and len(names_of[k]) == 2 and placed_single & set(names_of[k]) else 1,
+            cands[k][1]))
         pick = None
         for k in by_cost:
             if k in used or not imgs[k].any():
@@ -238,7 +254,7 @@ def greedy(cands, order, w, h):
             print(f"    {x}: (fallback: the grammar has fewer shapes than letters; left blank)", flush=True)
             continue
         if pick is None:                                                   # closest, labelled
-            pick = min((k for k in by_cost if k not in used),
+            pick = min((k for k in range(len(cands)) if k not in used),
                        key=lambda k: max([confusion(imgs[k], imgs[j]) for j in chosen.values()] or [0]))
             print(f"    {x}: (fallback: no candidate distinct enough; closest)", flush=True)
         chosen[x] = pick

@@ -32,9 +32,10 @@ The view "Aligned translations" lists the senses of wordlist_align/sense_queue.p
 (SV_ALIGN_QUEUE): Wiktionary senses of Globasa words and multi-word expressions that the
 aligned parallel texts (Pepper & Carrot, the UDHR, and the whole TMX for Spanish and
 Esperanto) support with distinctive evidence, i.e. a translation that only this sense of the
-word lists (Swahili haki, Esperanto rajto: "legal entitlement", not "right side"). Words come
-in order of their best-supported sense; each card shows the languages, the aligned words and
-an example pair. Positive evidence only: nothing is scored for you, and a sense missing from
+word lists (Swahili haki, Esperanto rajto: "legal entitlement", not "right side"). Senses with
+the broadest support from translations only that sense lists (language families, then
+languages) come first; each card shows the languages, the aligned words and an
+example pair. Positive evidence only: nothing is scored for you, and a sense missing from
 the view is not thereby rejected.
 
 The view "Relabel" lists the vetted senses the Menalari extension could not find any more
@@ -277,8 +278,9 @@ queue_order, queue_evidence = load_queue()
 
 
 def load_align_queue():
-    """Senses of wordlist_align/sense_queue.py in its order (words by their best-supported
-    sense), each with its summary (distinctive language families and occurrences, then all)
+    """Senses of wordlist_align/sense_queue.py in its order (broadest distinctive support
+    first), each with
+    its summary (distinctive language families and occurrences, then all)
     and one evidence entry per language: the aligned word the sense's translation table
     lists, whether only this sense lists it (distinctive), and an example pair."""
     order, evidence, summary = [], collections.defaultdict(list), {}
@@ -288,8 +290,9 @@ def load_align_queue():
         for row in csv.DictReader(f, delimiter="\t"):
             if row["id"] not in summary:
                 order.append(row["id"])
-                summary[row["id"]] = {k: int(row[k]) for k in (
-                    "distinct_families", "distinct_occurrences", "families", "occurrences")}
+                summary[row["id"]] = {k: int(row.get(k) or 0) for k in (
+                    "distinct_families", "distinct_languages", "distinct_occurrences", "families",
+                    "occurrences")}
             evidence[row["id"]].append({
                 "lang": row["lang"], "family": row["family"], "distinctive": row["distinctive"] == "yes",
                 "matched": row["matched"], "count": row["count"],

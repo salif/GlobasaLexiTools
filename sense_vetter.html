@@ -155,9 +155,10 @@ function cardHtml(r, i) {
   // Evidence from the aligned parallel texts (sense_vetter.py ALIGN_QUEUE_FILE): per language the
   // aligned word this sense's translation table lists; "only this sense" = distinctive.
   const as = r.aligned_summary;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + "s")}`;
   const aligned = as ? `<div class="usage"><b>aligned translations</b>
-      <span class="small">only this sense: ${as.distinct_families} language families, ${as.distinct_occurrences}× ·
-      all matches: ${as.families} families, ${as.occurrences}×</span>
+      <span class="small">only this sense: ${plural(as.distinct_languages, "language")} in ${plural(as.distinct_families, "family", "families")}, ${as.distinct_occurrences}× ·
+      all matches: ${plural(as.families, "family", "families")}, ${as.occurrences}×</span>
       ${r.aligned.map(e => `<br><span class="${e.distinctive ? "hit" : "small"}">${esc(e.lang)}: ${esc(e.matched)}</span>
         <span class="small">×${esc(e.count)}${e.distinctive ? " · only this sense" : " · shared"}</span>
         <br><span class="small">${esc(e.ex_glb)}</span><br><span class="en">${esc(e.ex_tgt)}</span>`).join("")}</div>` : "";

@@ -20,8 +20,9 @@ distinguishes them (see the comment by `distinct`). The queue lists only senses 
 distinctive evidence (their shared matches shown too); the report lists every supported sense.
 
 Positive evidence only: a sense no translation points to is not a rejected sense, and
-nothing here scores a sense. Order: words by their best-supported sense (distinctive
-language families, distinctive occurrences, then all), each word's senses together.
+nothing here scores a sense. Order: senses with the broadest distinctive support first
+(language families, languages, occurrences of distinctive matches; all matches last),
+whatever the word.
 
 Output: wordlist_align_cache/sense_queue.tsv (one row per sense and language; the vetter's
 SV_ALIGN_QUEUE) and sense_queue_report.tsv (one row per sense). Run after align.py,
@@ -200,18 +201,23 @@ def strength(key):
             len({FAMILY.get(l, l) for l in by_lang}), sum(sum(c.values()) for c in by_lang.values()))
 
 
-best = defaultdict(tuple)
-for key in support:
-    best[key[0]] = max(best[key[0]], strength(key))
-order = sorted(support, key=lambda k: (tuple(-x for x in best[k[0]]), k[0],
-                                        tuple(-x for x in strength(k)), k[1]))
+def rank(key):
+    """Senses with the broadest distinctive support first: language families, then languages
+    with a match only this sense lists, then such matches, then all matches. Shared matches
+    alone don't lift a sense (user, 2026-11-29: 'of' = "made from" had 170 matches but only
+    Japanese の was distinctive)."""
+    d_fam, d_occ, fam, occ = strength(key)
+    return (-d_fam, -len(distinct[key]), -d_occ, -occ, key)
+
+
+order = sorted(support, key=rank)
 
 with open(CACHE / "sense_queue.tsv", "w", encoding="utf-8", newline="") as f, \
         open(CACHE / "sense_queue_report.tsv", "w", encoding="utf-8", newline="") as g:
     q = csv.writer(f, delimiter="\t", lineterminator="\n")
     rep = csv.writer(g, delimiter="\t", lineterminator="\n")
     q.writerow(["id", "glb", "eng", "label", "distinct_families", "distinct_occurrences",
-                "families", "occurrences", "lang", "family", "distinctive", "matched", "count",
+                "families", "occurrences", "distinct_languages", "lang", "family", "distinctive", "matched", "count",
                 "example_glb", "example_tgt"])
     rep.writerow(["id", "glb", "eng", "label", "distinct_families", "distinct_occurrences",
                   "families", "occurrences", "languages (distinctive*)"])
@@ -235,7 +241,7 @@ with open(CACHE / "sense_queue.tsv", "w", encoding="utf-8", newline="") as f, \
         picked.sort(key=lambda l: not d.get(l))
         for l in picked[:EVIDENCE_PER_SENSE]:
             ex_glb, ex_tgt, _ = example[(lemma, label, l)]
-            q.writerow([sid, lemma, sense_eng[key], label, *st, l, FAMILY.get(l, l),
+            q.writerow([sid, lemma, sense_eng[key], label, *st, len(d), l, FAMILY.get(l, l),
                         "yes" if d.get(l) else "", " / ".join(w for w, _ in by_lang[l].most_common(3)),
                         sum(by_lang[l].values()), ex_glb, ex_tgt])
 

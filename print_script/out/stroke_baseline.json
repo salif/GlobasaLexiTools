@@ -1,0 +1,1489 @@
+{
+ "structure": "baseline",
+ "steps": "20 outer x 10 L-BFGS",
+ "pen_em": 0.125,
+ "eps": 0.01,
+ "eps_pair": 0.0025,
+ "target_px": 16,
+ "rules": {
+  "medial": "squash",
+  "final": "squash"
+ },
+ "feature_noise": 0.2650373429059982,
+ "glance_noise": 0.1755109503865242,
+ "slots": {
+  "vowel": {
+   "group": "vowel",
+   "rule": "own strokes",
+   "feature_error": 6.60197940760554e-07,
+   "glance_error": 0.0,
+   "pixel_error_at_target": 0.0035908652935177088,
+   "error_at_16px": 0.0035908652935177088,
+   "constraints": {
+    "pixel": -1.021,
+    "feature": -6.844,
+    "glance": -6.908,
+    "pixel pair": 0.519,
+    "feature pair": -8.228,
+    "glance pair": -13.002
+   },
+   "worst_pairs": {
+    "pixel": "a/e",
+    "feature": "e/∅",
+    "glance": "e/o"
+   },
+   "frequency_simplicity_spearman": 0.8999999999999998,
+   "complexity_by_letter": {
+    "a": 7.1,
+    "e": 8.1,
+    "i": 9.9,
+    "o": 10.0,
+    "u": 9.9
+   },
+   "objective_start": 0.9914932250976562,
+   "objective_end": 1.2128485441207886,
+   "reverted": 0,
+   "shape_swaps": 3,
+   "rejected_by_reason": {
+    "pixel topology": 7
+   },
+   "objective_evaluations": 236,
+   "violation": {
+    "a": 2.8311,
+    "e": 1.2835,
+    "i": 0.6308,
+    "o": 0.6543,
+    "u": 0.6243
+   },
+   "rules_broken_at_end": {},
+   "controls": {
+    "a": [
+     [
+      [
+       0.002215805696323514,
+       0.05849514901638031
+      ],
+      [
+       0.9990923404693604,
+       0.0002975301176775247
+      ],
+      [
+       0.999679446220398,
+       0.0007777379942126572
+      ],
+      [
+       0.9995313882827759,
+       0.5841025114059448
+      ],
+      [
+       0.0007376193534582853,
+       0.5690959095954895
+      ]
+     ],
+     [
+      [
+       0.00026610263739712536,
+       0.9990167617797852
+      ],
+      [
+       0.0002569005882833153,
+       0.0013852892443537712
+      ],
+      [
+       0.6216769218444824,
+       0.6235024333000183
+      ],
+      [
+       0.9994410872459412,
+       0.851837158203125
+      ],
+      [
+       0.9991317391395569,
+       0.9997386336326599
+      ]
+     ]
+    ],
+    "e": [
+     [
+      [
+       0.000751958170440048,
+       0.002173344139009714
+      ],
+      [
+       1.833236456150189e-05,
+       0.0004793897387571633
+      ],
+      [
+       0.00011347813415341079,
+       0.9976381063461304
+      ],
+      [
+       0.0009239584906026721,
+       0.9997561573982239
+      ],
+      [
+       0.15640585124492645,
+       0.9870744943618774
+      ]
+     ],
+     [
+      [
+       0.7552500367164612,
+       0.9769829511642456
+      ],
+      [
+       0.9986963868141174,
+       0.9986826777458191
+      ],
+      [
+       0.9998890161514282,
+       0.9974794983863831
+      ],
+      [
+       0.9999816417694092,
+       0.002966999774798751
+      ],
+      [
+       0.9992270469665527,
+       0.0014255708083510399
+      ]
+     ]
+    ],
+    "i": [
+     [
+      [
+       0.9941746592521667,
+       0.005923359654843807
+      ],
+      [
+       0.997616171836853,
+       0.25341367721557617
+      ],
+      [
+       0.9979109168052673,
+       0.6005518436431885
+      ],
+      [
+       0.0036454221699386835,
+       0.9989945292472839
+      ],
+      [
+       0.004377892706543207,
+       0.9695936441421509
+      ]
+     ],
+     [
+      [
+       0.9867497086524963,
+       0.04901342839002609
+      ],
+      [
+       0.001979249529540539,
+       0.0029234178364276886
+      ],
+      [
+       0.002132940571755171,
+       0.39565980434417725
+      ],
+      [
+       0.005918973125517368,
+       0.7026466727256775
+      ],
+      [
+       0.9968296885490417,
+       0.8348873257637024
+      ]
+     ]
+    ],
+    "o": [
+     [
+      [
+       0.013102526776492596,
+       0.05408788472414017
+      ],
+      [
+       0.9979719519615173,
+       0.0033771530725061893
+      ],
+      [
+       0.9978390336036682,
+       0.39944466948509216
+      ],
+      [
+       0.9942668080329895,
+       0.691886842250824
+      ],
+      [
+       0.0035886799450963736,
+       0.8120639324188232
+      ]
+     ],
+     [
+      [
+       0.006090295501053333,
+       0.007165844552218914
+      ],
+      [
+       0.002588290721178055,
+       0.2373775988817215
+      ],
+      [
+       0.0023094620555639267,
+       0.5792703628540039
+      ],
+      [
+       0.9961318969726562,
+       0.9987649917602539
+      ],
+      [
+       0.9954981803894043,
+       0.9688366055488586
+      ]
+     ]
+    ],
+    "u": [
+     [
+      [
+       0.011237825267016888,
+       0.08366630971431732
+      ],
+      [
+       0.9734990000724792,
+       0.005592820234596729
+      ],
+      [
+       0.9933698177337646,
+       0.023738304153084755
+      ],
+      [
+       0.9912649989128113,
+       0.9706795811653137
+      ],
+      [
+       0.984053909778595,
+       0.9964879751205444
+      ]
+     ],
+     [
+      [
+       0.9855800867080688,
+       0.39684444665908813
+      ],
+      [
+       0.021355878561735153,
+       0.3288746774196625
+      ],
+      [
+       0.01218623761087656,
+       0.7331162691116333
+      ],
+      [
+       0.018206454813480377,
+       0.9984632730484009
+      ],
+      [
+       0.9896250367164612,
+       0.9884591698646545
+      ]
+     ]
+    ]
+   }
+  },
+  "onset": {
+   "group": "consonant",
+   "rule": "own strokes",
+   "feature_error": NaN,
+   "glance_error": NaN,
+   "pixel_error_at_target": NaN,
+   "error_at_16px": NaN,
+   "constraints": {
+    "pixel": NaN,
+    "feature": NaN,
+    "glance": NaN,
+    "pixel pair": NaN,
+    "feature pair": NaN,
+    "glance pair": NaN
+   },
+   "worst_pairs": {
+    "pixel": "b/c",
+    "feature": "b/c",
+    "glance": "b/c"
+   },
+   "frequency_simplicity_spearman": 0.24812030075187969,
+   "complexity_by_letter": {
+    "b": NaN,
+    "c": NaN,
+    "d": NaN,
+    "f": NaN,
+    "g": NaN,
+    "h": NaN,
+    "j": NaN,
+    "k": NaN,
+    "l": NaN,
+    "m": NaN,
+    "n": NaN,
+    "p": NaN,
+    "r": NaN,
+    "s": NaN,
+    "t": NaN,
+    "v": NaN,
+    "w": NaN,
+    "x": NaN,
+    "y": NaN,
+    "z": NaN
+   },
+   "objective_start": 1.0235308408737183,
+   "objective_end": NaN,
+   "reverted": 40,
+   "shape_swaps": 49,
+   "rejected_by_reason": {
+    "start:fill": 16,
+    "pixel topology": 245,
+    "writing": 1
+   },
+   "objective_evaluations": 243,
+   "violation": {},
+   "rules_broken_at_end": {},
+   "controls": {
+    "b": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "c": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "d": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "f": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "g": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "h": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "j": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "k": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "l": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "m": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "n": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "p": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "r": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "s": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "t": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "v": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "w": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "x": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "y": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ],
+    "z": [
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     [
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ],
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    ]
+   }
+  },
+  "medial": {
+   "group": "consonant",
+   "rule": "squash",
+   "feature_error": NaN,
+   "glance_error": NaN,
+   "pixel_error_at_target": NaN,
+   "error_at_16px": NaN,
+   "constraints": {
+    "pixel": NaN,
+    "feature": NaN,
+    "glance": NaN,
+    "pixel pair": NaN,
+    "feature pair": NaN,
+    "glance pair": NaN
+   },
+   "worst_pairs": {
+    "pixel": "r/l",
+    "feature": "r/l",
+    "glance": "r/l"
+   },
+   "frequency_simplicity_spearman": -0.7999999999999999,
+   "complexity_by_letter": {
+    "r": NaN,
+    "l": NaN,
+    "y": NaN,
+    "w": NaN
+   }
+  },
+  "final": {
+   "group": "consonant",
+   "rule": "squash",
+   "feature_error": NaN,
+   "glance_error": NaN,
+   "pixel_error_at_target": NaN,
+   "error_at_16px": NaN,
+   "constraints": {
+    "pixel": NaN,
+    "feature": NaN,
+    "glance": NaN,
+    "pixel pair": NaN,
+    "feature pair": NaN,
+    "glance pair": NaN
+   },
+   "worst_pairs": {
+    "pixel": "n/l",
+    "feature": "n/l",
+    "glance": "n/l"
+   },
+   "frequency_simplicity_spearman": -1.0,
+   "complexity_by_letter": {
+    "n": NaN,
+    "l": NaN,
+    "r": NaN,
+    "m": NaN,
+    "s": NaN,
+    "y": NaN,
+    "w": NaN
+   }
+  }
+ },
+ "error_by_size": {
+  "8": {
+   "vowel": 1.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "9": {
+   "vowel": 1.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "10": {
+   "vowel": 1.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "11": {
+   "vowel": 0.974,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "12": {
+   "vowel": 0.2226,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "13": {
+   "vowel": 0.1911,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "14": {
+   "vowel": 0.0079,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "15": {
+   "vowel": 0.0049,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "16": {
+   "vowel": 0.0036,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "17": {
+   "vowel": 0.0035,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "18": {
+   "vowel": 0.0039,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "19": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "20": {
+   "vowel": 0.0001,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "21": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "22": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "23": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "24": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "25": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "26": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "27": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  },
+  "28": {
+   "vowel": 0.0,
+   "onset": NaN,
+   "medial": NaN,
+   "final": NaN
+  }
+ },
+ "comfortable_px_per_em": 14,
+ "passage_px2_by_size": {
+  "8": 27511,
+  "9": 34080,
+  "10": 41202,
+  "11": 49365,
+  "12": 60960,
+  "13": 69642,
+  "14": 81985,
+  "15": 86900,
+  "16": 103048,
+  "17": 112930,
+  "18": 120312,
+  "19": 139776,
+  "20": 148986,
+  "21": 169036,
+  "22": 191550,
+  "23": 201593,
+  "24": 215328,
+  "25": 239802,
+  "26": 248430,
+  "27": 271584,
+  "28": 302670
+ },
+ "latin_reference_error": {
+  "feature": 0.009999998845160007,
+  "glance": 0.009999999776482582
+ },
+ "passage": {
+  "ours_px2_at_comfortable": 81985
+ }
+}

@@ -8,8 +8,14 @@
 # At s px/em the guide lines are snapped to whole pixels FIRST (as hinted fonts snap baseline and
 # x-height), then every zone, advance and the line pitch are read off the snapped lines, so all glyphs
 # share the same pixel rows and columns at every size. Gutters and gaps are at least 1 px.
-# The two structures are the layout DP's finalists (out/finalists.json): the best square block and the
+# block and baseline are the layout DP's finalists (out/finalists.json): the best square block and the
 # smallest linear layout within the legibility budget.
+#   brahmic:  a baseline family with Brahmic principles (user): the consonant body sits on the line; low-
+#             choice parts do not take thin slots of their own in the row: the vowel sign sits above the
+#             consonant (like Devanagari e/ai matras), the r/l/y/w medial is subjoined below it (like rakar
+#             and subjoined ya/va), and the final is a half-width form at full body height beside it (like
+#             a half or virama form of a consonant). Only the consonant (or the carrier of a lone vowel) and
+#             the final take width in the line; bands above and below are line height, not width.
 import json
 import os
 import re
@@ -21,11 +27,22 @@ PARTS = ("onset", "medial", "vowel", "final")
 # spacing in em, as render_sample.py: gap between blocks or letters, word space, hairline at affix and
 # root boundaries, the compound mark, punctuation (mean width of render_sample.MARKS)
 SPACING = {"block_gap": .06, "letter_gap": .04, "word_space": .55, "hairline": .10, "hyphen": .30, "punct": .29}
-PITCH = {"block": 1.6, "baseline": 1.35}       # line pitch per tradition (layout_search.py BLOCK/LINEAR_PITCH)
+PITCH = {"block": 1.6, "baseline": 1.35,       # line pitch per tradition (layout_search.py BLOCK/LINEAR_PITCH)
+         "brahmic": 1.6}                          # 1.3125 em of bands + leading (Brahmic body text runs wide)
+BRAHMIC_ZONES = {"vowel": (0., 0., .625, .3125),        # sign above the consonant
+                 "onset": (0., .3125, .625, 1.),        # consonant body on the line
+                 "final": (.625, .3125, 1., 1.),        # half-width final form at body height
+                 "medial": (0., 1., .625, 1.3125)}      # subjoined below
 WHY = {"block": "best square block (Hangul-like reference)", "baseline": "smallest area within the legibility budget"}
 
 
 def load(kind):
+    if kind == "brahmic":
+        zones = dict(BRAHMIC_ZONES)
+        xs = sorted({v for z in zones.values() for v in (z[0], z[2])})
+        ys = sorted({v for z in zones.values() for v in (z[1], z[3])})
+        return {"kind": kind, "zones_em": zones, "xlines": xs, "ylines": ys, "gutter": .0625,
+                "cell_width": 1., "pitch": PITCH[kind], "style": "full"}
     fin = json.load(open(os.path.join(OUT, "finalists.json"), encoding="utf8"))
     lay = next(f["layout"] for f in fin if f["why"] == WHY[kind])
     zones = {p: tuple(lay["zones"][p]) for p in PARTS}
@@ -60,6 +77,8 @@ def element_width(st, geo, e):
         return (geo["cell"] if e[0] == "B" else geo["half"]) + sp["block_gap"]
     if e[0] == "H":
         return geo["advance"]["onset"] + sp["letter_gap"]
+    if st["kind"] == "brahmic":                    # consonant (or lone-vowel carrier) + final; marks no width
+        return geo["advance"]["onset"] + (geo["advance"]["final"] if e[4] else 0) + sp["letter_gap"]
     return sum(geo["advance"][p] + sp["letter_gap"] for p, sym in zip(PARTS, e[1:]) if sym)
 
 

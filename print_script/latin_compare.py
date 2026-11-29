@@ -30,6 +30,7 @@ from PIL import ImageFont
 OUT = SS.OUT
 GLOBASA_LATIN = "abcdefghijklmnoprstuvwxyz"
 LATIN_PITCH = 1.35
+GLYPHS = os.environ.get("PRINT_SCRIPT_GLYPHS", "hybrid")     # hybrid (hybrid_glyphs.py) | stroke (stroke_glyphs.py)
 font_path = SS.SETS["Latin"][0]
 
 # letters weighted by their Globasa frequency (Doxo tokens), as the script's slots are weighted by theirs
@@ -73,7 +74,7 @@ result = {"latin": {"alphabet": GLOBASA_LATIN, "px_per_em": latin_px, "pitch_px"
                     "distinctness_by_size": {str(k): round(v, 4) for k, v in curve.items()}},
           "elements": total, "structures": {}}
 for kind in ("block", "baseline"):
-    path = os.path.join(OUT, f"hybrid_{kind}.json")
+    path = os.path.join(OUT, f"{GLYPHS}_{kind}.json")
     if not os.path.exists(path):
         continue
     hy = json.load(open(path, encoding="utf8"))
@@ -94,5 +95,5 @@ for kind in ("block", "baseline"):
           f"-> {o / l:.2f}x  (glyphs optimised {hy['steps']} steps)", flush=True)
     for t in top[:8]:
         print(f"    {t['syllable']:5} {t['share']:.3f}  ours {t['ours_px2']:5.0f}  Latin {t['latin_px2']:5.0f}")
-with open(os.path.join(OUT, "latin_compare.json"), "w", encoding="utf8") as fh:
+with open(os.path.join(OUT, f"latin_compare{'' if GLYPHS == 'hybrid' else '_' + GLYPHS}.json"), "w", encoding="utf8") as fh:
     json.dump(result, fh, ensure_ascii=False, indent=1)

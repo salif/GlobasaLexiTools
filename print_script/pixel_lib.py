@@ -215,3 +215,28 @@ def douglas_peucker(pts, eps):
     if dmax <= eps:
         return [pts[0], pts[-1]]
     return douglas_peucker(pts[:k + 1], eps)[:-1] + douglas_peucker(pts[k:], eps)
+
+
+def zhang_suen(img):
+    """Zhang-Suen thinning (1984) of a binary image to a one-pixel skeleton."""
+    img = img.copy().astype(np.uint8)
+    changed = True
+    while changed:
+        changed = False
+        for step in (0, 1):
+            p = np.pad(img, 1)
+            rm = []
+            for y, x in zip(*np.nonzero(img)):
+                n = [p[y, x + 1], p[y, x + 2], p[y + 1, x + 2], p[y + 2, x + 2], p[y + 2, x + 1], p[y + 2, x],
+                     p[y + 1, x], p[y, x]]
+                b = sum(n)
+                a = sum(n[i] == 0 and n[(i + 1) % 8] == 1 for i in range(8))
+                if 2 <= b <= 6 and a == 1:
+                    if step == 0 and n[0] * n[2] * n[4] == 0 and n[2] * n[4] * n[6] == 0:
+                        rm.append((y, x))
+                    if step == 1 and n[0] * n[2] * n[6] == 0 and n[0] * n[4] * n[6] == 0:
+                        rm.append((y, x))
+            for y, x in rm:
+                img[y, x] = 0
+            changed |= bool(rm)
+    return img

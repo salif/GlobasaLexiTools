@@ -160,3 +160,12 @@ Plan: `~/.claude/plans/mossy-dreaming-bentley.md`. One entry per milestone, newe
 
   Baseline glance errors at 16 px/em: first consonant 0.07%, mark 3.5%, vowel 0%, final 0.05% (Latin 1% by calibration).
 - **Open problem: the glyphs don't look good yet.** Baseline finals are smudges in their 4-pixel-wide zone, the vowels are weak, and the first consonants are crude. Topology is fixed by the starts, and the baseline starts are only the block pixel font resampled. Next: starts made for each structure (`pixel_glyphs.py` per structure, or the stroke library), and a minimum zone width so finals can't shrink into blobs.
+
+## Checkpoint: stroke glyphs with a feature-based reader (before going back to the drawing board)
+`stroke_glyphs.py` (experimental), `structures.py` (+ Brahmic structure). What it has:
+- Letters as at most 2 B-spline strokes, a Latin-calibrated feature reader (line ends, junctions, oriented lines and curves; Pelli 2006, Fiset 2008) plus a glance reader. The screen-pixel reader only sets the size limit.
+- Complexity minimised subject to error ≤ ε (mean and worst pair, scaled by functional load); pen 2 px at 16 px/em (early system fonts); the low-resolution rendering must show the same topology.
+- Joint consonants: medial and final forms derived by one rule per position (squash / drop the stem).
+- Frequency-ordered reassignment, simplification moves, a greedy frequency-ordered construction.
+
+Results were not good enough: letters too similar and too complicated. The thin zones of every structure tested can't hold distinct letters with a 2 px pen, and the greedy construction's exact rules (fill all four edges, derived forms in 3-pixel zones) leave few or no admissible single strokes. Stopped here at your request to rethink letter generation.

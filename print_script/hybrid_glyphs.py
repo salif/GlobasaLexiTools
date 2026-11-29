@@ -148,30 +148,6 @@ def complexity(imgs):
     return tv ** 2 / (imgs.sum((1, 2)) + 1e-3)
 
 
-def zhang_suen(img):
-    img = img.copy().astype(np.uint8)
-    changed = True
-    while changed:
-        changed = False
-        for step in (0, 1):
-            p = np.pad(img, 1)
-            rm = []
-            for y, x in zip(*np.nonzero(img)):
-                n = [p[y, x + 1], p[y, x + 2], p[y + 1, x + 2], p[y + 2, x + 2], p[y + 2, x + 1], p[y + 2, x],
-                     p[y + 1, x], p[y, x]]
-                b = sum(n)
-                a = sum(n[i] == 0 and n[(i + 1) % 8] == 1 for i in range(8))
-                if 2 <= b <= 6 and a == 1:
-                    if step == 0 and n[0] * n[2] * n[4] == 0 and n[2] * n[4] * n[6] == 0:
-                        rm.append((y, x))
-                    if step == 1 and n[0] * n[2] * n[6] == 0 and n[0] * n[4] * n[6] == 0:
-                        rm.append((y, x))
-            for y, x in rm:
-                img[y, x] = 0
-            changed |= bool(rm)
-    return img
-
-
 def topology(ink):
     _, parts = scipy.ndimage.label(ink, structure=np.ones((3, 3)))
     bg, nb = scipy.ndimage.label(~ink)
@@ -275,7 +251,7 @@ def admissible(phi_i, part, start_topology):
     depth_screen = float(scipy.ndimage.distance_transform_edt(ink).max()) * SCREEN_PX / SDF_PX_PER_EM
     if depth_screen > HALF_STROKE_PX:
         return reject("thickness")
-    sk = zhang_suen(ink)
+    sk = PL.zhang_suen(ink)
     adj = PL.pixel_graph(sk)
     left, strokes = set(adj), 0
     while left:
@@ -328,7 +304,7 @@ def start_field(grid, part):
         if (grid.shape[0] > grid.shape[1]) != (h > w) and grid.shape[0] != grid.shape[1]:
             grid = np.rot90(grid)
         up = np.array(Image.fromarray((grid * 255).astype(np.uint8)).resize((w, h), Image.NEAREST)) > 127
-        up = scipy.ndimage.binary_dilation(zhang_suen(up).astype(bool), np.ones((FILL_TOL, FILL_TOL)))
+        up = scipy.ndimage.binary_dilation(PL.zhang_suen(up).astype(bool), np.ones((FILL_TOL, FILL_TOL)))
     else:
         up = np.array(Image.fromarray((grid * 255).astype(np.uint8)).resize((w, h), Image.NEAREST)) > 127
     return (scipy.ndimage.distance_transform_edt(~up) - scipy.ndimage.distance_transform_edt(up)).astype(np.float32)

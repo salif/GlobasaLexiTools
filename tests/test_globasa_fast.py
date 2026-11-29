@@ -152,3 +152,56 @@ def test_mst_nan_defers_to_stanza():
     import numpy as np
     m = np.zeros((4, 4)); m[1, 2] = np.nan
     assert globasa_fast.chuliu_edmonds_one_root(m) is None
+
+
+# ---- print-script glyph assignment (print_script/search.py) -----------------------------------
+needs_script_search = pytest.mark.skipif(
+    not hasattr(globasa_fast, "anneal_slot"),
+    reason="globasa_fast built before script_search.rs: rebuild with ./setup.sh --fast")
+
+
+def _script_problem(seed, n=8, m=7, k=60):
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    W = rng.random((n, n)).astype(np.float32)
+    W = (W + W.T) / 2
+    np.fill_diagonal(W, 0)
+    Q = rng.random((k, k)).astype(np.float32) ** 4
+    Q = (Q + Q.T) / 2
+    np.fill_diagonal(Q, 0)
+    close = rng.random((k, k)) < .02
+    close = close | close.T
+    np.fill_diagonal(close, False)
+    unit = rng.random((m, k)).astype(np.float32)
+    return W, Q, close, unit, [(n - 1, 0)]
+
+
+@needs_script_search
+def test_slot_cost_matches_python():
+    import numpy as np
+    sys.path.insert(0, os.path.join(ROOT, "print_script"))
+    import search
+    for seed in range(5):
+        W, Q, close, unit, fixed = _script_problem(seed)
+        rng = np.random.default_rng(seed)
+        a = np.concatenate([rng.choice(np.arange(1, len(Q)), len(unit), replace=False), [0]])
+        assert globasa_fast.slot_cost(W, Q, unit, a.tolist(), 1.3) == pytest.approx(
+            search.cost(a, W, Q, unit, 1.3), rel=1e-5)
+
+
+@needs_script_search
+def test_anneal_slot_as_good_as_python():
+    sys.path.insert(0, os.path.join(ROOT, "print_script"))
+    import search
+    for seed in range(3):
+        W, Q, close, unit, fixed = _script_problem(seed)
+        py = min(search.anneal_chain(W, Q, close, unit, fixed, seed + r, 3000, 1., 1., 1e-4)[0]
+                 for r in range(4))
+        runs = globasa_fast.anneal_slot(W, Q, close, unit, [list(f) for f in fixed], seed, 8, 3000,
+                                        1., 1., 1e-4)
+        best_cost, a = min(runs)
+        assert len(set(a[:len(unit)])) == len(unit) and 0 not in a[:len(unit)]
+        assert not any(close[a[i], a[j]] for i in range(len(a)) for j in range(len(a)) if i != j)
+        assert best_cost == pytest.approx(search.cost(__import__("numpy").array(a), W, Q, unit, 1.),
+                                          rel=1e-5)
+        assert best_cost <= py * 1.02          # different random streams: equal up to noise

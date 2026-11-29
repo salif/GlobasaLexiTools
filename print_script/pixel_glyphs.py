@@ -10,7 +10,7 @@
 # background); geometry from maximal digital straight segments of the traced skeleton (corners where they
 # turn >= CORNER_DEG); complexity (perimeter^2 / ink, Pelli) on the rendered traced form, so staircases
 # count as no detail.
-# Hard constraints (rejected moves): 1-px strokes (no 2x2 ink block), one connected shape (8-neighbour),
+# Hard constraints (rejected moves): 1-px strokes (no 2x2 ink block), at most 2 parts (8-neighbour),
 # at most 2 strokes (odd-degree pixels / 2 on the thin pixel graph), open counters >= MIN_HOLE pixels,
 # onsets fill their zone (full extent both ways, 3 quadrants, centred), no glyph equals another's 180-
 # degree turn, strict pairs at least STRICT_TAU x tau apart upright and rotated.
@@ -35,6 +35,7 @@ PX_PER_EM = 16
 STEPS = int(os.environ.get("PIXEL_STEPS", 4000))   # annealing steps per slot
 T_START, T_END = .05, .0005
 MIN_HOLE = 2
+MAX_PARTS = 2                 # separate parts (calibrate_sdf.py: Latin i j, Kana ハ ニ)
 # easy to write (user: even in pixel form): from the traced skeleton path, at most MAX_CORNERS corners,
 # no turn sharper than MIN_TURN_DEG interior angle, i.e. no near-retrace; sharp apexes like A or Λ
 # (~40 deg) stay allowed (user; Callendar: sharp joins under 90 deg are the easiest to write); writing
@@ -145,17 +146,21 @@ def valid(g, part):
     if (g[:-1, :-1] & g[1:, :-1] & g[:-1, 1:] & g[1:, 1:]).any():        # 1-px strokes
         return False
     adj = pixel_graph(g)
-    start = next(iter(adj))
-    seen, todo = {start}, [start]
-    while todo:
-        p = todo.pop()
-        for q in adj[p] - seen:
-            seen.add(q)
-            todo.append(q)
-    if len(seen) != len(adj):
-        return False
-    odd = sum(len(v) % 2 for v in adj.values())
-    if len(adj) > 1 and max(1, odd // 2) > 2:                           # at most 2 strokes
+    # up to MAX_PARTS separate parts (calibrated on real scripts: Latin i j, Kana ハ ニ have two), and
+    # at most 2 strokes in all: each part needs max(1, odd-degree pixels / 2) strokes
+    left, strokes, parts = set(adj), 0, 0
+    while left:
+        start = left.pop()
+        comp, todo = {start}, [start]
+        while todo:
+            p = todo.pop()
+            for q in adj[p] - comp:
+                comp.add(q)
+                todo.append(q)
+        left -= comp
+        parts += 1
+        strokes += max(1, sum(len(adj[p]) % 2 for p in comp) // 2)
+    if parts > MAX_PARTS or strokes > 2:
         return False
     # counters: background components not touching the border must have >= MIN_HOLE pixels
     bg = ~g.astype(bool)

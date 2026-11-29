@@ -1,0 +1,181 @@
+{
+ "iters": 300,
+ "slots": {
+  "onset": {
+   "pixel_start": 63.63649368286133,
+   "start_constraints_ok": 20,
+   "adam": {
+    "final_loss": 3.9763846397399902,
+    "loss_at": [
+     63.6365,
+     7.2297,
+     5.1554,
+     3.9806
+    ],
+    "constraints_ok": 11,
+    "glyphs": 20,
+    "outline_cost": 1.2645479440689087,
+    "outline_broken": 0
+   },
+   "lbfgs": {
+    "final_loss": 2.1919729709625244,
+    "loss_at": [
+     63.6365,
+     2.2011,
+     2.1926,
+     2.192
+    ],
+    "constraints_ok": 8,
+    "glyphs": 20,
+    "outline_cost": 0.7772284895181656,
+    "outline_broken": 0
+   },
+   "muon": {
+    "final_loss": 2.540989637374878,
+    "loss_at": [
+     63.6365,
+     6.6163,
+     3.5824,
+     2.5441
+    ],
+    "constraints_ok": 10,
+    "glyphs": 20,
+    "outline_cost": 0.9022023379802704,
+    "outline_broken": 0
+   },
+   "best_optimiser": "lbfgs"
+  },
+  "medial": {
+   "pixel_start": 1.946584701538086,
+   "start_constraints_ok": 4,
+   "adam": {
+    "final_loss": 1.038980484008789,
+    "loss_at": [
+     1.9466,
+     1.1661,
+     1.0618,
+     1.039
+    ],
+    "constraints_ok": 4,
+    "glyphs": 4,
+    "outline_cost": 0.6319112777709961,
+    "outline_broken": 0
+   },
+   "lbfgs": {
+    "final_loss": 1.029579758644104,
+    "loss_at": [
+     1.9466,
+     1.0309,
+     1.0297,
+     1.0296
+    ],
+    "constraints_ok": 4,
+    "glyphs": 4,
+    "outline_cost": 0.5887298285961151,
+    "outline_broken": 0
+   },
+   "muon": {
+    "final_loss": 1.116234302520752,
+    "loss_at": [
+     1.9466,
+     1.4342,
+     1.2513,
+     1.1167
+    ],
+    "constraints_ok": 4,
+    "glyphs": 4,
+    "outline_cost": 0.6729074716567993,
+    "outline_broken": 0
+   },
+   "best_optimiser": "lbfgs"
+  },
+  "vowel": {
+   "pixel_start": 534.5490112304688,
+   "start_constraints_ok": 5,
+   "adam": {
+    "final_loss": 5.638240814208984,
+    "loss_at": [
+     534.549,
+     7.0821,
+     6.4813,
+     5.6482
+    ],
+    "constraints_ok": 3,
+    "glyphs": 5,
+    "outline_cost": 2.511300563812256,
+    "outline_broken": 0
+   },
+   "lbfgs": {
+    "final_loss": 1.5749099254608154,
+    "loss_at": [
+     534.549,
+     1.5792,
+     1.575,
+     1.5749
+    ],
+    "constraints_ok": 5,
+    "glyphs": 5,
+    "outline_cost": 0.5571731626987457,
+    "outline_broken": 0
+   },
+   "muon": {
+    "final_loss": 2.0658376216888428,
+    "loss_at": [
+     534.549,
+     6.0273,
+     3.4695,
+     2.0696
+    ],
+    "constraints_ok": 3,
+    "glyphs": 5,
+    "outline_cost": 0.7184696346521378,
+    "outline_broken": 0
+   },
+   "best_optimiser": "lbfgs"
+  },
+  "final": {
+   "pixel_start": 5.558477878570557,
+   "start_constraints_ok": 7,
+   "adam": {
+    "final_loss": 1.2863401174545288,
+    "loss_at": [
+     5.5585,
+     1.6527,
+     1.4058,
+     1.2866
+    ],
+    "constraints_ok": 6,
+    "glyphs": 7,
+    "outline_cost": 0.556858092546463,
+    "outline_broken": 0
+   },
+   "lbfgs": {
+    "final_loss": 5.5325798988342285,
+    "loss_at": [
+     5.5585,
+     5.5326,
+     5.5326,
+     5.5326
+    ],
+    "constraints_ok": 7,
+    "glyphs": 7,
+    "outline_cost": 2.3475181460380554,
+    "outline_broken": 0
+   },
+   "muon": {
+    "final_loss": 1.4507725238800049,
+    "loss_at": [
+     5.5585,
+     2.6135,
+     1.8153,
+     1.4516
+    ],
+    "constraints_ok": 6,
+    "glyphs": 7,
+    "outline_cost": 0.5820859968662262,
+    "outline_broken": 0
+   },
+   "best_optimiser": "adam"
+  }
+ }
+}

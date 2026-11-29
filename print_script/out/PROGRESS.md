@@ -88,3 +88,35 @@ Plan: `~/.claude/plans/mossy-dreaming-bentley.md`. One entry per milestone, newe
 
 - **The pixel font looks like a genuine sprite script.** The marks became the simplest shapes (a tick, two corners, a small box), as low choice predicts. The traced print forms are angular, because the straight-segment tracing has no curves yet. A few first consonants still look scribbly.
 - **Bug found and fixed:** invalid rasterised starts were "repaired" by random pixel flips, which leaves noise; such starts are now seeded from other valid pool shapes (`.wolf/buglog.json`).
+
+### M6 SDF + dual contouring: first run (invalid comparison, fixed)
+`sdf_glyphs.py`: start from the pixel font's distance fields; Adam, L-BFGS and Muon for 300 iterations each; outline by 2-D dual contouring.
+- **Optimisers:** L-BFGS gave the lowest loss on first consonant, mark and vowel (2.19, 1.03, 1.58) but stalled on finals (line search). Adam was best on finals (1.29). **Muon was consistently second:** competitive, never best, which fits its design for weight matrices.
+- **But the glyphs became ink blobs.** Perimetric complexity is lowest for filled shapes and nothing limited stroke thickness. Topology also broke (only 8–11 of 20 first consonants stayed valid). So those low outline scores are not a fair comparison.
+- **Fix:** a thickness constraint (φ may not go deeper than half a stroke inside the ink). Rerun after the finalists. A differentiable topology term remains an open item.
+- **Calibrated on real scripts** (your rule: constraints must let SDF versions of Latin, Kana etc. pass). `calibrate_sdf.py` → `out/sdf_calibration.json`, using DejaVu Sans (52 Latin), M+ 2c (92 Kana) and Nanum Gothic (28 Hangul) letters in the 7×11 px first-consonant zone.
+  - Thickness ceiling = **1.62 px** (Latin's 95th percentile). My first guess, 0.75, would have rejected most Latin letters; a blob is ~3.5 px deep, so blobs stay excluded.
+  - Up to **2 parts** (Latin 100%, Kana 91%, Hangul 89%). The pixel font's "one connected shape" rule is relaxed to match: Latin *i* *j* and Kana ハ ニ have two parts.
+  - The Eikonal residual of real fields is ~0, which confirms that penalty.
+  - Your design rules (at most 2 strokes, easy writing, slot fill) are deliberately not calibrated.
+- **Reference sheet** (your request): `reference_sdf.py` → `out/reference_sdf.png`. Latin, Hiragana, Katakana and Hangul letters as low-resolution SDF fonts in the 7×11 px zone (16 px/em): their pixel sign pattern, and the shape dual-contoured from the field. They stay recognisable; notches remain only where strokes are about one pixel wide.
+  - The first version showed **wedge artifacts** (C, D, O): greedy loop tracing joined the wrong loops at saddle cells. Fixed by reconstructing the shape as the union of dual quads (`sdf_lib.dual_quads`), now also used by `sdf_glyphs.py`.
+  - **Better rendering** (your request): `sdf_lib.render_sdf` displays the fields as SDF fonts are actually rendered (Green 2007: bilinear field, one-pixel smoothstep). It's smoother than the dual-contoured shapes, especially on curves; the sheet now shows sign pattern, SDF rendering and dual-contoured shape. Single-channel SDFs round corners slightly; multi-channel SDFs (MSDF, Chlumský 2015) would keep them (not implemented).
+  - **Typographic scaling** (your request): reference letters were stretched to fill the zone. They're now set at 16 px/em at their natural size and position: Latin on a shared baseline with x-height, ascenders, descenders and proportional advances; Kana and Hangul in their em squares. At this scale the SDF rendering looks like real text.
+  - **Recalibrated at that scale** (half the thickest stroke, 5th/50th/95th percentile): Latin 0.75/0.90/1.01 px, Kana 0.88/1.08/1.23, Hangul 0.62/0.71/0.77. The SDF thickness ceiling is now **1.23 px** (the largest per-script 95th percentile); stretching had inflated it to 1.62. Parts ≤ 2: Latin 100%, Kana 91%, Hangul 89%.
+
+## Generalised tengwaritis cap (your feedback: "too much tengwaritis")
+- Template families come from each shape's strokes (stem-like, bar-like, where the other strokes sit, loop). The earlier linear finalist had 12 of 20 first consonants in one family.
+- Cap: at most 4 per family, with one Lagrange multiplier per family (subgradient updates). Finalists rerun (`review.html` runs `2026-11-29_172227`, `_172747`, `_173311`):
+
+| Finalist | Final cost | Template caps |
+|---|---|---|
+| square block (Hangul-like) | **3.761** (before 3.989) | met: largest family 4, 8 families |
+| most legible block | 4.001 | met: largest family 4, 8 families |
+| linear, square + arcs | 5.568 | not met: largest family 6, 6 families |
+
+## Smallest comfortable size per script (your request)
+`script_sizes.py` → `out/script_sizes.json`. An ideal observer in screen pixels: real pixel coverage at s px/em, eye blur 0.6 px, white pixel noise calibrated so Latin lowercase at 16 px/em has 1% identification error.
+- **Results:** Latin lowercase 16 (anchor), capitals 14, Hiragana 11, Katakana 12, Hangul syllable blocks 17 px/em. These are relative estimates from one model and one calibration point.
+- A first version used the cycles-per-em observer, which is nearly scale-invariant and gave Kana 8 px/em: the eye and the pixel grid must be physical.
+- **This is the measure your goal needs:** a passage's pixels = area at 1 em × (comfortable px/em)². Our script's alphabets should be scored this way next.

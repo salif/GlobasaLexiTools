@@ -1,0 +1,1431 @@
+{
+ "calibration": {
+  "HALF_STROKE": 1.1822205579823055,
+  "MIN_HOLE_PX2": 3.853125,
+  "MAX_PARTS": 2,
+  "pass_thickness": {
+   "Latin": 1.0,
+   "Kana": 0.902,
+   "Hangul": 1.0
+  },
+  "pass_counters": {
+   "Latin": 1.0,
+   "Kana": 0.967,
+   "Hangul": 1.0
+  },
+  "pass_parts<=2": {
+   "Latin": 1.0,
+   "Kana": 0.913,
+   "Hangul": 0.893
+  },
+  "eikonal_median": {
+   "Latin": 0.001,
+   "Kana": 0.003,
+   "Hangul": 0.0
+  },
+  "depth_px_by_script": {
+   "Latin": [
+    0.75,
+    0.9,
+    1.01
+   ],
+   "Kana": [
+    0.88,
+    1.08,
+    1.23
+   ],
+   "Hangul": [
+    0.62,
+    0.71,
+    0.77
+   ]
+  },
+  "zone_px": [
+   11,
+   7
+  ],
+  "references": {
+   "Latin": "DejaVuSans.ttf (52 letters)",
+   "Kana": "mplus-2c-medium.ttf (92 letters)",
+   "Hangul": "NanumGothic.ttf (28 letters)"
+  }
+ },
+ "letters": [
+  {
+   "script": "Latin",
+   "char": "a",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": 12.34375,
+   "eikonal_median": 0.005012060475078073
+  },
+  {
+   "script": "Latin",
+   "char": "b",
+   "max_depth_px": 0.9519716382329886,
+   "parts": 1,
+   "smallest_counter_px2": 27.0,
+   "eikonal_median": 0.0023066252392872633
+  },
+  {
+   "script": "Latin",
+   "char": "c",
+   "max_depth_px": 0.7905694150420949,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Latin",
+   "char": "d",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": 26.90625,
+   "eikonal_median": 0.002858937518165461
+  },
+  {
+   "script": "Latin",
+   "char": "e",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 1,
+   "smallest_counter_px2": 10.203125,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Latin",
+   "char": "f",
+   "max_depth_px": 0.9762812094883317,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "g",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": 26.15625,
+   "eikonal_median": 0.008036282678620776
+  },
+  {
+   "script": "Latin",
+   "char": "h",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "i",
+   "max_depth_px": 0.75,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "j",
+   "max_depth_px": 0.75,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "k",
+   "max_depth_px": 0.7603453162872774,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 6.661338147750939e-16
+  },
+  {
+   "script": "Latin",
+   "char": "l",
+   "max_depth_px": 0.75,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "m",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 4.440892098500626e-16
+  },
+  {
+   "script": "Latin",
+   "char": "n",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "o",
+   "max_depth_px": 0.7905694150420949,
+   "parts": 1,
+   "smallest_counter_px2": 27.46875,
+   "eikonal_median": 0.009411000607679076
+  },
+  {
+   "script": "Latin",
+   "char": "p",
+   "max_depth_px": 0.9519716382329886,
+   "parts": 1,
+   "smallest_counter_px2": 27.0,
+   "eikonal_median": 0.0025542160161939886
+  },
+  {
+   "script": "Latin",
+   "char": "q",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": 26.90625,
+   "eikonal_median": 0.0032701761749620584
+  },
+  {
+   "script": "Latin",
+   "char": "r",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "s",
+   "max_depth_px": 0.7905694150420949,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.008036282678620776
+  },
+  {
+   "script": "Latin",
+   "char": "t",
+   "max_depth_px": 0.9762812094883317,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "u",
+   "max_depth_px": 0.9519716382329886,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "v",
+   "max_depth_px": 0.8385254915624212,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.014293316239042952
+  },
+  {
+   "script": "Latin",
+   "char": "w",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.009090893089798935
+  },
+  {
+   "script": "Latin",
+   "char": "x",
+   "max_depth_px": 0.9100137361600648,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.011431038385892878
+  },
+  {
+   "script": "Latin",
+   "char": "y",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.015897682486037512
+  },
+  {
+   "script": "Latin",
+   "char": "z",
+   "max_depth_px": 0.9100137361600648,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 6.661338147750939e-16
+  },
+  {
+   "script": "Latin",
+   "char": "A",
+   "max_depth_px": 0.9519716382329886,
+   "parts": 1,
+   "smallest_counter_px2": 12.46875,
+   "eikonal_median": 0.01471060462178203
+  },
+  {
+   "script": "Latin",
+   "char": "B",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 1,
+   "smallest_counter_px2": 14.96875,
+   "eikonal_median": 0.0005277758168248381
+  },
+  {
+   "script": "Latin",
+   "char": "C",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.008036282678620776
+  },
+  {
+   "script": "Latin",
+   "char": "D",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": 53.359375,
+   "eikonal_median": 0.0007532141075943244
+  },
+  {
+   "script": "Latin",
+   "char": "E",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "F",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "G",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.003445877415420795
+  },
+  {
+   "script": "Latin",
+   "char": "H",
+   "max_depth_px": 0.9762812094883317,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "I",
+   "max_depth_px": 0.75,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "J",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "K",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 6.661338147750939e-16
+  },
+  {
+   "script": "Latin",
+   "char": "L",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "M",
+   "max_depth_px": 0.9762812094883317,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0013176964034634642
+  },
+  {
+   "script": "Latin",
+   "char": "N",
+   "max_depth_px": 1.125,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "O",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": 58.359375,
+   "eikonal_median": 0.009090893089798935
+  },
+  {
+   "script": "Latin",
+   "char": "P",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 1,
+   "smallest_counter_px2": 17.46875,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "Q",
+   "max_depth_px": 0.9100137361600648,
+   "parts": 1,
+   "smallest_counter_px2": 58.359375,
+   "eikonal_median": 0.009063124337724826
+  },
+  {
+   "script": "Latin",
+   "char": "R",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 1,
+   "smallest_counter_px2": 16.625,
+   "eikonal_median": 0.0018925834462888425
+  },
+  {
+   "script": "Latin",
+   "char": "S",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.008036282678620776
+  },
+  {
+   "script": "Latin",
+   "char": "T",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "U",
+   "max_depth_px": 0.875,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Latin",
+   "char": "V",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.015897682486037512
+  },
+  {
+   "script": "Latin",
+   "char": "W",
+   "max_depth_px": 1.0307764064044151,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.008036282678620776
+  },
+  {
+   "script": "Latin",
+   "char": "X",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.015897682486037512
+  },
+  {
+   "script": "Latin",
+   "char": "Y",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006570951537074432
+  },
+  {
+   "script": "Latin",
+   "char": "Z",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.00048438608795953186
+  },
+  {
+   "script": "Kana",
+   "char": "あ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": 5.671875,
+   "eikonal_median": 0.005741221218082404
+  },
+  {
+   "script": "Kana",
+   "char": "い",
+   "max_depth_px": 0.875,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006571965395647084
+  },
+  {
+   "script": "Kana",
+   "char": "う",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Kana",
+   "char": "え",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.004110634181414552
+  },
+  {
+   "script": "Kana",
+   "char": "お",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 2,
+   "smallest_counter_px2": 6.03125,
+   "eikonal_median": 0.003562251396143301
+  },
+  {
+   "script": "Kana",
+   "char": "か",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.009569927483233487
+  },
+  {
+   "script": "Kana",
+   "char": "き",
+   "max_depth_px": 1.0680004681646913,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.003562251396143301
+  },
+  {
+   "script": "Kana",
+   "char": "く",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.007841336864029436
+  },
+  {
+   "script": "Kana",
+   "char": "け",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0018223163032343725
+  },
+  {
+   "script": "Kana",
+   "char": "こ",
+   "max_depth_px": 0.9100137361600648,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.00195500622325373
+  },
+  {
+   "script": "Kana",
+   "char": "さ",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.004104821349196874
+  },
+  {
+   "script": "Kana",
+   "char": "し",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0023211099955520176
+  },
+  {
+   "script": "Kana",
+   "char": "す",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": 8.828125,
+   "eikonal_median": 0.0032701761749620584
+  },
+  {
+   "script": "Kana",
+   "char": "せ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0007114222259027025
+  },
+  {
+   "script": "Kana",
+   "char": "そ",
+   "max_depth_px": 1.125,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0032863548097477047
+  },
+  {
+   "script": "Kana",
+   "char": "た",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.004104821349196874
+  },
+  {
+   "script": "Kana",
+   "char": "ち",
+   "max_depth_px": 1.118033988749895,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0032863548097477047
+  },
+  {
+   "script": "Kana",
+   "char": "つ",
+   "max_depth_px": 0.9762812094883317,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Kana",
+   "char": "て",
+   "max_depth_px": 1.125,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.003478103390981535
+  },
+  {
+   "script": "Kana",
+   "char": "と",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Kana",
+   "char": "な",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 3,
+   "smallest_counter_px2": 7.4375,
+   "eikonal_median": 0.008036282678620776
+  },
+  {
+   "script": "Kana",
+   "char": "に",
+   "max_depth_px": 0.9013878188659973,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0018223163032343725
+  },
+  {
+   "script": "Kana",
+   "char": "ぬ",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 1,
+   "smallest_counter_px2": 3.609375,
+   "eikonal_median": 0.013975850863654715
+  },
+  {
+   "script": "Kana",
+   "char": "ね",
+   "max_depth_px": 1.231107225224513,
+   "parts": 1,
+   "smallest_counter_px2": 5.984375,
+   "eikonal_median": 0.004110634181414552
+  },
+  {
+   "script": "Kana",
+   "char": "の",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": 20.15625,
+   "eikonal_median": 0.010587075047077787
+  },
+  {
+   "script": "Kana",
+   "char": "は",
+   "max_depth_px": 1.118033988749895,
+   "parts": 2,
+   "smallest_counter_px2": 6.5,
+   "eikonal_median": 0.0022533122158828744
+  },
+  {
+   "script": "Kana",
+   "char": "ひ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": 0.015625,
+   "eikonal_median": 0.007841336864029436
+  },
+  {
+   "script": "Kana",
+   "char": "ふ",
+   "max_depth_px": 1.0680004681646913,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.011776107301061378
+  },
+  {
+   "script": "Kana",
+   "char": "へ",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.005820027590297205
+  },
+  {
+   "script": "Kana",
+   "char": "ほ",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 2,
+   "smallest_counter_px2": 5.421875,
+   "eikonal_median": 0.0022533122158828744
+  },
+  {
+   "script": "Kana",
+   "char": "ま",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": 7.40625,
+   "eikonal_median": 0.0025542160161939886
+  },
+  {
+   "script": "Kana",
+   "char": "み",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 1,
+   "smallest_counter_px2": 7.984375,
+   "eikonal_median": 0.007841336864029436
+  },
+  {
+   "script": "Kana",
+   "char": "む",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 2,
+   "smallest_counter_px2": 6.265625,
+   "eikonal_median": 0.004110634181414552
+  },
+  {
+   "script": "Kana",
+   "char": "め",
+   "max_depth_px": 1.118033988749895,
+   "parts": 1,
+   "smallest_counter_px2": 8.734375,
+   "eikonal_median": 0.013975850863654715
+  },
+  {
+   "script": "Kana",
+   "char": "も",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.001481880759510612
+  },
+  {
+   "script": "Kana",
+   "char": "や",
+   "max_depth_px": 1.231107225224513,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.01116334103191563
+  },
+  {
+   "script": "Kana",
+   "char": "ゆ",
+   "max_depth_px": 1.2562344526401112,
+   "parts": 1,
+   "smallest_counter_px2": 14.171875,
+   "eikonal_median": 0.007841336864029436
+  },
+  {
+   "script": "Kana",
+   "char": "よ",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 1,
+   "smallest_counter_px2": 8.9375,
+   "eikonal_median": 0.003478103390981535
+  },
+  {
+   "script": "Kana",
+   "char": "ら",
+   "max_depth_px": 0.9762812094883317,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.004110634181414552
+  },
+  {
+   "script": "Kana",
+   "char": "り",
+   "max_depth_px": 1.231107225224513,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.004110634181414552
+  },
+  {
+   "script": "Kana",
+   "char": "る",
+   "max_depth_px": 1.0680004681646913,
+   "parts": 1,
+   "smallest_counter_px2": 5.234375,
+   "eikonal_median": 0.009090893089798935
+  },
+  {
+   "script": "Kana",
+   "char": "れ",
+   "max_depth_px": 1.125,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0014210614419618572
+  },
+  {
+   "script": "Kana",
+   "char": "ろ",
+   "max_depth_px": 1.118033988749895,
+   "parts": 1,
+   "smallest_counter_px2": 0.03125,
+   "eikonal_median": 0.00602461551226352
+  },
+  {
+   "script": "Kana",
+   "char": "わ",
+   "max_depth_px": 1.1858541225631423,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.003445877415420795
+  },
+  {
+   "script": "Kana",
+   "char": "を",
+   "max_depth_px": 1.118033988749895,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.005012060475078073
+  },
+  {
+   "script": "Kana",
+   "char": "ん",
+   "max_depth_px": 1.231107225224513,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.013975850863654715
+  },
+  {
+   "script": "Kana",
+   "char": "ア",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0022630323940977526
+  },
+  {
+   "script": "Kana",
+   "char": "イ",
+   "max_depth_px": 1.1792476415070754,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.003478103390981535
+  },
+  {
+   "script": "Kana",
+   "char": "ウ",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.000814625651834211
+  },
+  {
+   "script": "Kana",
+   "char": "エ",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "オ",
+   "max_depth_px": 1.231107225224513,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0004958187204294751
+  },
+  {
+   "script": "Kana",
+   "char": "カ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.001432179689335622
+  },
+  {
+   "script": "Kana",
+   "char": "キ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0003922183977711491
+  },
+  {
+   "script": "Kana",
+   "char": "ク",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Kana",
+   "char": "ケ",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.003972757926675952
+  },
+  {
+   "script": "Kana",
+   "char": "コ",
+   "max_depth_px": 1.0606601717798212,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "サ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.000814625651834211
+  },
+  {
+   "script": "Kana",
+   "char": "シ",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.012721011581296127
+  },
+  {
+   "script": "Kana",
+   "char": "ス",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.004104821349196874
+  },
+  {
+   "script": "Kana",
+   "char": "セ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0018925834462888425
+  },
+  {
+   "script": "Kana",
+   "char": "ソ",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.011759126812569187
+  },
+  {
+   "script": "Kana",
+   "char": "タ",
+   "max_depth_px": 1.0307764064044151,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.008693101219787502
+  },
+  {
+   "script": "Kana",
+   "char": "チ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.001432179689335622
+  },
+  {
+   "script": "Kana",
+   "char": "ツ",
+   "max_depth_px": 0.8385254915624212,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.008036282678620776
+  },
+  {
+   "script": "Kana",
+   "char": "テ",
+   "max_depth_px": 1.0,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "ト",
+   "max_depth_px": 1.0752906583803283,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0007323181667485135
+  },
+  {
+   "script": "Kana",
+   "char": "ナ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.001224857870617324
+  },
+  {
+   "script": "Kana",
+   "char": "ニ",
+   "max_depth_px": 0.875,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "ヌ",
+   "max_depth_px": 1.25,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Kana",
+   "char": "ネ",
+   "max_depth_px": 1.125,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0023211099955520176
+  },
+  {
+   "script": "Kana",
+   "char": "ノ",
+   "max_depth_px": 0.9100137361600648,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.011776107301061378
+  },
+  {
+   "script": "Kana",
+   "char": "ハ",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.011776107301061378
+  },
+  {
+   "script": "Kana",
+   "char": "ヒ",
+   "max_depth_px": 1.125,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0012808366544034833
+  },
+  {
+   "script": "Kana",
+   "char": "フ",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0023211099955520176
+  },
+  {
+   "script": "Kana",
+   "char": "ヘ",
+   "max_depth_px": 0.9100137361600648,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.007841336864029436
+  },
+  {
+   "script": "Kana",
+   "char": "ホ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0023211099955520176
+  },
+  {
+   "script": "Kana",
+   "char": "マ",
+   "max_depth_px": 1.0307764064044151,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.002858937518165461
+  },
+  {
+   "script": "Kana",
+   "char": "ミ",
+   "max_depth_px": 0.875,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0010005684710888696
+  },
+  {
+   "script": "Kana",
+   "char": "ム",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.009256601095166683
+  },
+  {
+   "script": "Kana",
+   "char": "メ",
+   "max_depth_px": 1.25,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.011759126812569187
+  },
+  {
+   "script": "Kana",
+   "char": "モ",
+   "max_depth_px": 1.1524430571616109,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "ヤ",
+   "max_depth_px": 1.1792476415070754,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Kana",
+   "char": "ユ",
+   "max_depth_px": 1.0077822185373186,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "ヨ",
+   "max_depth_px": 1.0606601717798212,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "ラ",
+   "max_depth_px": 1.0,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0003833657061802498
+  },
+  {
+   "script": "Kana",
+   "char": "リ",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0004958187204294751
+  },
+  {
+   "script": "Kana",
+   "char": "ル",
+   "max_depth_px": 1.125,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.001432179689335622
+  },
+  {
+   "script": "Kana",
+   "char": "レ",
+   "max_depth_px": 1.0606601717798212,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.001432179689335622
+  },
+  {
+   "script": "Kana",
+   "char": "ロ",
+   "max_depth_px": 1.0,
+   "parts": 1,
+   "smallest_counter_px2": 61.625,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Kana",
+   "char": "ワ",
+   "max_depth_px": 0.9762812094883317,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0005277758168248381
+  },
+  {
+   "script": "Kana",
+   "char": "ヲ",
+   "max_depth_px": 1.0680004681646913,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.000814625651834211
+  },
+  {
+   "script": "Kana",
+   "char": "ン",
+   "max_depth_px": 0.8838834764831844,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.01116334103191563
+  },
+  {
+   "script": "Hangul",
+   "char": "ㄱ",
+   "max_depth_px": 0.625,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㄴ",
+   "max_depth_px": 0.625,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㄷ",
+   "max_depth_px": 0.6373774391990981,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㄹ",
+   "max_depth_px": 0.625,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅁ",
+   "max_depth_px": 0.625,
+   "parts": 1,
+   "smallest_counter_px2": 23.484375,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅂ",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 1,
+   "smallest_counter_px2": 12.75,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅅ",
+   "max_depth_px": 0.7288689868556626,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.007841336864029436
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅇ",
+   "max_depth_px": 0.625,
+   "parts": 1,
+   "smallest_counter_px2": 24.375,
+   "eikonal_median": 0.012721011581296127
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅈ",
+   "max_depth_px": 0.7905694150420949,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.007841336864029436
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅊ",
+   "max_depth_px": 0.7288689868556626,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.006941916150187133
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅋ",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅌ",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 1,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅍ",
+   "max_depth_px": 0.7288689868556626,
+   "parts": 1,
+   "smallest_counter_px2": 13.453125,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "ㅎ",
+   "max_depth_px": 0.625,
+   "parts": 3,
+   "smallest_counter_px2": 13.484375,
+   "eikonal_median": 0.003972757926675952
+  },
+  {
+   "script": "Hangul",
+   "char": "가",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0003556886000403159
+  },
+  {
+   "script": "Hangul",
+   "char": "나",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "다",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "라",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "마",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": 35.28125,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "바",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": 17.78125,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "사",
+   "max_depth_px": 0.8385254915624212,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0012808366544034833
+  },
+  {
+   "script": "Hangul",
+   "char": "아",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": 35.703125,
+   "eikonal_median": 0.0020020666273432575
+  },
+  {
+   "script": "Hangul",
+   "char": "자",
+   "max_depth_px": 0.7288689868556626,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0007532141075943244
+  },
+  {
+   "script": "Hangul",
+   "char": "차",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 3,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.00102560910218219
+  },
+  {
+   "script": "Hangul",
+   "char": "카",
+   "max_depth_px": 0.7288689868556626,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 8.185741234600918e-05
+  },
+  {
+   "script": "Hangul",
+   "char": "타",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 2,
+   "smallest_counter_px2": null,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "파",
+   "max_depth_px": 0.7288689868556626,
+   "parts": 2,
+   "smallest_counter_px2": 22.859375,
+   "eikonal_median": 0.0
+  },
+  {
+   "script": "Hangul",
+   "char": "하",
+   "max_depth_px": 0.7071067811865476,
+   "parts": 4,
+   "smallest_counter_px2": 17.078125,
+   "eikonal_median": 0.0008558383230528044
+  }
+ ]
+}

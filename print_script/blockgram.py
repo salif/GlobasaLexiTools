@@ -8,7 +8,7 @@
 #   ("|", kind)                         boundaries: "affix" (affix and root) and "root" (two roots of a
 #                                       solid compound, fatmin|doku) get the hairline gap; "hyphen"
 #                                       (a compound the Latin spelling hyphenates, kroa-okone) gets the
-#                                       separator character
+#                                       separator mark (punctuation-style, not a letter)
 # Blocks are cut at morpheme boundaries (komun|is|mo), never across them.
 # Imported by block_stats.py and render_sample.py; no side effects on import.
 import csv

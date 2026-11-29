@@ -14,7 +14,7 @@ def graph(shape, prims):
     """(vertex count, edge tuple) of a shape; the dot is one vertex, the blank None."""
     if not shape:
         return None
-    if shape == ["dot"] or shape == ("dot",):
+    if shape[0] == "dot":                # a dot at any node
         return canon(1, ())
     nodes = sorted({v for e in shape for v in prims[e][:2]})
     ix = {v: i for i, v in enumerate(nodes)}

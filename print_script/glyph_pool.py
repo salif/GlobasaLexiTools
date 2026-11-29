@@ -10,7 +10,7 @@
 # between the two slot glyphs: per-slot tables are exact for such pairs.
 # Writes print_script/cache/: pool.json (shapes, complexity, pen lifts, writing time) and per slot
 # D_<slot>.npy (upright pairs) and R_<slot>.npy (glyph i rotated 180 deg in its box vs glyph j).
-# Rebuilt only when PARAMS change (stored in pool.json).
+# Rebuilt only when PARAMS or the code of glyph_pool.py / topo.py change (key stored in pool.json).
 import hashlib
 import itertools
 import json
@@ -19,6 +19,7 @@ import os
 import sys
 
 import numpy as np
+import scipy.ndimage
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +27,7 @@ import blockgram as B
 sys.path.insert(0, B.ROOT)
 os.chdir(B.ROOT)                   # shorthand_geometry reads its JSON by relative path
 import shorthand_geometry as SG
+import topo
 
 CACHE = os.path.join(B.ROOT, "print_script", "cache")
 PARAMS = {
@@ -33,6 +35,9 @@ PARAMS = {
     # a glyph must span its whole slot in at least one direction: no corner fragments that differ
     # only by position, no filled blobs (small closed triangles) that game perimetric complexity
     "min_extent": 1.0,
+    # dots (at any of the 9 nodes) and small marks (1-2 strokes not spanning the slot) are fair game for
+    # vowels and reduced consonants (user), not for onsets (problem.py bans them there)
+    "small_max_strokes": 2,
     "sweeps": (90, -90, 180, -180), "max_curved_in_3": 1, "arc_steps": 8,
     # slot boxes in block units (x0, y0, x1, y1), y down
     "boxes": {"onset": (0.06, 0.06, 0.44, 0.68), "medial": (0.06, 0.78, 0.44, 0.94),
@@ -40,6 +45,8 @@ PARAMS = {
               "half": (0.06, 0.06, 0.44, 0.94)},
     "cycles_per_block": (3, 5, 8), "orientations": 8, "pool_stride": 4,
     "corner_ms": 40, "lift_ms": 200,
+    # a loop must keep an open counter in its slot: hole area >= (min_counter_pens x pen)^2
+    "min_counter_pens": 1.5,
 }
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 torch.set_grad_enabled(False)
@@ -89,8 +96,10 @@ POLY = [arc_points(a, b, sw, PARAMS["arc_steps"]) for a, b, sw in PRIMS]
 
 
 def shapes():
-    """Blank, dot, then connected primitive sets of 1..max_strokes spanning the box in one direction."""
-    out = [(), ("dot",)]
+    """Blank, a dot at each node, connected primitive sets of 1..max_strokes spanning the box in one
+    direction, then small ones (1..small_max_strokes strokes, not spanning it)."""
+    out = [()] + [("dot", v) for v in range(9)]
+    small = []
     for k in range(1, PARAMS["max_strokes"] + 1):
         for combo in itertools.combinations(range(len(PRIMS)), k):
             if k == 3 and sum(PRIMS[e][2] != 0 for e in combo) > PARAMS["max_curved_in_3"]:
@@ -109,13 +118,30 @@ def shapes():
             xs, ys = [q[0] for q in pts], [q[1] for q in pts]
             if max(max(xs) - min(xs), max(ys) - min(ys)) >= PARAMS["min_extent"] - 1e-6:
                 out.append(combo)
-    return out
+            elif k <= PARAMS["small_max_strokes"]:
+                small.append(combo)
+    return out + small
+
+
+def is_dot(shape):
+    return bool(shape) and shape[0] == "dot"
+
+
+def is_small(shape):
+    """Dots and marks that do not span the slot (only vowels and reduced consonants may use them)."""
+    if not shape:
+        return False
+    if is_dot(shape):
+        return True
+    pts = [q for e in shape for q in POLY[e]]
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    return max(max(xs) - min(xs), max(ys) - min(ys)) < PARAMS["min_extent"] - 1e-6
 
 
 def pen_lifts_and_time(shape):
     if not shape:
         return 0, 0.
-    if shape == ("dot",):
+    if is_dot(shape):
         return 0, 60.                   # a tap (fallback: dots are not in the Cao & Zhai line model)
     degree = [0] * 9
     t = 0.
@@ -135,8 +161,8 @@ def pen_lifts_and_time(shape):
 
 def polylines(shape):
     """Unit-box polylines of a shape (render_sample.py draws these)."""
-    if shape == ("dot",):
-        return [[(.5, .5)]]
+    if is_dot(shape):
+        return [[tuple(NODES[shape[1]])]]
     return [POLY[e] for e in shape]
 
 
@@ -173,6 +199,26 @@ def render(seg_lists, batch=256):
         out.append(torch.sigmoid((PARAMS["pen"] / 2 - dist) / PARAMS["soft"]).reshape(-1, px, px))
         del segs, A, Bp, AB, t, dist
     return torch.cat(out)
+
+
+def loop_count(shape):
+    g = topo.graph(list(shape), PRIMS)
+    return 0 if g is None else len(g[1]) - g[0] + 1
+
+
+def blobs(imgs, loops):
+    """True where a shape with a loop shows no open counter at this slot's size (a lens of ink)."""
+    min_area = (PARAMS["min_counter_pens"] * PARAMS["pen"] * PARAMS["px"]) ** 2
+    out = []
+    for img, lp in zip(imgs.numpy(), loops):
+        if lp == 0:
+            out.append(False)
+            continue
+        lab, n = scipy.ndimage.label(img < .5)
+        edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
+        holes = [np.sum(lab == i) for i in range(1, n + 1) if i not in edge]
+        out.append(bool(not holes or max(holes) < min_area))
+    return out
 
 
 def gabor_bank():
@@ -213,26 +259,36 @@ def complexity(imgs):
     return torch.where(ink > 0, perim ** 2 / ink.clamp_min(1e-9), torch.zeros_like(ink))
 
 
-key = hashlib.sha1(json.dumps(PARAMS, sort_keys=True).encode()).hexdigest()[:12]
+# the cache key covers PARAMS and the code that builds the tables, so editing either rebuilds them
+_here = os.path.dirname(os.path.abspath(__file__))
+_code = b"".join(open(os.path.join(_here, f), "rb").read() for f in ("glyph_pool.py", "topo.py"))
+key = hashlib.sha1(json.dumps(PARAMS, sort_keys=True).encode() + _code).hexdigest()[:12]
 meta_path = os.path.join(CACHE, "pool.json")
-if os.path.exists(meta_path) and json.load(open(meta_path, encoding="utf8")).get("key") == key:
+try:
+    with open(meta_path, encoding="utf8") as fh:
+        up_to_date = json.load(fh).get("key") == key
+except (OSError, ValueError):            # missing or half-written: rebuild
+    up_to_date = False
+if up_to_date:
     print("pool cache up to date:", meta_path)
     sys.exit()
 
 os.makedirs(CACHE, exist_ok=True)
 pool = shapes()
 lifts_time = [pen_lifts_and_time(s) for s in pool]
+loops = [loop_count(s) for s in pool]
 bank = gabor_bank()
 meta = {"key": key, "params": PARAMS, "device": DEVICE,
         "shapes": [list(s) for s in pool], "nodes": NODES, "prims": PRIMS,
         "polylines": [[[[round(x, 4), round(y, 4)] for x, y in line] for line in polylines(s)] for s in pool],
         "pen_lifts": [lt[0] for lt in lifts_time], "write_ms": [lt[1] for lt in lifts_time],
-        "complexity": {}}
+        "complexity": {}, "blob": {}, "small": [is_small(s) for s in pool]}
 print(f"{len(pool)} shapes, device {DEVICE}")
 for slot, box in PARAMS["boxes"].items():
     up = render([segments(s, box, False) if s else [] for s in pool])
     rot = render([segments(s, box, True) if s else [] for s in pool])
     meta["complexity"][slot] = complexity(up).tolist()
+    meta["blob"][slot] = blobs(up, loops)
     fu, fr = features(up, bank), features(rot, bank)
     del up, rot
     # rescale: each frequency band to unit RMS over the pool, so no band dominates the distance
@@ -244,6 +300,7 @@ for slot, box in PARAMS["boxes"].items():
     np.save(os.path.join(CACHE, f"R_{slot}.npy"), torch.cdist(fr, fu).numpy().astype(np.float32))
     print(f"  {slot}: features {fu.shape[1]} dims")
     del fu, fr
-with open(meta_path, "w", encoding="utf8") as fh:
+with open(meta_path + ".tmp", "w", encoding="utf8") as fh:     # atomic: no half-written cache key
     json.dump(meta, fh)
+os.replace(meta_path + ".tmp", meta_path)
 print("wrote", CACHE)

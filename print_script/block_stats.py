@@ -19,7 +19,6 @@ import blockgram as B
 OUT = os.path.join(B.ROOT, "print_script", "out")
 LEXICON_SHARE = .5
 SLOTS = ("onset", "medial", "vowel", "final", "half")
-SEP = "SEP"                       # compound separator, a symbol of the half-block slot
 TU_RE = re.compile(r"<tu\b.*?</tu>", re.S)
 CTX_RE = re.compile(r'x-context">(.*?)<')
 SEG_RE = re.compile(r'xml:lang="glb">\s*<seg>(.*?)</seg>', re.S)
@@ -68,8 +67,6 @@ for w, mass in tokens.items():
             rates["half"][e[1]] += mass
         else:
             boundaries[e[1]] += mass
-            if e[1] == "hyphen":            # only Latin-hyphenated compounds get the separator
-                rates["half"][SEP] += mass
 for c in rates.values():
     for k in c:
         c[k] /= blocks_total

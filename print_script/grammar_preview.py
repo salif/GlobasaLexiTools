@@ -616,10 +616,16 @@ def word_cols(word, cons, vow, g, H, top, body):
                 med_img = raster(cons[med][0][0], CW, MH)
             med_w = med_img.shape[1] if med_img is not None else 0
             coda_img, place = None, None
+            vow_img = ink_crop(vow[vw][1]) if vw in vow else None
+            vow_w = vow_img.shape[1] if vow_img is not None else 0
             if fin and red_c:
                 coda_img = ink_crop(g["_red_coda"][fin][1])
-                fits = med_w == 0 or med_w + 1 + coda_img.shape[1] <= CW
-                place = "below" if L["coda_sign"] == "below" and fits else "beside"
+                if L["coda_sign"] == "below":
+                    place = "below" if med_w == 0 or med_w + 1 + coda_img.shape[1] <= CW else "beside"
+                elif L["coda_sign"] == "above":                           # anusvara-like, right of the vowel sign
+                    place = "above" if vow_w + 1 + coda_img.shape[1] <= CW else "beside"
+                else:
+                    place = "beside"
             elif fin and fin in cons:
                 if L["coda_form"] == "below" and med_w == 0:
                     coda_img, place = ink_crop(raster(cons[fin][0][0], CW, MH)), "below"
@@ -632,7 +638,7 @@ def word_cols(word, cons, vow, g, H, top, body):
             elif not onset and vw:
                 cell[top + body // 2 - 1: top + body // 2 + 1, CW // 2 - 1: CW // 2 + 1] = 1   # lone-vowel carrier
             if vw in vow:
-                mk = vow[vw][1]
+                mk = vow_img if place == "above" else vow[vw][1]                 # left-aligned when sharing the band
                 cell[:mk.shape[0], :mk.shape[1]] = np.maximum(cell[:mk.shape[0], :mk.shape[1]], mk)
             band = top + body + 1
             if med_img is not None:
@@ -641,6 +647,8 @@ def word_cols(word, cons, vow, g, H, top, body):
                 ch_, cw_ = coda_img.shape
                 if place == "below":
                     cell[band:band + ch_, CW - cw_:CW] = np.maximum(cell[band:band + ch_, CW - cw_:CW], coda_img[:H - band])
+                elif place == "above":
+                    cell[:ch_, CW - cw_:CW] = np.maximum(cell[:ch_, CW - cw_:CW], coda_img)
                 elif red_c:
                     y0 = top + (body - ch_) // 2
                     cell[y0:y0 + ch_, CW + 1:CW + 1 + cw_] = coda_img
@@ -706,12 +714,13 @@ def build(g):
     # Cost of a word = ink width + VERT_W x ink height beyond the Latin line (ascender to descender at
     # 16 px/em); token-weighted over the COMMON_N most frequent words, over the same words in Latin letters.
     # the sign layout is searched too (user): every combination of reduced-coda-sign and coda-form
-    # placement is laid out over the common words and the one with the least eye movement is kept
+    # placement (reduced coda sign below, beside, or above right of the vowel sign like an anusvara) is laid
+    # out over the common words and the one with the least eye movement is kept
     top, body = MH + 1, CH
     H = top + body + MH + 1
     tot = sum(n for _, n in COMMON_WORDS)
     best = None
-    for cs in ("below", "beside"):
+    for cs in ("below", "beside", "above"):
         for cf in ("beside", "below"):
             g["_layout"] = {"coda_sign": cs, "coda_form": cf}
             cost = 0.

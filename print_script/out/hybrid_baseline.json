@@ -1,0 +1,258 @@
+{
+ "sdf_px_per_em": 32,
+ "screen_px_per_em": 16,
+ "steps": 4,
+ "slots": {
+  "onset": {
+   "loss_start": 0.2053917646408081,
+   "loss_end": 0.20254233479499817,
+   "reverted_glyph_steps": 64,
+   "reverted_by_reason": {},
+   "start": "(fallback: block pixel font resampled into this structure's zones)",
+   "error_at_16px": 7.773362085572444e-06
+  },
+  "medial": {
+   "loss_start": 0.504414439201355,
+   "loss_end": 0.45125827193260193,
+   "reverted_glyph_steps": 0,
+   "reverted_by_reason": {},
+   "start": "(fallback: block pixel font resampled into this structure's zones)",
+   "error_at_16px": 0.08849344402551651
+  },
+  "vowel": {
+   "loss_start": 0.21720005571842194,
+   "loss_end": 0.2016134262084961,
+   "reverted_glyph_steps": 4,
+   "reverted_by_reason": {},
+   "start": "(fallback: block pixel font resampled into this structure's zones)",
+   "error_at_16px": 3.6837398511124775e-05
+  },
+  "final": {
+   "loss_start": 0.306490421295166,
+   "loss_end": 0.276301771402359,
+   "reverted_glyph_steps": 14,
+   "reverted_by_reason": {},
+   "start": "(fallback: block pixel font resampled into this structure's zones)",
+   "error_at_16px": 0.004719862714409828
+  }
+ },
+ "structure": {
+  "kind": "baseline",
+  "zones_em": {
+   "onset": [
+    0.0,
+    0.0,
+    0.625,
+    1.0
+   ],
+   "medial": [
+    0.625,
+    0.0,
+    0.875,
+    1.0
+   ],
+   "vowel": [
+    0.875,
+    0.0,
+    1.25,
+    1.0
+   ],
+   "final": [
+    1.25,
+    0.0,
+    1.5,
+    1.0
+   ]
+  },
+  "pitch": 1.35,
+  "zones_px_at_comfortable": {
+   "onset": [
+    22,
+    13
+   ],
+   "medial": [
+    22,
+    5
+   ],
+   "vowel": [
+    22,
+    8
+   ],
+   "final": [
+    22,
+    4
+   ]
+  }
+ },
+ "error_by_size": {
+  "6": {
+   "onset": 4.3608,
+   "medial": 0.8119,
+   "vowel": 1.1389,
+   "final": 0.9097
+  },
+  "7": {
+   "onset": 3.5753,
+   "medial": 0.6804,
+   "vowel": 0.9804,
+   "final": 0.6867
+  },
+  "8": {
+   "onset": 1.4472,
+   "medial": 0.6129,
+   "vowel": 0.8595,
+   "final": 0.5148
+  },
+  "9": {
+   "onset": 0.4499,
+   "medial": 0.5376,
+   "vowel": 0.7345,
+   "final": 0.3803
+  },
+  "10": {
+   "onset": 0.2936,
+   "medial": 0.4701,
+   "vowel": 0.6306,
+   "final": 0.3056
+  },
+  "11": {
+   "onset": 0.0552,
+   "medial": 0.415,
+   "vowel": 0.1584,
+   "final": 0.2385
+  },
+  "12": {
+   "onset": 0.009,
+   "medial": 0.3622,
+   "vowel": 0.0124,
+   "final": 0.182
+  },
+  "13": {
+   "onset": 0.0048,
+   "medial": 0.3193,
+   "vowel": 0.0064,
+   "final": 0.0172
+  },
+  "14": {
+   "onset": 0.0003,
+   "medial": 0.2872,
+   "vowel": 0.0002,
+   "final": 0.122
+  },
+  "15": {
+   "onset": 0.0001,
+   "medial": 0.1016,
+   "vowel": 0.0001,
+   "final": 0.0973
+  },
+  "16": {
+   "onset": 0.0,
+   "medial": 0.0885,
+   "vowel": 0.0,
+   "final": 0.0047
+  },
+  "17": {
+   "onset": 0.0,
+   "medial": 0.078,
+   "vowel": 0.0,
+   "final": 0.0002
+  },
+  "18": {
+   "onset": 0.0,
+   "medial": 0.0312,
+   "vowel": 0.0,
+   "final": 0.0001
+  },
+  "19": {
+   "onset": 0.0,
+   "medial": 0.0269,
+   "vowel": 0.0,
+   "final": 0.0015
+  },
+  "20": {
+   "onset": 0.0,
+   "medial": 0.0119,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "21": {
+   "onset": 0.0,
+   "medial": 0.0203,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "22": {
+   "onset": 0.0,
+   "medial": 0.0173,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "23": {
+   "onset": 0.0,
+   "medial": 0.0067,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "24": {
+   "onset": 0.0,
+   "medial": 0.0147,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "25": {
+   "onset": 0.0,
+   "medial": 0.0125,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "26": {
+   "onset": 0.0,
+   "medial": 0.0043,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "27": {
+   "onset": 0.0,
+   "medial": 0.0035,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "28": {
+   "onset": 0.0,
+   "medial": 0.0075,
+   "vowel": 0.0,
+   "final": 0.0
+  }
+ },
+ "comfortable_px_per_em": 23,
+ "passage_px2_by_size": {
+  "6": 17376,
+  "7": 20475,
+  "8": 27511,
+  "9": 34080,
+  "10": 41202,
+  "11": 49365,
+  "12": 60960,
+  "13": 69642,
+  "14": 81985,
+  "15": 86900,
+  "16": 103048,
+  "17": 112930,
+  "18": 120312,
+  "19": 139776,
+  "20": 148986,
+  "21": 169036,
+  "22": 191550,
+  "23": 201593,
+  "24": 215328,
+  "25": 239802,
+  "26": 248430,
+  "27": 271584,
+  "28": 302670
+ },
+ "passage": {
+  "chars": 543,
+  "latin_px2_at_16": 97593.71875,
+  "ours_px2_at_comfortable": 201593
+ }
+}

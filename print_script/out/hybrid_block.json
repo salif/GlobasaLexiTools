@@ -1,0 +1,258 @@
+{
+ "sdf_px_per_em": 32,
+ "screen_px_per_em": 16,
+ "steps": 4,
+ "slots": {
+  "onset": {
+   "loss_start": 0.2714281976222992,
+   "loss_end": 0.26426446437835693,
+   "reverted_glyph_steps": 62,
+   "reverted_by_reason": {},
+   "start": "pixel font",
+   "error_at_16px": 0.000393880094634369
+  },
+  "medial": {
+   "loss_start": 0.3609747290611267,
+   "loss_end": 0.34183067083358765,
+   "reverted_glyph_steps": 4,
+   "reverted_by_reason": {},
+   "start": "pixel font",
+   "error_at_16px": 0.04925468564033508
+  },
+  "vowel": {
+   "loss_start": 0.24375391006469727,
+   "loss_end": 0.22956624627113342,
+   "reverted_glyph_steps": 8,
+   "reverted_by_reason": {},
+   "start": "pixel font",
+   "error_at_16px": 0.00019124972459394485
+  },
+  "final": {
+   "loss_start": 0.3404594361782074,
+   "loss_end": 0.32913726568222046,
+   "reverted_glyph_steps": 24,
+   "reverted_by_reason": {},
+   "start": "pixel font",
+   "error_at_16px": 0.012175493873655796
+  }
+ },
+ "structure": {
+  "kind": "block",
+  "zones_em": {
+   "onset": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+   ],
+   "medial": [
+    0.0,
+    0.0,
+    0.5,
+    0.25
+   ],
+   "vowel": [
+    0.5,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "final": [
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  "pitch": 1.6,
+  "zones_px_at_comfortable": {
+   "onset": [
+    13,
+    9
+   ],
+   "medial": [
+    4,
+    9
+   ],
+   "vowel": [
+    9,
+    8
+   ],
+   "final": [
+    8,
+    8
+   ]
+  }
+ },
+ "error_by_size": {
+  "6": {
+   "onset": 6.8512,
+   "medial": 1.0909,
+   "vowel": 1.851,
+   "final": 2.7541
+  },
+  "7": {
+   "onset": 4.2138,
+   "medial": 0.8067,
+   "vowel": 1.5012,
+   "final": 2.7541
+  },
+  "8": {
+   "onset": 3.291,
+   "medial": 0.8067,
+   "vowel": 1.0382,
+   "final": 1.717
+  },
+  "9": {
+   "onset": 2.5695,
+   "medial": 0.8067,
+   "vowel": 0.7427,
+   "final": 0.9303
+  },
+  "10": {
+   "onset": 0.9714,
+   "medial": 0.5402,
+   "vowel": 0.4548,
+   "final": 0.9303
+  },
+  "11": {
+   "onset": 0.4144,
+   "medial": 0.369,
+   "vowel": 0.2696,
+   "final": 0.9303
+  },
+  "12": {
+   "onset": 0.2059,
+   "medial": 0.369,
+   "vowel": 0.1149,
+   "final": 0.4674
+  },
+  "13": {
+   "onset": 0.1257,
+   "medial": 0.369,
+   "vowel": 0.0374,
+   "final": 0.1134
+  },
+  "14": {
+   "onset": 0.0339,
+   "medial": 0.0846,
+   "vowel": 0.0085,
+   "final": 0.1134
+  },
+  "15": {
+   "onset": 0.0019,
+   "medial": 0.0493,
+   "vowel": 0.0016,
+   "final": 0.1134
+  },
+  "16": {
+   "onset": 0.0004,
+   "medial": 0.0493,
+   "vowel": 0.0002,
+   "final": 0.0122
+  },
+  "17": {
+   "onset": 0.0003,
+   "medial": 0.0493,
+   "vowel": 0.0001,
+   "final": 0.0059
+  },
+  "18": {
+   "onset": 0.0001,
+   "medial": 0.0338,
+   "vowel": 0.0,
+   "final": 0.0059
+  },
+  "19": {
+   "onset": 0.0,
+   "medial": 0.006,
+   "vowel": 0.0,
+   "final": 0.0059
+  },
+  "20": {
+   "onset": 0.0,
+   "medial": 0.006,
+   "vowel": 0.0,
+   "final": 0.0008
+  },
+  "21": {
+   "onset": 0.0,
+   "medial": 0.006,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "22": {
+   "onset": 0.0,
+   "medial": 0.0006,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "23": {
+   "onset": 0.0,
+   "medial": 0.0002,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "24": {
+   "onset": 0.0,
+   "medial": 0.0029,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "25": {
+   "onset": 0.0,
+   "medial": 0.0029,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "26": {
+   "onset": 0.0,
+   "medial": 0.0014,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "27": {
+   "onset": 0.0,
+   "medial": 0.0001,
+   "vowel": 0.0,
+   "final": 0.0
+  },
+  "28": {
+   "onset": 0.0,
+   "medial": 0.0001,
+   "vowel": 0.0,
+   "final": 0.0
+  }
+ },
+ "comfortable_px_per_em": 19,
+ "passage_px2_by_size": {
+  "6": 17850,
+  "7": 23012,
+  "8": 29796,
+  "9": 36470,
+  "10": 46592,
+  "11": 56178,
+  "12": 64961,
+  "13": 76314,
+  "14": 86702,
+  "15": 100200,
+  "16": 116688,
+  "17": 126576,
+  "18": 144855,
+  "19": 156570,
+  "20": 176544,
+  "21": 197710,
+  "22": 210840,
+  "23": 234802,
+  "24": 248748,
+  "25": 282120,
+  "26": 306684,
+  "27": 327187,
+  "28": 351405
+ },
+ "passage": {
+  "chars": 543,
+  "latin_px2_at_16": 97593.71875,
+  "ours_px2_at_comfortable": 156570
+ }
+}

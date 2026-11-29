@@ -133,3 +133,12 @@ Plan: `~/.claude/plans/mossy-dreaming-bentley.md`. One entry per milestone, newe
   1. The objective weights confusions by misreading cost, and the mark's costs are tiny, so the optimiser traded its distinctness away (5.8% → 7.85%). The objective must target the goal directly: the worst slot's identification error sets the size.
   2. The topology projection rejects almost every first-consonant step (5,940 of 6,000), mostly through the fill check on the finer grid.
 - **Next (proposed), M7: optimise the goal metric end to end.** Pixels per passage at the comfortable size, set by the worst slot, inside the layout DP: zones sized by what each part needs to reach the comfort threshold (the mark small but not a bottleneck, or marginal), variable cell widths, each tradition's leading. Then the hybrid with a worst-slot objective and a looser fill check.
+
+## Committed structure + same syllable in Latin (provisional: glyphs optimised 4 steps only)
+- **Structure (your request):** `structures.py`. Glyphs commit to a **block** (cell guide lines) or a **baseline** (body band, per-letter advances, absent parts take no width). At every size the guide lines snap to whole pixels first (hinting); zones, advances and pitch come from the snapped lines. `hybrid_glyphs.py` takes `PRINT_SCRIPT_STRUCTURE=block|baseline`.
+  - Objective now: the frequency-weighted identification error at 12–18 px/em (the goal metric), plus misreading and complexity. Zone fill is checked to one screen pixel, and rejected steps are counted by reason (now mostly thickness and writing rules, not fill).
+  - Baseline starts are the block pixel font resampled (labelled as a fallback).
+- **Same syllable in Latin (your request):** `latin_compare.py` → `out/latin_compare.json`. Every Doxo syllable in screen pixels (advance × line pitch, spacing left out), each script at its own comfortable size.
+  - Latin is measured on Globasa's 25 letters, weighted by Globasa frequency: comfortable at **18 px/em** (not 16), because Globasa's frequent letters are Latin's confusable ones.
+  - **Block 19 px/em: 565 px² per syllable against Latin 524, i.e. 1.08×.** Baseline 23 px/em: 715 px², 1.36× (its 3-pixel mark and final zones are the bottleneck).
+- The full 1,000-step runs were stopped because the machine got hot; long runs are now capped at 2–4 threads with `nice`.

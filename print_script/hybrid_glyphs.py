@@ -15,7 +15,13 @@
 # Then the goal metric: our script's smallest comfortable size (smallest px/em at which every slot's
 # frequency-weighted identification error is <= Latin lowercase's 1% at 16 px/em) and the pixels a Doxo
 # passage needs at that size, against the same passage in Latin letters at Latin's comfortable size.
-# Writes out/hybrid_glyphs.json and out/hybrid_key.png.
+# Structure (user: the pixel and SDF approach commits to an underlying structure, of blocks or baselines):
+# PRINT_SCRIPT_STRUCTURE=block|baseline (structures.py). Guide lines are snapped to whole pixels at every
+# size first; zones, advances and pitch come from the snapped lines, so all glyphs share pixel rows/columns.
+# Objective, revised after the first run (the misreading weights let the low-cost r/l/y/w mark lose its
+# distinctness): the frequency-weighted identification error itself (the goal metric) averaged over
+# OPT_SIZES, plus the misreading-weighted term and complexity.
+# Writes out/hybrid_<structure>.json and out/hybrid_<structure>_key.png.
 import json
 import math
 import os
@@ -32,6 +38,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glyph_lib as GL
 import pixel_lib as PL
+import structures as S
 from problem import *       # settings, stats, meta (problem.py)
 
 SDF_PX_PER_EM = 32
@@ -42,11 +49,18 @@ STEPS = int(os.environ.get("HYBRID_STEPS", 300))
 LR = .08
 COMPLEXITY_W = .2              # weight of complexity against the identification-error term
 PARTS = ("onset", "medial", "vowel", "final")
-SIZES = range(6, 25)
+SIZES = range(6, 29)
+OPT_SIZES = (12, 14, 16, 18)   # sizes whose identification error is optimised (around the comfortable size)
+IDENT_W = 1.
+STRUCTURE = os.environ.get("PRINT_SCRIPT_STRUCTURE", "block")
+st = S.load(STRUCTURE)
+FILL_TOL = SDF_PX_PER_EM // SCREEN_PX          # zone fill checked to one screen pixel
+REJECT = {}
 
 pix = json.load(open(os.path.join(OUT, "pixel_glyphs.json"), encoding="utf8"))
-layout = pix["layout_zones"]
-gutter = json.load(open(os.path.join(OUT, "layouts.json"), encoding="utf8"))["settings"]["GUTTER"]
+# the pixel font's own structure (its zones at 16 px/em): starts are taken from it directly only when the
+# structure matches; otherwise resampled into the new zones (fallback, see start_field)
+PIX_MATCH = {p: tuple(v) for p, v in pix["layout_zones"].items()} == st["zones_em"]
 sizes = json.load(open(os.path.join(OUT, "script_sizes.json"), encoding="utf8"))
 NOISE, EYE = sizes["noise_sd"], sizes["eye_sigma_px"]
 cal = json.load(open(os.path.join(OUT, "sdf_calibration.json"), encoding="utf8"))["calibration"]
@@ -55,8 +69,7 @@ torch.set_grad_enabled(True)
 
 
 def zone_size(part, px_per_em):
-    x0, y0, x1, y1 = layout[part]
-    return max(2, round((y1 - y0 - gutter) * px_per_em)), max(2, round((x1 - x0 - gutter) * px_per_em))
+    return S.snap(st, px_per_em)["size"][part]
 
 
 def eye_kernel():
@@ -132,14 +145,19 @@ def topology(ink):
     return parts, sum(1 for i in range(1, nb + 1) if i not in edge)
 
 
+def reject(why):
+    REJECT[why] = REJECT.get(why, 0) + 1
+    return False
+
+
 def admissible(phi_i, part, start_topology):
     """Topology and writing rules on the SDF's sign pattern (the SDF offers the topology)."""
     ink = phi_i < 0
     if not ink.any() or topology(ink) != start_topology:
-        return False
+        return reject("topology")
     depth_screen = float(-phi_i.min()) * SCREEN_PX / SDF_PX_PER_EM          # SDF px -> screen px
     if depth_screen > HALF_STROKE_PX:
-        return False
+        return reject("thickness")
     sk = zhang_suen(ink)
     adj = PL.pixel_graph(sk)
     left, strokes = set(adj), 0
@@ -154,15 +172,15 @@ def admissible(phi_i, part, start_topology):
         left -= comp
         strokes += max(1, sum(len(adj[p]) % 2 for p in comp) // 2)
     if strokes > 2:
-        return False
+        return reject("strokes")
     corners, sharpest, _ = PL.path_geometry(sk)
     if corners > PL.MAX_CORNERS + 2 or sharpest < PL.MIN_TURN_DEG:   # +2: the finer grid traces more turns
-        return False
+        return reject("writing")
     if part == "onset":
         ys, xs = np.nonzero(ink)
         h, w = ink.shape
-        if ys.min() > 1 or ys.max() < h - 2 or xs.min() > 1 or xs.max() < w - 2:
-            return False
+        if ys.min() > FILL_TOL or ys.max() < h - 1 - FILL_TOL or xs.min() > FILL_TOL or xs.max() < w - 1 - FILL_TOL:
+            return reject("fill")
     return True
 
 
@@ -185,7 +203,16 @@ def slot_setup(part):
 def start_field(grid, part):
     """Pixel-font glyph (16 px/em) -> SDF at SDF_PX_PER_EM (upsampled sign pattern, distance transform)."""
     h, w = zone_size(part, SDF_PX_PER_EM)
-    up = np.array(Image.fromarray((grid * 255).astype(np.uint8)).resize((w, h), Image.NEAREST)) > 127
+    if not PIX_MATCH:
+        # (fallback: no pixel font was run for this structure) the block pixel font's glyph, turned 90
+        # degrees when the zone's orientation differs, resampled, thinned to its skeleton and redrawn one
+        # screen pixel wide, so strokes keep their topology and weight instead of stretching
+        if (grid.shape[0] > grid.shape[1]) != (h > w) and grid.shape[0] != grid.shape[1]:
+            grid = np.rot90(grid)
+        up = np.array(Image.fromarray((grid * 255).astype(np.uint8)).resize((w, h), Image.NEAREST)) > 127
+        up = scipy.ndimage.binary_dilation(zhang_suen(up).astype(bool), np.ones((FILL_TOL, FILL_TOL)))
+    else:
+        up = np.array(Image.fromarray((grid * 255).astype(np.uint8)).resize((w, h), Image.NEAREST)) > 127
     return (scipy.ndimage.distance_transform_edt(~up) - scipy.ndimage.distance_transform_edt(up)).astype(np.float32)
 
 
@@ -207,7 +234,9 @@ for part in PARTS:
         imgs = screen_images(torch.cat([phi, empty]), part, SCREEN_PX)
         err, _ = errors(imgs, W, f)
         comp = (torch.tensor(f) * complexity(imgs)[:len(f)]).sum() / c_ref
-        loss = CONFUSION * err + COMPLEXITY_W * comp
+        ident = sum((torch.tensor(f) * errors(screen_images(torch.cat([phi, empty]), part, px), W, f)[1]).sum()
+                    for px in OPT_SIZES) / len(OPT_SIZES)
+        loss = IDENT_W * ident + CONFUSION * err + COMPLEXITY_W * comp
         loss.backward()
         before = phi.detach().clone()
         opt.step()
@@ -218,10 +247,14 @@ for part in PARTS:
                     reverted += 1
         hist.append(float(loss.detach()))
     fields[part] = (names, f, W, phi.detach())
+    print(f"  rejected steps by reason: {REJECT}", flush=True)
+    REJECT.clear()
     with torch.no_grad():
         imgs = screen_images(torch.cat([phi.detach(), empty]), part, SCREEN_PX)
         _, per_letter = errors(imgs, W, f)
     result["slots"][part] = {"loss_start": hist[0], "loss_end": hist[-1], "reverted_glyph_steps": reverted,
+                             "reverted_by_reason": dict(REJECT), "start": "pixel font" if PIX_MATCH else
+                             "(fallback: block pixel font resampled into this structure's zones)",
                              "error_at_16px": float((torch.tensor(f) * per_letter).sum())}
     print(f"{part:6} loss {hist[0]:.3f} -> {hist[-1]:.3f}  error at {SCREEN_PX} px/em "
           f"{result['slots'][part]['error_at_16px']:.4f}  reverted steps {reverted}  {time.time() - t0:.0f}s", flush=True)
@@ -236,35 +269,22 @@ with torch.no_grad():
             _, per_letter = errors(screen_images(torch.cat([phi, empty]), part, px), W, f)
             errs[part] = float((torch.tensor(f) * per_letter).sum())
         curve[px] = errs
-comfortable = next((px for px in SIZES if max(curve[px].values()) <= .01), None)
+# smallest comfortable size, and the passage's pixels in the snapped structure (a size meeting the
+# target with the fewest passage pixels; snapping makes pixels per size step uneven)
+ok = [px for px in SIZES if max(curve[px].values()) <= .01]
+passage, parses = S.passage_text(), B.load_parses()
+px2 = {px: S.passage_pixels(st, px, passage, parses)[0] for px in SIZES}
+comfortable = min(ok, key=lambda px: px2[px]) if ok else None
+result["structure"] = {"kind": STRUCTURE, "zones_em": st["zones_em"], "pitch": st["pitch"],
+                       "zones_px_at_comfortable": S.snap(st, comfortable)["size"] if comfortable else None}
 result["error_by_size"] = {str(k): {p: round(v, 4) for p, v in e.items()} for k, e in curve.items()}
 result["comfortable_px_per_em"] = comfortable
-
-text = []
-tmx = open(os.path.join(B.ROOT, "Doxo_passages.tmx"), encoding="utf8").read()
-for tu in re.findall(r"<tu\b.*?</tu>", tmx, re.S):
-    ctx = re.search(r'x-context">(.*?)<', tu)
-    seg = re.search(r'xml:lang="glb">\s*<seg>(.*?)</seg>', tu, re.S)
-    if seg and ctx and ctx[1].startswith("Fabula fal Esopo"):
-        text.append(re.sub(r"<[^>]+>", " ", seg[1]).strip())
-    if len(text) == 6:
-        break
-passage = " ".join(text)
-parses = B.load_parses()
-cell_em, gap_em, space_em, block_pitch = 1., .06, .55, 1.6           # render_sample.py spacing, block leading
-width_em = 0.
-for wd in B.WORD_RE.findall(passage.lower()):
-    for e in B.word_elements(wd, parses)[0]:
-        width_em += cell_em + gap_em if e[0] == "B" else .5 + gap_em if e[0] == "H" else .1
-    width_em += space_em
+result["passage_px2_by_size"] = {str(k): v for k, v in px2.items()}
 latin_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16 * 8)
 latin_width_px = latin_font.getlength(passage) / 8                    # at 16 px/em
-latin_pitch = 1.35 * 16
-result["passage"] = {"chars": len(passage),
-                     "latin_px2_at_16": latin_width_px * latin_pitch,
-                     "ours_px2_at_comfortable": (width_em * comfortable * block_pitch * comfortable) if comfortable else None,
-                     "ours_em2": width_em * block_pitch}
-with open(os.path.join(OUT, "hybrid_glyphs.json"), "w", encoding="utf8") as fh:
+result["passage"] = {"chars": len(passage), "latin_px2_at_16": latin_width_px * round(1.35 * 16),
+                     "ours_px2_at_comfortable": px2[comfortable] if comfortable else None}
+with open(os.path.join(OUT, f"hybrid_{STRUCTURE}.json"), "w", encoding="utf8") as fh:
     json.dump(result, fh, ensure_ascii=False, indent=1, default=float)
 print("error by size (worst slot):", {px: round(max(e.values()), 4) for px, e in curve.items()})
 print(f"comfortable size: {comfortable} px/em; passage pixels: ours {result['passage']['ours_px2_at_comfortable']}, "
@@ -297,5 +317,5 @@ for part, (names, f, W, phi) in rows:
         sheet.paste(tile, (X, y + (h + 1) * P))
         d.text((X, y + (h + 1) * P + tile.height + 2), x, fill=(150, 40, 40), font=font)
     y += max(30 * P // 2, (h + 1) * P + tile.height + 22)
-sheet.save(os.path.join(OUT, "hybrid_key.png"))
-print("wrote", os.path.join(OUT, "hybrid_glyphs.json"), "and hybrid_key.png")
+sheet.save(os.path.join(OUT, f"hybrid_{STRUCTURE}_key.png"))
+print("wrote", os.path.join(OUT, f"hybrid_{STRUCTURE}.json"), "and the key")

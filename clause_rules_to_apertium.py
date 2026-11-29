@@ -18,7 +18,9 @@ TENSES = ["none", "pres", "past", "fut", "cni"]
 
 
 def subj_ref(kind, k):
-    return (f"{k}.person", f"{k}.number") if kind == "prn" else ("p3", "sg")
+    """person and number of the subject: a pronoun's, or a noun phrase's (third person; its number
+    comes from the NP rules: plu, numerals, multi)"""
+    return (f"{k}.person", f"{k}.number") if kind == "prn" else ("p3", f"{k}.number")
 
 
 # ---------------------------------------------------------------- German / Dutch
@@ -45,7 +47,10 @@ def germanic(lang):
     def aux_lit(lem, tag, t, sp, sn):
         """a literal auxiliary agreeing with the subject (literals take their tags in the path)"""
         if sn == "sg":
-            return f"{lem}@{tag}.{t}.{sp}.sg" if not (lang == "nld" and False) else ""
+            return f"{lem}@{tag}.{t}.{sp}.sg"
+        if sp == "p3":
+            pl = f"{t}.pl" if lang == "nld" else f"{t}.p3.pl"
+            return f"(if ({sn} = pl) [{lem}@{tag}.{pl}] else [{lem}@{tag}.{t}.p3.sg])"
         combos = [("p1", "sg"), ("p2", "sg"), ("p3", "sg"), ("p1", "pl"), ("p2", "pl")]
         out = []
         for i, (pe, nu) in enumerate(combos):
@@ -58,7 +63,7 @@ def germanic(lang):
     INF = 'tense=inf, person="", number="", move=vmove'
     rules = []
     for sk in ("prn", "n"):
-        S = "prpers@prn" if sk == "prn" else "n"
+        S = "prpers@prn" if sk == "prn" else "NP"
         for t in TENSES:
             for negpos in ("", "no", "noU"):
                 if negpos == "noU" and t == "none":
@@ -135,6 +140,8 @@ def fr_clitic(k):
 def fr_aux(lem, tag, sp, sn):
     if sn == "sg":
         return f"{lem}@{tag}.pri.{sp}.sg"
+    if sp == "p3":
+        return f"(if ({sn} = pl) [{lem}@{tag}.pri.p3.pl] else [{lem}@{tag}.pri.p3.sg])"
     combos = [("p1", "sg"), ("p2", "sg"), ("p3", "sg"), ("p1", "pl"), ("p2", "pl")]
     parts = [f"{'if' if i == 0 else 'elif'} ({sp} = {pe} and {sn} = {nu}) [{lem}@{tag}.pri.{pe}.{nu}]"
              for i, (pe, nu) in enumerate(combos)]
@@ -161,7 +168,7 @@ def french():
     T = {"none": "pri", "pres": "pri", "fut": "fti", "cni": "cni"}
     rules = []
     for sk in ("prn", "n"):
-        S = "prpers@prn" if sk == "prn" else "n"
+        S = "prpers@prn" if sk == "prn" else "NP"
         for t in TENSES:
             for negpos in ("", "no", "noU"):
                 if negpos == "noU" and t == "none":

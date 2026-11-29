@@ -570,7 +570,94 @@ def describe(g):
             f"{g.get('second_cost', .6)} | cell {g.get('cw', CW)}x{CH}, marks {g.get('mh', MH)} px")
 
 
+def ink_crop(img):
+    """Columns that carry ink (signs and coda forms take only their own width)."""
+    cols = np.nonzero(img.any(0))[0]
+    return img[:, cols[0]:cols[-1] + 1] if len(cols) else img[:, :1]
+
+
+def sample_line(cons, vow, g=None):
+    """Sample text as a pixel image (Brahmic structure): vowel sign above the consonant; a frequent medial as
+    its reduced sign below, a rare one as the subjoined consonant; a frequent coda as its reduced sign beside
+    the consonant, a rare one as its coda allomorph; a cluster consonant with the virama (dummy vowel)."""
+    global CW, MH
+    if g:
+        CW, MH = g.get("cw", 9), g.get("mh", 5)
+    top, body, low = MH + 1, CH, MH + 1
+    H = top + body + low
+    cols = []
+    for word in sample_words:
+        cols += word_cols(word, cons, vow, g, H, top, body) + [np.zeros((H, 5))]
+    return np.concatenate(cols, 1)
+
+
+def word_cols(word, cons, vow, g, H, top, body):
+    """Pixel columns of one word in the Brahmic structure (see sample_line)."""
+    cols = []
+    if True:
+        for e in B.word_elements(word.lower().strip('.,;:!?"'), parses)[0]:
+            if e[0] == "|":
+                cols.append(np.zeros((H, 1)))
+                continue
+            if e[0] == "H":
+                onset, med, vw, fin = e[1], "", VIRAMA, ""
+            else:
+                _, onset, med, vw, fin = e
+            # sign layout (user: no white space; least eye movement): the spirit's searched layout g["_layout"]
+            # puts a reduced coda sign beside the consonant or in the subjoined band (next to the medial sign
+            # when both fit), and a full coda allomorph beside (half width) or stacked below (the consonant
+            # squashed into the band, a conjunct); signs and forms take only their ink width
+            L = g.get("_layout", {"coda_sign": "below", "coda_form": "beside"})
+            red_c = fin in g["_red_coda"]
+            med_img = None
+            if med and med in g["_red_med"]:
+                med_img = ink_crop(g["_red_med"][med][1])
+            elif med and med in cons:
+                med_img = raster(cons[med][0][0], CW, MH)
+            med_w = med_img.shape[1] if med_img is not None else 0
+            coda_img, place = None, None
+            if fin and red_c:
+                coda_img = ink_crop(g["_red_coda"][fin][1])
+                fits = med_w == 0 or med_w + 1 + coda_img.shape[1] <= CW
+                place = "below" if L["coda_sign"] == "below" and fits else "beside"
+            elif fin and fin in cons:
+                if L["coda_form"] == "below" and med_w == 0:
+                    coda_img, place = ink_crop(raster(cons[fin][0][0], CW, MH)), "below"
+                elif fin in g["_coda_forms"]:
+                    coda_img, place = ink_crop(g["_coda_forms"][fin]), "beside"
+            w = CW + (coda_img.shape[1] + 1 if place == "beside" else 0)
+            cell = np.zeros((H, w))
+            if onset in cons:
+                cell[top:top + body, :CW] = cons[onset][1]
+            elif not onset and vw:
+                cell[top + body // 2 - 1: top + body // 2 + 1, CW // 2 - 1: CW // 2 + 1] = 1   # lone-vowel carrier
+            if vw in vow:
+                mk = vow[vw][1]
+                cell[:mk.shape[0], :mk.shape[1]] = np.maximum(cell[:mk.shape[0], :mk.shape[1]], mk)
+            band = top + body + 1
+            if med_img is not None:
+                cell[band:band + med_img.shape[0], :med_w] = med_img[:H - band]
+            if coda_img is not None:
+                ch_, cw_ = coda_img.shape
+                if place == "below":
+                    cell[band:band + ch_, CW - cw_:CW] = np.maximum(cell[band:band + ch_, CW - cw_:CW], coda_img[:H - band])
+                elif red_c:
+                    y0 = top + (body - ch_) // 2
+                    cell[y0:y0 + ch_, CW + 1:CW + 1 + cw_] = coda_img
+                else:
+                    cell[top:top + ch_, CW + 1:CW + 1 + cw_] = coda_img
+            cols += [cell, np.zeros((H, 1))]
+    return cols[:-1] if cols else [np.zeros((H, 1))]
+
+
 CODA_W = 5                      # half-width coda forms and reduced coda signs
+EYE_W = 5.                      # weight of the eye-movement ratio in the spirit ranking
+VERT_W = float(os.environ.get("PREVIEW_VERT_W", 4.))   # px of width per px of height beyond a Latin line
+COMMON_WORDS = _words.most_common(COMMON_N)
+_latin_font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16 * 8)
+_asc, _desc = _latin_font.getmetrics()
+LATIN_LINE_PX = (_asc + _desc) / 8                       # Latin ascender-to-descender at 16 px/em
+LATIN_WORD_PX = sum(n * _latin_font.getlength(w_) / 8 for w_, n in COMMON_WORDS) / sum(n for _, n in COMMON_WORDS)
 
 
 def coda_allomorphs(cons):
@@ -612,8 +699,35 @@ def build(g):
     types = {n.split("(")[0] for x in cons for n in cons[x][0][2]}
     coherence = len(cons) * math.log2(max(2, len(types)))
     fallbacks = sum(1 for x in consonants if x not in cons) + len(miss_c) + len(miss_v)
+    # least eye movement to scan a word (user): the fixations a word needs grow with its extent at reading
+    # size. The perceptual span is wide along the line (about 3-4 letters left, 14-15 right: McConkie &
+    # Rayner) but takes in little beyond the line vertically (Pollatsek et al. 1993), so stacking helps only
+    # while the word stays within a line's height (user: too much stacking means up-and-down movement).
+    # Cost of a word = ink width + VERT_W x ink height beyond the Latin line (ascender to descender at
+    # 16 px/em); token-weighted over the COMMON_N most frequent words, over the same words in Latin letters.
+    # the sign layout is searched too (user): every combination of reduced-coda-sign and coda-form
+    # placement is laid out over the common words and the one with the least eye movement is kept
+    top, body = MH + 1, CH
+    H = top + body + MH + 1
+    tot = sum(n for _, n in COMMON_WORDS)
+    best = None
+    for cs in ("below", "beside"):
+        for cf in ("beside", "below"):
+            g["_layout"] = {"coda_sign": cs, "coda_form": cf}
+            cost = 0.
+            for w_, n in COMMON_WORDS:
+                img = np.concatenate(word_cols(w_, cons, vow, g, H, top, body), 1)
+                rows_, cols_ = np.nonzero(img.any(1))[0], np.nonzero(img.any(0))[0]
+                if len(rows_):
+                    ink_h, ink_w = rows_[-1] - rows_[0] + 1, cols_[-1] - cols_[0] + 1
+                    cost += n * (ink_w + VERT_W * max(0, ink_h - LATIN_LINE_PX))
+            if best is None or cost < best[0]:
+                best = (cost, dict(g["_layout"]))
+    g["_layout"] = best[1]
+    width = best[0] / tot
     score = {"misses": fallbacks + FALLBACKS.pop(id(g), 0), "simplicity": round(simp, 2),
-             "coherence_bits": round(coherence, 1), "width": CW}
+             "coherence_bits": round(coherence, 1), "eye_movement_vs_latin": round(width / LATIN_WORD_PX, 3),
+             "word_px": round(width, 1), "layout": g["_layout"]}
     return cons, vow, score
 
 
@@ -641,7 +755,7 @@ for name, g in spirits:
     if out is None:
         continue
     cons, vow, score = out
-    total = 10 * score["misses"] + score["simplicity"] + .02 * score["coherence_bits"] + .1 * score["width"]
+    total = 10 * score["misses"] + score["simplicity"] + .02 * score["coherence_bits"] + EYE_W * score["eye_movement_vs_latin"]
     results.append((total, name, g, cons, vow, score))
     print(f"{name:34} {score}  -> {total:.2f}   {describe(g)}", flush=True)
 results.sort(key=lambda r: r[0])
@@ -656,74 +770,13 @@ shown = results[:SHOW - len(ALWAYS)]
 shown += [r for r in results if r[1].startswith(ALWAYS) and r not in shown]
 for total, name, g, cons, vow, score in shown:
     rows.append((f"{name}: {describe(g)}  | misses {score['misses']}, simplicity {score['simplicity']}, "
-                 f"coherence {score['coherence_bits']} bits", g, cons, vow))
+                 f"coherence {score['coherence_bits']} bits, eye movement {score['eye_movement_vs_latin']}x Latin "
+                 f"(coda sign {g['_layout']['coda_sign']}, coda form {g['_layout']['coda_form']})",
+                 g, cons, vow))
 
 
 def glyph_pixels(lines, w, h):
     return raster(lines, w, h)
-
-
-def ink_crop(img):
-    """Columns that carry ink (signs and coda forms take only their own width)."""
-    cols = np.nonzero(img.any(0))[0]
-    return img[:, cols[0]:cols[-1] + 1] if len(cols) else img[:, :1]
-
-
-def sample_line(cons, vow, g=None):
-    """Sample text as a pixel image (Brahmic structure): vowel sign above the consonant; a frequent medial as
-    its reduced sign below, a rare one as the subjoined consonant; a frequent coda as its reduced sign beside
-    the consonant, a rare one as its coda allomorph; a cluster consonant with the virama (dummy vowel)."""
-    global CW, MH
-    if g:
-        CW, MH = g.get("cw", 9), g.get("mh", 5)
-    top, body, low = MH + 1, CH, MH + 1
-    H = top + body + low
-    cols = []
-    for word in sample_words:
-        for e in B.word_elements(word.lower().strip('.,;:!?"'), parses)[0]:
-            if e[0] == "|":
-                cols.append(np.zeros((H, 1)))
-                continue
-            if e[0] == "H":
-                onset, med, vw, fin = e[1], "", VIRAMA, ""
-            else:
-                _, onset, med, vw, fin = e
-            # no white space (user): a reduced coda sign goes into the empty subjoined band when there is no
-            # medial, otherwise beside the consonant with its own ink width; coda forms take their ink width
-            red_c = fin in g["_red_coda"]
-            coda_img = None
-            if fin and red_c:
-                coda_img = ink_crop(g["_red_coda"][fin][1])
-            elif fin and fin in g["_coda_forms"]:
-                coda_img = ink_crop(g["_coda_forms"][fin])
-            below = red_c and not med
-            w = CW + (coda_img.shape[1] + 1 if coda_img is not None and not below else 0)
-            cell = np.zeros((H, w))
-            if onset in cons:
-                cell[top:top + body, :CW] = cons[onset][1]
-            elif not onset and vw:
-                cell[top + body // 2 - 1: top + body // 2 + 1, CW // 2 - 1: CW // 2 + 1] = 1   # lone-vowel carrier
-            if vw in vow:
-                mk = vow[vw][1]
-                cell[:mk.shape[0], :mk.shape[1]] = np.maximum(cell[:mk.shape[0], :mk.shape[1]], mk)
-            if med:
-                if med in g["_red_med"]:
-                    mk = g["_red_med"][med][1]
-                    cell[top + body + 1:top + body + 1 + mk.shape[0], :mk.shape[1]] = mk
-                elif med in cons:
-                    cell[top + body + 1:, :CW] = raster(cons[med][0][0], CW, MH)
-            if coda_img is not None:
-                ch_, cw_ = coda_img.shape
-                if below:
-                    cell[top + body + 1:top + body + 1 + ch_, CW - cw_:CW] = coda_img
-                elif red_c:
-                    y0 = top + (body - ch_) // 2
-                    cell[y0:y0 + ch_, CW + 1:CW + 1 + cw_] = coda_img
-                else:
-                    cell[top:top + ch_, CW + 1:CW + 1 + cw_] = coda_img
-            cols += [cell, np.zeros((H, 1))]
-        cols.append(np.zeros((H, 5)))
-    return np.concatenate(cols, 1)
 
 
 samples = [sample_line(c, v, g) for _, g, c, v in rows]

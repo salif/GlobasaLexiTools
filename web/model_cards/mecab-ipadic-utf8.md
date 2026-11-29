@@ -1,7 +1,7 @@
 ---
 license: other
 license_name: ipadic
-license_link: COPYING
+license_link: https://huggingface.co/Paleos/mecab-ipadic-utf8/blob/main/COPYING
 language:
 - ja
 tags:

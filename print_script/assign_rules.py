@@ -37,6 +37,8 @@ from problem import *       # settings, stats, meta, slot_problem (problem.py)
 RULES = ("squash", "drop_stem", "keep_start", "collapse")
 REDUCED = ("medial", "final", "half")
 EXCEPTION = .02           # per letter whose form a slot's rule cannot reduce (it keeps its onset form)
+LAMBDA_START = .05        # template penalty while ranking rule combinations (near the cap's multiplier)
+LAMBDA_BISECTIONS = 5
 PRIMS = meta["prims"]
 NODES = meta["nodes"]
 index_of = {frozenset(sh): i for i, sh in enumerate(meta["shapes"]) if sh and sh[0] != "dot"}
@@ -170,9 +172,9 @@ def _chain(r):
 maps = {rule: derived_map(rule) for rule in RULES}
 print("rule fallbacks (onset glyphs the rule cannot reduce):",
       {rule: int(maps[rule][1].sum()) for rule in RULES}, "of", len(meta["shapes"]))
-combos = []
-for combo in itertools.product(RULES, repeat=len(REDUCED)):
-    t = time.time()
+def run_combo(combo, lam):
+    """Joint onset search for one rule combination with Lagrange multiplier lam on the Tengwar
+    template; (cost without the multiplier term, assignment, violated constraints, template count)."""
     W3, Q3, S3, C3, unit = [W_on], [Q_on], [strict_on], [cstrict_on], unit_on.copy()
     for slot, rule in zip(REDUCED, combo):
         Wt, Qt, St, Ct, extra = slot_terms(slot, *maps[rule])
@@ -181,15 +183,51 @@ for combo in itertools.product(RULES, repeat=len(REDUCED)):
         S3.append(St)
         C3.append(Ct)
         unit += extra
+    unit[:, TEMPLATE] += lam
     W3, Q3, S3, C3 = np.stack(W3), np.stack(Q3), np.stack(S3), np.stack(C3)
     runs = sorted(run_search(W3, Q3, close_on, unit, fixed_on, S3, C3), key=lambda r: r[0])
-    broken = search.violations(np.asarray(runs[0][1]), close_on, S3, C3)
-    del Q3, C3
-    combos.append((runs[0][0] + 1e3 * broken, combo, list(map(int, runs[0][1])), broken))
-    print(f"{'/'.join(combo):32} cost {runs[0][0]:.3f}  restarts {runs[0][0]:.3f}..{runs[-1][0]:.3f}"
-          f"  violated {broken}  {time.time() - t:.1f}s")
+    a = np.asarray(runs[0][1])
+    broken = search.violations(a, close_on, S3, C3)
+    count = int(TEMPLATE[a[:m_on]].sum())
+    return runs[0][0] - lam * count, list(map(int, a)), broken, count, runs
+
+
+lam0 = LAMBDA_START
+combos = []
+for combo in itertools.product(RULES, repeat=len(REDUCED)):
+    t = time.time()
+    c, a, broken, count, runs = run_combo(combo, lam0)
+    combos.append((c + 1e3 * broken, combo, a, broken))
+    print(f"{'/'.join(combo):40} cost {c:.3f}  restarts {runs[0][0]:.3f}..{runs[-1][0]:.3f}"
+          f"  violated {broken}  template {count}  {time.time() - t:.1f}s")
 combos.sort()
 best_cost, best_combo, a_on, best_broken = combos[0]
+
+# ---- constrained: at most TENGWAR_MAX template letters, smallest Lagrange multiplier that holds ----
+c, a, broken, count, _ = run_combo(best_combo, 0.)
+lam, lam_lo, history = 0., 0., [(0., c, count)]
+if count > TENGWAR_MAX:
+    lam_hi = .02
+    while True:
+        c, a_hi, b_hi, count, _ = run_combo(best_combo, lam_hi)
+        history.append((lam_hi, c, count))
+        if count <= TENGWAR_MAX or lam_hi > 10:
+            break
+        lam_lo, lam_hi = lam_hi, lam_hi * 2
+    best = (c, a_hi, b_hi, count, lam_hi)
+    for _ in range(LAMBDA_BISECTIONS):
+        mid = (lam_lo + lam_hi) / 2
+        c, a_mid, b_mid, count, _ = run_combo(best_combo, mid)
+        history.append((mid, c, count))
+        if count <= TENGWAR_MAX:
+            lam_hi, best = mid, (c, a_mid, b_mid, count, mid)
+        else:
+            lam_lo = mid
+    c, a, broken, count, lam = best
+best_cost, a_on, best_broken, template_count = c, a, broken, count
+for l, cc, n in history:
+    print(f"  lambda {l:.4f}: cost {cc:.3f}, template letters {n}")
+print(f"tengwaritis cap {TENGWAR_MAX}: lambda {lam:.4f}, template letters {template_count}")
 
 # ---- vowels on their own ----
 names_v, f_v, W_v, Q_v, close_v, unit_v, fixed_v, strict_v, cstrict_v = problems["vowel"]
@@ -208,6 +246,8 @@ result = {"settings": {"RULES": RULES, "EXCEPTION": EXCEPTION, "CONFUSION": CONF
           "search": "rust globasa_fast.anneal_slot" if fast is not None and hasattr(fast, "anneal_slot")
           else "python (fallback: globasa_fast.anneal_slot not built)",
           "rules": dict(zip(REDUCED, best_combo)), "cost": best_cost, "violated_constraints": best_broken,
+          "tengwar": {"max": TENGWAR_MAX, "lambda": lam, "template_letters": template_count,
+                      "letters": [x for i, x in enumerate(names_on[:m_on]) if TEMPLATE[a_on[i]]]},
           "STRICT_PCT": STRICT_PCT, "STRICT_TAU": STRICT_TAU,
           "exceptions": {slot: [x for x in names_on[:m_on] if maps[rule][1][glyphs["onset"][x]]]
                          for slot, rule in zip(REDUCED, best_combo)},

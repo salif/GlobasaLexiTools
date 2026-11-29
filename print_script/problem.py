@@ -31,6 +31,10 @@ CONSISTENCY = .03        # per letter; about the complexity cost of a symbol at 
 ROUNDS = 2
 T0, T1 = 1.0, 1e-4        # temperature schedule, relative to the median |cost change|
 EMPTY = "∅"
+# tengwaritis (user: avoid it): at most TENGWAR_MAX onset letters may be a stem (strokes running from the
+# top to the bottom row within one column, straight or curved) with something attached, the template
+# of Tengwar; enforced by a Lagrange multiplier on the onset search (assign_rules.py)
+TENGWAR_MAX = 4
 SYMBOLS = {"onset": list(B.CONSONANTS), "medial": list("rlyw"),
            "vowel": list("aeiou"),
            "final": list("nlrmsyw"), "half": list(B.CONSONANTS)}
@@ -139,3 +143,31 @@ reduction_cost = np.where(subset, REMOVE_COST * (n_strokes[None, :] - n_strokes[
                           np.where(is_minor, MINOR_COST, .5 + .5 * topo_dis)).astype(np.float32)
 np.fill_diagonal(reduction_cost, 0)
 del topo_dis, subset, is_minor
+
+
+def stem_with_appendage(shape):
+    """True for the Tengwar template: a stem joining the top and bottom rows within one column
+    (straight or curved strokes), with at least one other stroke attached to it."""
+    if not shape or shape[0] == "dot":
+        return False
+    P, N = meta["prims"], meta["nodes"]
+    for x in (0, .5, 1):
+        col = [e for e in shape if N[P[e][0]][0] == x and N[P[e][1]][0] == x]
+        reach = {v for v in range(9) if N[v][0] == x and N[v][1] == 0}
+        grown = True
+        while grown:
+            grown = False
+            for e in col:
+                a, b = P[e][:2]
+                if (a in reach) != (b in reach):
+                    reach |= {a, b}
+                    grown = True
+        if any(N[v][1] == 1 for v in reach) and any(v in reach for e in col for v in P[e][:2]):
+            stem = {v for e in col for v in P[e][:2]} & reach
+            if any(e not in col and set(P[e][:2]) & stem for e in shape):
+                return True
+    return False
+
+
+TEMPLATE = np.array([stem_with_appendage(sh) for sh in meta["shapes"]])
+

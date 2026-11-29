@@ -55,6 +55,8 @@ Settings are constants at the top of each script, as elsewhere in the repo.
 | | `HARD_TAU`, `TAU_FACTOR` | Glyph pairs too alike to coexist at all; distance scale of the penalty |
 | | `RESTARTS`, `STEPS`, `T0`, `T1` | Search effort and annealing schedule |
 | `assign_rules.py` | `RULES`, `EXCEPTION` | Reduction rules tried per position; cost of a letter the rule can't reduce |
+| | `LAMBDA_START`, `LAMBDA_BISECTIONS` | Template penalty while ranking combinations; bisection steps for the tengwaritis cap |
+| `problem.py` | `TENGWAR_MAX` | Most first-consonant letters allowed to be a stem with something attached (Tengwar's template); enforced by a Lagrange multiplier |
 | `render_sample.py` | `MARKS` | The filled punctuation marks and compound separator |
 | | `HAIRLINE`, `WORD_SPACE`, `BLOCK_GAP`, `MARGIN` | Spacing: affix and root boundaries, words, blocks, lines |
 | | `SOURCE`, `SENTENCES`, `LINE_BLOCKS` | Which passage to render, and the line width |
@@ -71,6 +73,7 @@ These are recorded in `.wolf/cerebrum.md` (2026-11-29 entries). In short:
 - **Reduced forms** (mark, final, half block) follow from the first-consonant form by one rule per position, like human simplification. They may only remove or collapse features.
 - **Hard constraints, not weights,** wherever a requirement is absolute: distinct glyphs, risky pairs kept apart, open loops, the reduction rules.
 - **Punctuation and the separator** are a different visual language: solid filled marks.
+- **No tengwaritis:** at most `TENGWAR_MAX` letters may use the stem-with-appendage template.
 
 ## Rebuilding Rust
 
@@ -90,3 +93,4 @@ make -C print_script test
 - **Blocks are top-heavy**, so rotated lines look paired.
 - **More human-like letters:** non-accidental-property penalties, Omniglot stroke statistics and an alphabet-coherence term.
 - **A Lagrangian budget** for total misreading risk (bisection on `CONFUSION`).
+- **A general tengwaritis cap:** with the stem template capped, arches (*n b h*) became the next common family. Cap the share of *any* template (topology plus layout class), not only Tengwar's.

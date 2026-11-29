@@ -5,7 +5,7 @@
    "final": "squash",
    "half": "squash"
   },
-  "cost": 3.7953,
+  "cost": 3.965,
   "violated": 0
  },
  {
@@ -14,25 +14,7 @@
    "final": "squash",
    "half": "squash"
   },
-  "cost": 3.8245,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "keep_start",
-   "final": "squash",
-   "half": "squash"
-  },
-  "cost": 3.8358,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "squash",
-   "final": "drop_stem",
-   "half": "squash"
-  },
-  "cost": 3.9058,
+  "cost": 3.9803,
   "violated": 0
  },
  {
@@ -41,7 +23,25 @@
    "final": "drop_stem",
    "half": "squash"
   },
-  "cost": 3.9386,
+  "cost": 3.9903,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "keep_start",
+   "final": "squash",
+   "half": "squash"
+  },
+  "cost": 4.0078,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "squash",
+   "final": "drop_stem",
+   "half": "squash"
+  },
+  "cost": 4.0789,
   "violated": 0
  },
  {
@@ -50,16 +50,7 @@
    "final": "drop_stem",
    "half": "squash"
   },
-  "cost": 3.9706,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "drop_stem",
-   "final": "keep_start",
-   "half": "squash"
-  },
-  "cost": 4.2014,
+  "cost": 4.0842,
   "violated": 0
  },
  {
@@ -68,7 +59,16 @@
    "final": "keep_start",
    "half": "squash"
   },
-  "cost": 4.2213,
+  "cost": 4.3749,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "drop_stem",
+   "final": "keep_start",
+   "half": "squash"
+  },
+  "cost": 4.3789,
   "violated": 0
  },
  {
@@ -77,16 +77,7 @@
    "final": "keep_start",
    "half": "squash"
   },
-  "cost": 4.2388,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "drop_stem",
-   "final": "squash",
-   "half": "drop_stem"
-  },
-  "cost": 4.2911,
+  "cost": 4.3889,
   "violated": 0
  },
  {
@@ -95,7 +86,7 @@
    "final": "squash",
    "half": "drop_stem"
   },
-  "cost": 4.2992,
+  "cost": 4.3971,
   "violated": 0
  },
  {
@@ -104,16 +95,16 @@
    "final": "squash",
    "half": "drop_stem"
   },
-  "cost": 4.336,
+  "cost": 4.4326,
   "violated": 0
  },
  {
   "rules": {
    "medial": "drop_stem",
-   "final": "drop_stem",
+   "final": "squash",
    "half": "drop_stem"
   },
-  "cost": 4.3868,
+  "cost": 4.467,
   "violated": 0
  },
  {
@@ -122,7 +113,16 @@
    "final": "drop_stem",
    "half": "drop_stem"
   },
-  "cost": 4.3881,
+  "cost": 4.5021,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "drop_stem",
+   "final": "drop_stem",
+   "half": "drop_stem"
+  },
+  "cost": 4.5064,
   "violated": 0
  },
  {
@@ -131,7 +131,7 @@
    "final": "drop_stem",
    "half": "drop_stem"
   },
-  "cost": 4.4769,
+  "cost": 4.5343,
   "violated": 0
  },
  {
@@ -140,16 +140,7 @@
    "final": "keep_start",
    "half": "drop_stem"
   },
-  "cost": 4.6851,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "drop_stem",
-   "final": "keep_start",
-   "half": "drop_stem"
-  },
-  "cost": 4.7062,
+  "cost": 4.7994,
   "violated": 0
  },
  {
@@ -158,7 +149,16 @@
    "final": "keep_start",
    "half": "drop_stem"
   },
-  "cost": 4.711,
+  "cost": 4.8101,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "drop_stem",
+   "final": "keep_start",
+   "half": "drop_stem"
+  },
+  "cost": 4.8569,
   "violated": 0
  },
  {
@@ -167,7 +167,7 @@
    "final": "squash",
    "half": "squash"
   },
-  "cost": 4.7558,
+  "cost": 4.916,
   "violated": 0
  },
  {
@@ -176,7 +176,7 @@
    "final": "drop_stem",
    "half": "squash"
   },
-  "cost": 4.8666,
+  "cost": 5.0509,
   "violated": 0
  },
  {
@@ -185,7 +185,7 @@
    "final": "keep_start",
    "half": "squash"
   },
-  "cost": 5.2099,
+  "cost": 5.3564,
   "violated": 0
  },
  {
@@ -194,7 +194,7 @@
    "final": "squash",
    "half": "drop_stem"
   },
-  "cost": 5.2898,
+  "cost": 5.3787,
   "violated": 0
  },
  {
@@ -203,7 +203,7 @@
    "final": "drop_stem",
    "half": "drop_stem"
   },
-  "cost": 5.365,
+  "cost": 5.512,
   "violated": 0
  },
  {
@@ -212,7 +212,7 @@
    "final": "keep_start",
    "half": "drop_stem"
   },
-  "cost": 5.6956,
+  "cost": 5.8692,
   "violated": 0
  },
  {
@@ -221,7 +221,7 @@
    "final": "squash",
    "half": "keep_start"
   },
-  "cost": 6.2937,
+  "cost": 6.391,
   "violated": 0
  },
  {
@@ -230,7 +230,7 @@
    "final": "squash",
    "half": "keep_start"
   },
-  "cost": 6.3133,
+  "cost": 6.4672,
   "violated": 0
  },
  {
@@ -239,7 +239,7 @@
    "final": "squash",
    "half": "keep_start"
   },
-  "cost": 6.3375,
+  "cost": 6.5257,
   "violated": 0
  },
  {
@@ -248,7 +248,16 @@
    "final": "drop_stem",
    "half": "keep_start"
   },
-  "cost": 6.4207,
+  "cost": 6.5838,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "keep_start",
+   "final": "drop_stem",
+   "half": "keep_start"
+  },
+  "cost": 6.621,
   "violated": 0
  },
  {
@@ -257,25 +266,7 @@
    "final": "drop_stem",
    "half": "keep_start"
   },
-  "cost": 6.4538,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "keep_start",
-   "final": "drop_stem",
-   "half": "keep_start"
-  },
-  "cost": 6.4603,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "drop_stem",
-   "final": "keep_start",
-   "half": "keep_start"
-  },
-  "cost": 6.6561,
+  "cost": 6.6236,
   "violated": 0
  },
  {
@@ -284,7 +275,16 @@
    "final": "keep_start",
    "half": "keep_start"
   },
-  "cost": 6.6862,
+  "cost": 6.8216,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "drop_stem",
+   "final": "keep_start",
+   "half": "keep_start"
+  },
+  "cost": 6.8549,
   "violated": 0
  },
  {
@@ -293,7 +293,7 @@
    "final": "keep_start",
    "half": "keep_start"
   },
-  "cost": 6.6961,
+  "cost": 6.8694,
   "violated": 0
  },
  {
@@ -302,7 +302,7 @@
    "final": "squash",
    "half": "keep_start"
   },
-  "cost": 7.2853,
+  "cost": 7.4669,
   "violated": 0
  },
  {
@@ -311,7 +311,7 @@
    "final": "drop_stem",
    "half": "keep_start"
   },
-  "cost": 7.4101,
+  "cost": 7.542,
   "violated": 0
  },
  {
@@ -320,7 +320,7 @@
    "final": "keep_start",
    "half": "keep_start"
   },
-  "cost": 7.6378,
+  "cost": 7.7795,
   "violated": 0
  },
  {
@@ -329,7 +329,7 @@
    "final": "collapse",
    "half": "squash"
   },
-  "cost": 10.5303,
+  "cost": 10.6494,
   "violated": 0
  },
  {
@@ -338,7 +338,7 @@
    "final": "collapse",
    "half": "squash"
   },
-  "cost": 10.5369,
+  "cost": 10.7204,
   "violated": 0
  },
  {
@@ -347,7 +347,7 @@
    "final": "collapse",
    "half": "squash"
   },
-  "cost": 10.5555,
+  "cost": 10.7237,
   "violated": 0
  },
  {
@@ -356,7 +356,7 @@
    "final": "collapse",
    "half": "drop_stem"
   },
-  "cost": 10.9946,
+  "cost": 11.1302,
   "violated": 0
  },
  {
@@ -365,7 +365,7 @@
    "final": "collapse",
    "half": "drop_stem"
   },
-  "cost": 11.0365,
+  "cost": 11.1396,
   "violated": 0
  },
  {
@@ -374,7 +374,7 @@
    "final": "collapse",
    "half": "drop_stem"
   },
-  "cost": 11.1071,
+  "cost": 11.255,
   "violated": 0
  },
  {
@@ -383,7 +383,7 @@
    "final": "collapse",
    "half": "squash"
   },
-  "cost": 11.5228,
+  "cost": 11.7128,
   "violated": 0
  },
  {
@@ -392,16 +392,7 @@
    "final": "collapse",
    "half": "drop_stem"
   },
-  "cost": 12.0124,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "squash",
-   "final": "collapse",
-   "half": "keep_start"
-  },
-  "cost": 13.0238,
+  "cost": 12.1663,
   "violated": 0
  },
  {
@@ -410,7 +401,16 @@
    "final": "collapse",
    "half": "keep_start"
   },
-  "cost": 13.0572,
+  "cost": 13.1913,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "squash",
+   "final": "collapse",
+   "half": "keep_start"
+  },
+  "cost": 13.1996,
   "violated": 0
  },
  {
@@ -419,7 +419,7 @@
    "final": "collapse",
    "half": "keep_start"
   },
-  "cost": 13.073,
+  "cost": 13.2231,
   "violated": 0
  },
  {
@@ -428,7 +428,7 @@
    "final": "collapse",
    "half": "keep_start"
   },
-  "cost": 14.0152,
+  "cost": 14.1918,
   "violated": 0
  },
  {
@@ -437,7 +437,7 @@
    "final": "squash",
    "half": "collapse"
   },
-  "cost": 28.2878,
+  "cost": 28.4356,
   "violated": 0
  },
  {
@@ -446,7 +446,7 @@
    "final": "squash",
    "half": "collapse"
   },
-  "cost": 28.2935,
+  "cost": 28.4599,
   "violated": 0
  },
  {
@@ -455,25 +455,7 @@
    "final": "squash",
    "half": "collapse"
   },
-  "cost": 28.355,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "drop_stem",
-   "final": "drop_stem",
-   "half": "collapse"
-  },
-  "cost": 28.4028,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "squash",
-   "final": "drop_stem",
-   "half": "collapse"
-  },
-  "cost": 28.4141,
+  "cost": 28.5126,
   "violated": 0
  },
  {
@@ -482,7 +464,25 @@
    "final": "drop_stem",
    "half": "collapse"
   },
-  "cost": 28.4562,
+  "cost": 28.5644,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "drop_stem",
+   "final": "drop_stem",
+   "half": "collapse"
+  },
+  "cost": 28.5726,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "squash",
+   "final": "drop_stem",
+   "half": "collapse"
+  },
+  "cost": 28.5761,
   "violated": 0
  },
  {
@@ -491,7 +491,7 @@
    "final": "keep_start",
    "half": "collapse"
   },
-  "cost": 28.6837,
+  "cost": 28.7861,
   "violated": 0
  },
  {
@@ -500,7 +500,7 @@
    "final": "keep_start",
    "half": "collapse"
   },
-  "cost": 28.6889,
+  "cost": 28.8012,
   "violated": 0
  },
  {
@@ -509,7 +509,16 @@
    "final": "keep_start",
    "half": "collapse"
   },
-  "cost": 28.7026,
+  "cost": 28.8319,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "collapse",
+   "final": "drop_stem",
+   "half": "collapse"
+  },
+  "cost": 29.4362,
   "violated": 0
  },
  {
@@ -518,16 +527,7 @@
    "final": "squash",
    "half": "collapse"
   },
-  "cost": 29.2255,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "collapse",
-   "final": "drop_stem",
-   "half": "collapse"
-  },
-  "cost": 29.3839,
+  "cost": 29.4431,
   "violated": 0
  },
  {
@@ -536,16 +536,7 @@
    "final": "keep_start",
    "half": "collapse"
   },
-  "cost": 29.6867,
-  "violated": 0
- },
- {
-  "rules": {
-   "medial": "squash",
-   "final": "collapse",
-   "half": "collapse"
-  },
-  "cost": 34.9976,
+  "cost": 29.7854,
   "violated": 0
  },
  {
@@ -554,7 +545,16 @@
    "final": "collapse",
    "half": "collapse"
   },
-  "cost": 35.0002,
+  "cost": 35.1539,
+  "violated": 0
+ },
+ {
+  "rules": {
+   "medial": "squash",
+   "final": "collapse",
+   "half": "collapse"
+  },
+  "cost": 35.1672,
   "violated": 0
  },
  {
@@ -563,7 +563,7 @@
    "final": "collapse",
    "half": "collapse"
   },
-  "cost": 35.0385,
+  "cost": 35.224,
   "violated": 0
  },
  {
@@ -572,7 +572,7 @@
    "final": "collapse",
    "half": "collapse"
   },
-  "cost": 35.9832,
+  "cost": 36.1366,
   "violated": 0
  }
 ]

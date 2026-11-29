@@ -25,25 +25,25 @@ if (process.env.ICU_FULL) {
   setIcuData(readFileSync(path.join(dist, "icudt68l.dat")));
 }
 
-const P = path.resolve(here, "../../GlobasaTranslation/apertium-glb-eng");
+const P = path.resolve(here, "../../GlobasaTranslation/apertium-qgb-eng");
 const files = new Map();
 const f = (name) => { const p = path.join(P, name); files.set(p, readFileSync(p)); return p; };
 
 let input = "The old man saw that the queer thing was in the garden.\n";
 const steps = [
   ["lt-proc", ["-w", f("eng.automorf.bin")]],
-  ["cg-proc", ["-w", f("eng-glb.rlx.bin")]],
-  ["apertium-tagger", ["-g", f("eng-glb.prob")]],
-  ["lsx-proc", [f("eng-glb.autoseq.bin")]],
+  ["cg-proc", ["-w", f("eng-qgb.rlx.bin")]],
+  ["apertium-tagger", ["-g", f("eng-qgb.prob")]],
+  ["lsx-proc", [f("eng-qgb.autoseq.bin")]],
   ["apertium-pretransfer", []],
-  ["lt-proc", ["-b", f("eng-glb.autobil.bin")]],
-  ["cg-proc", [f("eng-glb.biprefs.rlx.bin")]],
-  ["lrx-proc", ["-m", f("eng-glb.autolex.bin")]],
-  ["apertium-anaphora", [f("apertium-glb-eng.eng-glb.arx")]],
-  ["rtx-proc", ["-a", f("eng-glb.rtx.bin")]],
-  ["lsx-proc", [f("eng-glb.revautoseq.bin")]],
-  ["lt-proc", ["-g", f("eng-glb.autogen.bin")]],
-  ["lt-proc", ["-p", f("eng-glb.autopgen.bin")]],
+  ["lt-proc", ["-b", f("eng-qgb.autobil.bin")]],
+  ["cg-proc", [f("eng-qgb.biprefs.rlx.bin")]],
+  ["lrx-proc", ["-m", f("eng-qgb.autolex.bin")]],
+  ["apertium-anaphora", [f("apertium-qgb-eng.eng-qgb.arx")]],
+  ["rtx-proc", ["-a", f("eng-qgb.rtx.bin")]],
+  ["lsx-proc", [f("eng-qgb.revautoseq.bin")]],
+  ["lt-proc", ["-g", f("eng-qgb.autogen.bin")]],
+  ["lt-proc", ["-p", f("eng-qgb.autopgen.bin")]],
 ];
 let fail = 0;
 for (const [tool, args] of steps) {

@@ -345,7 +345,7 @@ susuwatari (精霊 *seirei*) → *yen* in the animist sense; No-Face → 妖怪 
 The English reception ("gentle Ghibli spirits") is not a category.
 
 **Avatar: The Last Airbender** (an American synthesis written in English): a disambiguation test
-for eng→glb, since every "spirit" must resolve into *teo*, X-*prabu*, the 妖怪 root, *ruhoyen*
+for eng→qgb, since every "spirit" must resolve into *teo*, X-*prabu*, the 妖怪 root, *ruhoyen*
 or *hon*. Hei Bai → wrathful *prabu*; Koh → 妖怪 slot; Wan Shi Tong → owner of the library; Tui
 and La → *teo*; Yue → apotheosis; Raava/Vaatu → *teo* or principles; dark spirits →
 *tatarigami* pattern; Aang's spirit journeys → *hon* (Eliade's soul flight); the solstice →

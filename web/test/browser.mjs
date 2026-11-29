@@ -12,15 +12,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, "..", "dist");
 const PORT = 8731, DBG = 9231;
 const SAMPLES = {
-  "eng-glb": "The old man saw that the strange thing was in the garden.",
-  "glb-eng": "Mi le oko yu in jarden.",
-  "fra-glb": "Le petit prince regardait les étoiles.",
-  "epo-glb": "La junaj vulpoj, kiuj neniam vidis neĝon antaŭe, tuj volas ludi en ĝi.",
+  "eng-qgb": "The old man saw that the strange thing was in the garden.",
+  "qgb-eng": "Mi le oko yu in jarden.",
+  "fra-qgb": "Le petit prince regardait les étoiles.",
+  "epo-qgb": "La junaj vulpoj, kiuj neniam vidis neĝon antaŭe, tuj volas ludi en ĝi.",
 };
 const modes = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SAMPLES);
 
 const server = spawn("python3", ["-m", "http.server", String(PORT), "-d", dist, "-b", "127.0.0.1"], { stdio: "ignore" });
-const profile = mkdtempSync(path.join(tmpdir(), "glb-chrome-"));
+const profile = mkdtempSync(path.join(tmpdir(), "qgb-chrome-"));
 const chrome = spawn("chromium", ["--headless=new", `--remote-debugging-port=${DBG}`, `--user-data-dir=${profile}`,
   "--no-first-run", "--disable-gpu", "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

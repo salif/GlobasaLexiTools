@@ -1,26 +1,26 @@
 """
 Harvest gold, dev and coverage sets for the Globasa-Spanish and Globasa-Esperanto
-Apertium pairs (apertium-glb-spa, apertium-glb-epo).
+Apertium pairs (apertium-qgb-spa, apertium-qgb-epo).
 
 A corpus is a translation reference only in the direction it was really translated:
   - Xwexi (xwexi-pages-grav *.spa.md / *.epo.md): Globasa teaching examples with
     Spanish/Esperanto glosses -> grammar regression, both directions.
-  - Hikaye fal Vanege (TMX): Esperanto originals translated into Globasa -> epo->glb
+  - Hikaye fal Vanege (TMX): Esperanto originals translated into Globasa -> epo->qgb
     dev (stories 1-10) and held-out test (stories 11-13).
-  - Towa Babel (TMX): Globasa translated from a Spanish Bible -> spa->glb gold.
+  - Towa Babel (TMX): Globasa translated from a Spanish Bible -> spa->qgb gold.
   - Pepper & Carrot: episodes 1-5 are English originals, 6-24 were drafted in French.
     The Globasa episodes were probably translated from the English, not the French
     (user, 2026-11-19), so French and Globasa are siblings: French episodes 6+ ->
-    fra-glb-pnc.tsv, a LOOSE dev check only (chrF trend, unknown words, generation
+    fra-qgb-pnc.tsv, a LOOSE dev check only (chrF trend, unknown words, generation
     errors; never a reference for wording or lexical choice). Episodes 1-5 and the
     UDHR (English original) -> source-side coverage only. CC-BY 4.0, committable.
 
 German and Dutch (sibling_sets): no German/Dutch-original Globasa text exists, so
-P&C and the UDHR give LOOSE deu->glb / nld->glb checks only.
+P&C and the UDHR give LOOSE deu->qgb / nld->qgb checks only.
 
 Output: parallel_gold_cache/{spa,epo,fra,eng,deu,nld}/ (git-ignored; Xwexi, Vanege and the Babel
 Spanish are not openly licensed). TSV lines are "source<TAB>gold | alt", the
-format of GlobasaTranslation/apertium-glb-*/test/check-gold.sh; '#' lines are
+format of GlobasaTranslation/apertium-qgb-*/test/check-gold.sh; '#' lines are
 comments naming the Xwexi page and heading.
 """
 
@@ -217,16 +217,16 @@ def main():
         hdr = ["Xwexi (xwexi-pages-grav) examples: Globasa written for teaching, "
                f"{code} glosses. Grammar regression; not openly licensed, keep local."]
         if pairs:
-            report.append((f"{code}-glb-xwexi.tsv", write_tsv(out / f"{code}-glb-xwexi.tsv", x2g, hdr)))
-            report.append((f"glb-{code}-xwexi.tsv", write_tsv(out / f"glb-{code}-xwexi.tsv", g2x, hdr)))
+            report.append((f"{code}-qgb-xwexi.tsv", write_tsv(out / f"{code}-qgb-xwexi.tsv", x2g, hdr)))
+            report.append((f"qgb-{code}-xwexi.tsv", write_tsv(out / f"qgb-{code}-xwexi.tsv", g2x, hdr)))
 
         # Gold in the real translation direction only
         if code == "spa":
             rows = [("Towa Babel (Genesis 11:1-9)", t[tmx_lang], [t["glb"]])
                     for ctx, t in units if ctx == "Towa Babel" and t.get(tmx_lang)]
             hdr = ["Towa Babel: Globasa translated from a Spanish Bible (wording looks like "
-                   "LBLA, copyrighted). spa->glb gold; keep local."]
-            report.append(("spa-glb-babel.tsv", write_tsv(out / "spa-glb-babel.tsv", rows, hdr)))
+                   "LBLA, copyrighted). spa->qgb gold; keep local."]
+            report.append(("spa-qgb-babel.tsv", write_tsv(out / "spa-qgb-babel.tsv", rows, hdr)))
         if code == "epo":
             dev, test, story, title = [], [], 0, ""
             for ctx, t in units:
@@ -240,10 +240,10 @@ def main():
                     row = (title, t["eo"], [t["glb"]])
                     (test if story >= VANEGE_TEST_FROM else dev).append(row)
             hdr = ["Hikaye fal Vanege: Esperanto originals translated into Globasa. "
-                   "epo->glb reference; keep local."]
-            report.append(("epo-glb-vanege-dev.tsv", write_tsv(out / "epo-glb-vanege-dev.tsv", dev,
+                   "epo->qgb reference; keep local."]
+            report.append(("epo-qgb-vanege-dev.tsv", write_tsv(out / "epo-qgb-vanege-dev.tsv", dev,
                                                                hdr + ["Stories 1-10: rule development."])))
-            report.append(("epo-glb-vanege-test.tsv", write_tsv(out / "epo-glb-vanege-test.tsv", test,
+            report.append(("epo-qgb-vanege-test.tsv", write_tsv(out / "epo-qgb-vanege-test.tsv", test,
                                                                 hdr + ["Stories 11-13: held out, score per milestone only."])))
 
         if code == "fra":
@@ -251,9 +251,9 @@ def main():
                     if (pnc_episode(ctx) or 0) >= PNC_FRENCH_FROM and t.get(tmx_lang) and t.get("glb")]
             hdr = ["Pepper & Carrot (David Revoy, CC-BY 4.0, www.peppercarrot.com): episodes "
                    f"{PNC_FRENCH_FROM}+ were drafted in French, but the Globasa was probably "
-                   "translated from the English: siblings, LOOSE fra->glb check only "
+                   "translated from the English: siblings, LOOSE fra->qgb check only "
                    "(chrF trend, unknown words, #-errors), not a reference for wording."]
-            report.append(("fra-glb-pnc.tsv", write_tsv(out / "fra-glb-pnc.tsv", rows, hdr)))
+            report.append(("fra-qgb-pnc.tsv", write_tsv(out / "fra-qgb-pnc.tsv", rows, hdr)))
 
         # Sibling translations: source-side coverage text only
         cov = [t[tmx_lang] for ctx, t in units
@@ -274,7 +274,7 @@ HEADING_END = re.compile(r"[.!?:;\"”»)…]$")
 
 
 def english_sets(units):
-    """eng->glb dev/test from the four English-original corpora. Each corpus is split
+    """eng->qgb dev/test from the four English-original corpora. Each corpus is split
     into a contiguous dev part and a held-out test tail (whole sections where it has them):
       Thirty Short Stories: stories written in English, translated into Globasa; the last 5 stories are test.
       Pepper & Carrot 1-5: English originals; episodes 4-5 are test (5 alone is 3 lines).
@@ -322,10 +322,10 @@ def english_sets(units):
             test_rows = {i for i, (s, _, _) in enumerate(labelled) if s >= first_test}
         dev = [(l, t["en"], [t["glb"]]) for i, (s, l, t) in enumerate(labelled) if i not in test_rows]
         test = [(l, t["en"], [t["glb"]]) for i, (s, l, t) in enumerate(labelled) if i in test_rows]
-        hdr = [headers[key], "eng->glb reference (free translation: chrF)."]
-        report.append((f"eng-glb-{key}-dev.tsv", write_tsv(out / f"eng-glb-{key}-dev.tsv", dev,
+        hdr = [headers[key], "eng->qgb reference (free translation: chrF)."]
+        report.append((f"eng-qgb-{key}-dev.tsv", write_tsv(out / f"eng-qgb-{key}-dev.tsv", dev,
                                                            hdr + ["Rule development."])))
-        report.append((f"eng-glb-{key}-test.tsv", write_tsv(out / f"eng-glb-{key}-test.tsv", test,
+        report.append((f"eng-qgb-{key}-test.tsv", write_tsv(out / f"eng-qgb-{key}-test.tsv", test,
                                                             hdr + ["Held out: score per milestone only."])))
     return report
 
@@ -334,7 +334,7 @@ SIBLING_LANGS = {"deu": "de", "nld": "nl"}   # no German/Dutch-original Globasa 
 
 
 def sibling_sets(units):
-    """Loose deu->glb / nld->glb checks: Pepper & Carrot and the UDHR, whose German/Dutch
+    """Loose deu->qgb / nld->qgb checks: Pepper & Carrot and the UDHR, whose German/Dutch
     and Globasa are both translations of the same English/French original (siblings).
     chrF trend, unknown words and #-errors only; never a reference for wording."""
     report = []
@@ -350,7 +350,7 @@ def sibling_sets(units):
                    + f": {code} and Globasa are siblings (both translated from the English/French "
                    f"original). LOOSE {code}->glb check only (chrF trend, unknown words, #-errors), "
                    "not a reference for wording."]
-            name = f"{code}-glb-{key}.tsv"
+            name = f"{code}-qgb-{key}.tsv"
             report.append((name, write_tsv(OUT / code / name, rows, hdr)))
     return report
 

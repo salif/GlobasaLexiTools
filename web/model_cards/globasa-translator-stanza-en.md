@@ -19,7 +19,7 @@ pipeline_tag: token-classification
 
 These are [Stanza](https://stanfordnlp.github.io/stanza/)'s small English models (1.15.1),
 exported to ONNX. The Globasa browser translator runs them in the browser with
-[onnxruntime-web](https://onnxruntime.ai/), on the English → Globasa (eng→glb) Apertium pair.
+[onnxruntime-web](https://onnxruntime.ai/), on the English → Globasa (eng→qgb) Apertium pair.
 They play the part the desktop pipeline gives the stanza NLP service: they prune Apertium's
 readings with PoS tags and supply the dependency parse that the rule-based coreference and
 relative-clause steps use.

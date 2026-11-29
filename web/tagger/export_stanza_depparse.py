@@ -1,6 +1,6 @@
 """Export stanza's small English dependency parser to ONNX for the browser translator.
 
-The desktop eng->glb pipeline parses with stanza combined_electra-large (eng-nlp-service.py).
+The desktop eng->qgb pipeline parses with stanza combined_electra-large (eng-nlp-service.py).
 In the browser the parser runs in its non-transformer form, combined_nocharlm (UD EWT + GUM
 and friends, CC BY-SA / CC BY), on the browser tagger's tags (export_stanza_pos.py):
 

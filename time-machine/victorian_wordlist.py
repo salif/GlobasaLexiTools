@@ -2,7 +2,7 @@
 # the Victorian English -> Globasa dictionary. Edit it by hand. Everything
 # else is generated from it:
 #   build_termbase.py        -> victorian_glb.tsv / .json / .html
-#   termbase_to_apertium.py  -> apertium-glb-eng (bidix block, biprefs CG,
+#   termbase_to_apertium.py  -> apertium-qgb-eng (bidix block, biprefs CG,
 #                               preferences declaration)
 # Apertium files are outputs only; nothing is read back from them.
 #
@@ -21,7 +21,7 @@
 #   layer        period | rare | technical
 #   apertium     pref    gated preference: modern translation stays default,
 #                        AP_SETVAR=victorian selects this one
-#                add     plain eng->glb entry (the word has no translation, and
+#                add     plain eng->qgb entry (the word has no translation, and
 #                        the sense is safe in modern text too)
 #                no      never exported
 #                pending not decided yet (never exported)
@@ -33,7 +33,7 @@
 # obscure_resolved.tsv are appended with apertium=pending; existing rows are
 # never changed. Tags and lemmas are seeded from the monolingual analysers
 # (English: apertium-eng via the pair's untrimmed analyser; Globasa:
-# apertium-glb) and the layer from the glossary verdict + Webster 1913.
+# apertium-qgb) and the layer from the glossary verdict + Webster 1913.
 # check: allowed values, required fields for pref/add rows, duplicates, and
 # (warnings only) whether the analysers still know headword+tags / glb+tags.
 import re

@@ -1,5 +1,5 @@
-!! apertium-hbo-glb: Biblical Hebrew -> Globasa recursive transfer (Gen 1 scope).
-!! Modelled on apertium-glb-eng.eng-glb.rtx.  Tag patterns are sequential and
+!! apertium-hbo-qgb: Biblical Hebrew -> Globasa recursive transfer (Gen 1 scope).
+!! Modelled on apertium-qgb-eng.eng-qgb.rtx.  Tag patterns are sequential and
 !! adjacent: write `v.*.consec`, not `v.consec`.  Patterns match Hebrew (source)
 !! lemmas and tags; outputs are Globasa.  The rules implement rendering.md:
 !! narration bare (no past tense), jussive `am`, prepositions per use,

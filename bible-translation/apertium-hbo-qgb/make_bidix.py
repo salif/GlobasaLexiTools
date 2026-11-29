@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the apertium-hbo-glb bilingual dictionary from the curated list.
+"""Build the apertium-hbo-qgb bilingual dictionary from the curated list.
 
-    python3 make_bidix.py [curated/bidix.tsv] [-o apertium-hbo-glb.hbo-glb.dix]
+    python3 make_bidix.py [curated/bidix.tsv] [-o apertium-hbo-qgb.hbo-qgb.dix]
 
 The curated TSV is the source of truth (one default per Hebrew lemma + PoS;
 later rows for the same key are kept as documentation only).  Globasa tags
 are not typed by hand: each Globasa lemma is looked up in the installed
-apertium-glb analyser, so nouns get their gender (<ut>, <nt>, <m>, <f>) as the
+apertium-qgb analyser, so nouns get their gender (<ut>, <nt>, <m>, <f>) as the
 generator expects.  Lemmas the analyser does not know are reported; they are
 accepted only when their basis says "derived" (regular Globasa derivation).
 """
@@ -20,9 +20,12 @@ import sys
 import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GLB_SHARE = os.environ.get("APERTIUM_GLB",
-                           "/usr/local/old-apertium-2024/share/apertium/apertium-glb")
-AUTOMORF = os.path.join(GLB_SHARE, "glb.automorf.bin")
+# the in-repo apertium-qgb when built (as translate.sh), else the old system install (code glb)
+REPO_QGB = os.path.join(HERE, "..", "..", "GlobasaTranslation", "apertium-qgb")
+OLD_INSTALL = "/usr/local/old-apertium-2024/share/apertium/apertium-glb"
+QGB_SHARE = os.environ.get("APERTIUM_QGB", REPO_QGB if os.path.exists(
+    os.path.join(REPO_QGB, "qgb.automorf.bin")) else OLD_INSTALL)
+AUTOMORF = os.path.join(QGB_SHARE, "glb.automorf.bin" if QGB_SHARE == OLD_INSTALL else "qgb.automorf.bin")
 GENDER_PREF = ["ut", "nt", "m", "f", "GD"]
 PUNCT = "—():;,.“”¦"
 
@@ -39,7 +42,7 @@ def read_curated(path):
 
 
 def analyse(lemmas):
-    """{lemma: set of tag tuples} from the apertium-glb analyser."""
+    """{lemma: set of tag tuples} from the apertium-qgb analyser."""
     out = {}
     text = "\n".join(lemmas) + "\n"
     res = subprocess.run(["lt-proc", "-w", AUTOMORF], input=text, capture_output=True,
@@ -59,7 +62,7 @@ def analyse(lemmas):
     return out
 
 
-def glb_tags(lemma, pos, analyses):
+def qgb_tags(lemma, pos, analyses):
     """Full Globasa tag list for lemma + PoS, or None if the analyser lacks it."""
     if pos == "prn":
         return ["prn"]
@@ -83,7 +86,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("curated", nargs="?", default=os.path.join(HERE, "curated", "bidix.tsv"))
-    ap.add_argument("-o", "--out", default=os.path.join(HERE, "apertium-hbo-glb.hbo-glb.dix"))
+    ap.add_argument("-o", "--out", default=os.path.join(HERE, "apertium-hbo-qgb.hbo-qgb.dix"))
     a = ap.parse_args()
     rows = read_curated(a.curated)
     analyses = analyse(sorted({r["glb"].lower() for r in rows if r["glb_pos"] != "prn"}))
@@ -93,20 +96,20 @@ def main():
         if key in seen:
             continue                      # alternatives: documentation only
         seen.add(key)
-        tags = glb_tags(r["glb"], r["glb_pos"], analyses)
+        tags = qgb_tags(r["glb"], r["glb_pos"], analyses)
         if tags is None:
             if r["basis"].startswith("derived"):
                 tags = ["n", "nt"] if r["glb_pos"] == "n" else [r["glb_pos"]]
             else:
                 problems.append(f"{r['hbo']}<{r['hbo_pos']}> -> {r['glb']}<{r['glb_pos']}>: "
-                                "not in apertium-glb (fix the list or mark basis 'derived')")
+                                "not in apertium-qgb (fix the list or mark basis 'derived')")
                 continue
         sdefs.update(tags)
         sdefs.add(r["hbo_pos"])
-        glb = r["glb"]                    # case is kept: Teo generates as "Teo"
+        qgb = r["glb"]                    # case is kept: Teo generates as "Teo"
         entries.append(
             f'    <e r="LR"><p><l>{xml(r["hbo"])}<s n="{r["hbo_pos"]}"/></l>'
-            f'<r>{xml(glb)}{"".join(f"<s n={chr(34)}{t}{chr(34)}/>" for t in tags)}</r></p></e>'
+            f'<r>{xml(qgb)}{"".join(f"<s n={chr(34)}{t}{chr(34)}/>" for t in tags)}</r></p></e>'
             f'  <!-- {xml(r["basis"])} -->')
     if problems:
         print("\n".join(problems), file=sys.stderr)

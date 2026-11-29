@@ -2,7 +2,7 @@
 
 Written 2026-11-26 at the end of a long session, for the next one. Goal set by the user:
 **close every gap that rules, lists or small pretrained models can close, so that the errors
-left in eng→glb, epo→glb and spa→glb are only the ones that need larger-scale machine
+left in eng→qgb, epo→qgb and spa→qgb are only the ones that need larger-scale machine
 learning** (word sense, free restructuring, cross-sentence reference).
 
 ## 1. Ground rules for this work
@@ -18,7 +18,7 @@ learning** (word sense, free restructuring, cross-sentence reference).
 - **Commits:** atomic (only files changed in lockstep together), author `Paleos
   <Paleos@paleos.me>` via `git -c user.name=… -c user.email=…` (no global git identity in the
   sandbox), `Co-Authored-By` trailer. Commit and push only when asked. Pairs are separate repos
-  (`apertium-glb`, `-eng`, `-fra`, `-deu`, `-nld` are submodules of the main repo; `-epo`, `-spa`,
+  (`apertium-qgb`, `-eng`, `-fra`, `-deu`, `-nld` are submodules of the main repo; `-epo`, `-spa`,
   `-jpn` are not).
 - Curated data lives in one editable list; Apertium files are generated from it, never read back.
 - Measure every change: per-sentence native runs before/after on the gold, chrF via the pair's
@@ -29,15 +29,15 @@ learning** (word sense, free restructuring, cross-sentence reference).
 - **Browser translator** `web/` (README "Browser translator"): the pairs' processors as one
   WebAssembly binary, Python steps in Pyodide, output byte-identical to
   `apertium -d <pair> <mode>` for all 13 modes. English→Globasa has an in-browser PoS tagger
-  (stanza combined + gum, non-transformer, ONNX) answering `eng-glb-neural.py pos`.
-- **eng→glb fixes this session:** context-aware `prune()` (PRON→prn, VBG verb unless prenominal,
+  (stanza combined + gum, non-transformer, ONNX) answering `eng-qgb-neural.py pos`.
+- **eng→qgb fixes this session:** context-aware `prune()` (PRON→prn, VBG verb unless prenominal,
   preadv only before JJ/RB); `so<cnjadv>` → *celki*; unknown NNP → name; name case duplicates;
   `np n` NP drops *the*; adverb/verb spacing; hyphenated compounds (rtx `HAJ`, CG, mwe split).
-- **All X→glb pairs:** `apertium-glb/glb-pregen.py` before generation: *-mo* only before
+- **All X→qgb pairs:** `apertium-qgb/qgb-pregen.py` before generation: *-mo* only before
   adjectives/adverbs (Xwexi rule), names written as text.
 - **epo/spa grammars:** `SEQ sent` → `SENT` (multi-sentence rtx blow-up).
-- **User gold:** `GlobasaTranslation/apertium-glb-eng/test/eng-glb-curated.tsv` (committed, own
-  text). Current eng→glb with the browser tagger, chrF: curated 83.2, UDHR 48.8, P&C 52.7,
+- **User gold:** `GlobasaTranslation/apertium-qgb-eng/test/eng-qgb-curated.tsv` (committed, own
+  text). Current eng→qgb with the browser tagger, chrF: curated 83.2, UDHR 48.8, P&C 52.7,
   Tell-tale 71.1, Thirty 65.0 (60 lines per set).
 
 ## 3. How to measure
@@ -45,8 +45,8 @@ learning** (word sense, free restructuring, cross-sentence reference).
 | What | Command |
 |---|---|
 | Browser = native, all modes | `cd web && python3 test/capped.py node test/parity.mjs` (`PARITY_N`, `PARITY_STEPS=1` finds the first divergent step) |
-| eng→glb with/without browser tagger | `python3 test/capped.py node test/tagger_quality.mjs 60` |
-| eng→glb construction gaps | `python3 test/capped.py node test/gap_dump.mjs /tmp/x.jsonl && python3 test/gap_report.py /tmp/x.jsonl` |
+| eng→qgb with/without browser tagger | `python3 test/capped.py node test/tagger_quality.mjs 60` |
+| eng→qgb construction gaps | `python3 test/capped.py node test/gap_dump.mjs /tmp/x.jsonl && python3 test/gap_report.py /tmp/x.jsonl` |
 | epo/spa construction gaps | `python3 web/test/capped.py python3 web/test/gaps_native.py epo /tmp/epo.json` |
 | One pair's gold | `python3 test/score.py <mode> <gold.tsv> -v` inside the pair |
 
@@ -61,13 +61,13 @@ Sentences affected → what is needed. Examples are MT → gold.
 
 | Gap | n | Example | Fix | Where |
 |---|---|---|---|---|
-| Possessor = clause subject → *sesu* | 99 (gold) / 0 (MT) | *Insan jwan etesu kef* → *sesu kapi* | needs the clause subject: **browser dependency parser** (stanza small English parser, exported like the tagger); desktop parse stage already has `stage_se` | `web/tagger/`, `glb-neural.py` |
-| Generation `#` (wrong tags out of transfer) | 103 | *could* → `#u abil`; *when* → `#denwatu` (gold *denwatu hu*); *more* → `#max`; *then* → `#xafe`; `#prprs` leaks | bug fixes, one by one (trace with `apertium -d . eng-glb-transfer`) | rtx, bidix tags |
+| Possessor = clause subject → *sesu* | 99 (gold) / 0 (MT) | *Insan jwan etesu kef* → *sesu kapi* | needs the clause subject: **browser dependency parser** (stanza small English parser, exported like the tagger); desktop parse stage already has `stage_se` | `web/tagger/`, `qgb-neural.py` |
+| Generation `#` (wrong tags out of transfer) | 103 | *could* → `#u abil`; *when* → `#denwatu` (gold *denwatu hu*); *more* → `#max`; *then* → `#xafe`; `#prprs` leaks | bug fixes, one by one (trace with `apertium -d . eng-qgb-transfer`) | rtx, bidix tags |
 | Phrasal verbs (RP) | 47 | *jagegi @up* → *jagecu*; *cudu @up* → *estaycu*; *haha to @off* → *haha tem to* | verb + particle as one unit: apertium-separable (`lsx`) rules + bidix entries; list as one editable TSV | `.lsx`, bidix |
 | 's genitive | 41 | *Oliver su kitabudom* → *Kitabudom de Oliver* | **user decision pending** (§7): the rtx deliberately does *X su Y*; gold uses *Y de X* in 40/41 | rtx `NNP` rules |
 | *become/get/grow/turn* + ADJ | 22 | *Letus @become xohrapul* → *sencu xohrapul*; *getting worse* → *burcu* | rule: *sencu* + ADJ (lexicalised ADJ-*cu* where the word list has it) | rtx / mwe |
 | Participle with no adjective entry | 30 | *@named Eko* → *namedo Eko* / *har name* | when the agreed tag is VBN/VBG and the adj reading has no bidix entry, use the verb participle (*-do/-ne*) | `prune()` / CG |
-| Bare relatives, VBG/VBN clauses | ~59 | *nilto yu taypu* → *nilto hu yu taypu da*; *running entirely* → *na funsyon total* | parser (`acl:relcl`, `advcl`) | parser + `eng-glb-relative.py` |
+| Bare relatives, VBG/VBN clauses | ~59 | *nilto yu taypu* → *nilto hu yu taypu da*; *running entirely* → *na funsyon total* | parser (`acl:relcl`, `advcl`) | parser + `eng-qgb-relative.py` |
 | Title-Case headings | 14 | *@A Wise Seleti* → *Sofipul Seleti* | in a title-case line prefer the lower-case readings (capitalised adjectives are read as names) | CG / `stage_names` |
 | Unknown *-ly* adverbs | 12 | `*intently`, `@widely` | derive from the adjective (bare t-word) | analyser side / mwe |
 | Coordinated passive | few | *are compiled … and loaded* → *befuha* | an rtx attempt broke tense (`%` propagation) and was reverted; needs the participles tagged first | rtx `vv` |
@@ -119,7 +119,7 @@ Proposed design (to agree with the user):
    segmentations whose root is known.
 3. Transfer/generation: compose the Globasa word from the root's translation and the affix map
    (*vid-ebl-as* → *sen okoible*, *vulp-ar-o* → *rubahelari*, *blank-as* → *sen sefide*),
-   checking the result against the Globasa generator, as `glb-pregen.py` does for *-mo*.
+   checking the result against the Globasa generator, as `qgb-pregen.py` does for *-mo*.
    Adjective + *-as* (*blankas*) → *sen* + adjective is a construction, not an affix.
 
 Other Esperanto gaps:
@@ -133,7 +133,7 @@ Other Esperanto gaps:
 ## 6. Spanish→Globasa (492 sentences; caveat)
 
 483 of the lines are Xwexi examples written in Globasa and glossed in Spanish (real direction
-glb→spa, many glossary entries); only 9 Babel lines are spa→glb originals. Trust the error marks
+qgb→spa, many glossary entries); only 9 Babel lines are spa→qgb originals. Trust the error marks
 more than the chrF ranking.
 - Generation `#` in 43 sentences: `#prpers` (13, the indirect-object clitic doubled: *le dio su
   pan al hombre* — drop the clitic when the full NP is there), `#da` (13, resumptive *da* after
@@ -152,7 +152,7 @@ Measured as in §3. eng dev (1,052, browser pipeline): chrF 61.7 → 63.5 (244 s
 70.9 (106 better, 0 worse; # 19 → 4, unknown-word types 168 → 51). spa: 66.3 → 68.6
 (48 better, 1 worse; # 50 → 10).
 
-- **Shared, `apertium-glb/glb-pregen.py`:** doubled clitic recipients (`tas<pr><dbl>`, spa);
+- **Shared, `apertium-qgb/qgb-pregen.py`:** doubled clitic recipients (`tas<pr><dbl>`, spa);
   `<j/>` targets split and spaced multiword lemmas written as text; particle prefixes the
   generator cannot write alone joined to the verb (exsokutu); composed words with `·`
   (rubahe·lari, a glued `·do` participle suffix) joined, unlisted ones written as text; a bare
@@ -168,7 +168,7 @@ Measured as in §3. eng dev (1,052, browser pipeline): chrF 61.7 → 63.5 (244 s
   `dev/epo_word_formation.py` + `epo_glb_affixes.tsv` (77 affix pairs from the word list's affix
   entries; status column to curate): tag variants vbtr/vbntr (+ iĝi), derived lemmas, class
   conversions, compounds; analyser supplement in apertium-epo for lttoolbox compounding
-  (`lt-proc -w -e`, `epo-glb-compounds.py` joins the parts after the bidix); closed-class words
+  (`lt-proc -w -e`, `epo-qgb-compounds.py` joins the parts after the bidix); closed-class words
   (krom, ekster, apud, kvankam, je, ajna, ju/des pli, iutage); negated passives.
 - **spa:** clitics are never subjects (Te quiero → Mi vole yu), a-phrases (NOMA), todo, lo/el +
   de/que, algunos → banøtø, resumptive relatives, gustar variants, -mente adverbs
@@ -177,7 +177,7 @@ Measured as in §3. eng dev (1,052, browser pipeline): chrF 61.7 → 63.5 (244 s
 
 Left for the next session (rule/list work still possible):
 1. **Dependency parser in the browser** (§4: sesu for possessor = subject, 99 gold; bare relatives;
-   participle clauses). sesu already exists on the desktop (eng-glb-neural.py stage coref,
+   participle clauses). sesu already exists on the desktop (eng-qgb-neural.py stage coref,
    `coreferent()`); the browser has no parse, so it never fires there. Handover:
    `docs/translation/browser_parser_handover.md`.
 2. epo: verb on a noun root (matenas), sen + noun + a (senŝela), remaining compounds with a

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Treebank syntax for apertium-hbo-glb: UD Ancient Hebrew PTNK merged into the stream.
+"""Treebank syntax for apertium-hbo-qgb: UD Ancient Hebrew PTNK merged into the stream.
 
     python3 syntax.py tag [UD_DIR] < STREAM > STREAM      (pipeline, first step)
     python3 syntax.py check [UD_DIR] < STREAM             (alignment report)

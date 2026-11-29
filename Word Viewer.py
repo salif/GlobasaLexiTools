@@ -62,7 +62,7 @@ ALIGNMENT_HTML = os.path.join(BASE_DIR, "alignment_viewer.html")
 TRANSLATE_HTML = os.path.join(BASE_DIR, "translation_aide.html")
 APERTIUM_DIR = os.environ.get(
     "WV_APERTIUM_DIR",
-    os.path.join(BASE_DIR, "GlobasaTranslation", "apertium-glb-eng"))
+    os.path.join(BASE_DIR, "GlobasaTranslation", "apertium-qgb-eng"))
 GIZA_IMPROVED_DIR = os.path.join(BASE_DIR, "giza_output_improved")
 ANNOTATE_HTML = os.path.join(BASE_DIR, "annotate_alignments.html")
 GOLD_DIR = os.path.join(BASE_DIR, "gold_alignments")
@@ -527,44 +527,44 @@ def _load_alignments(lang, source):
 # ---------------------------------------------------------------------------
 
 _APERTIUM_PIPELINES = {
-    "eng-glb": {
+    "eng-qgb": {
         "front": (
             "lt-proc -w {d}/eng.automorf.bin"
-            " | cg-proc -w {d}/eng-glb.rlx.bin"
-            " | apertium-tagger -g {d}/eng-glb.prob"
-            " | lsx-proc {d}/eng-glb.autoseq.bin"
+            " | cg-proc -w {d}/eng-qgb.rlx.bin"
+            " | apertium-tagger -g {d}/eng-qgb.prob"
+            " | lsx-proc {d}/eng-qgb.autoseq.bin"
             " | apertium-pretransfer"
-            " | lt-proc -b {d}/eng-glb.autobil.bin"
+            " | lt-proc -b {d}/eng-qgb.autobil.bin"
         ),
         "transfer": (
-            "lrx-proc -m {d}/eng-glb.autolex.bin"
-            " | apertium-anaphora {d}/apertium-glb-eng.eng-glb.arx"
-            " | rtx-proc -a {d}/eng-glb.rtx.bin"
-            " | lsx-proc {d}/eng-glb.revautoseq.bin"
+            "lrx-proc -m {d}/eng-qgb.autolex.bin"
+            " | apertium-anaphora {d}/apertium-qgb-eng.eng-qgb.arx"
+            " | rtx-proc -a {d}/eng-qgb.rtx.bin"
+            " | lsx-proc {d}/eng-qgb.revautoseq.bin"
         ),
         "gen": (
-            "lt-proc -g {d}/eng-glb.autogen.bin"
-            " | lt-proc -p {d}/eng-glb.autopgen.bin"
+            "lt-proc -g {d}/eng-qgb.autogen.bin"
+            " | lt-proc -p {d}/eng-qgb.autopgen.bin"
         ),
     },
-    "glb-eng": {
+    "qgb-eng": {
         "front": (
-            "lt-proc -w {d}/glb-eng.automorf.bin"
-            " | cg-proc -w {d}/glb-eng.rlx.bin"
-            " | apertium-tagger -g {d}/glb-eng.prob"
-            " | lsx-proc {d}/glb-eng.autoseq.bin"
+            "lt-proc -w {d}/qgb-eng.automorf.bin"
+            " | cg-proc -w {d}/qgb-eng.rlx.bin"
+            " | apertium-tagger -g {d}/qgb-eng.prob"
+            " | lsx-proc {d}/qgb-eng.autoseq.bin"
             " | apertium-pretransfer"
-            " | lt-proc -b {d}/glb-eng.autobil.bin"
+            " | lt-proc -b {d}/qgb-eng.autobil.bin"
         ),
         "transfer": (
-            "lrx-proc -m {d}/glb-eng.autolex.bin"
-            " | apertium-anaphora {d}/apertium-glb-eng.glb-eng.arx"
-            " | rtx-proc -a {d}/glb-eng.rtx.bin"
-            " | lsx-proc {d}/glb-eng.revautoseq.bin"
+            "lrx-proc -m {d}/qgb-eng.autolex.bin"
+            " | apertium-anaphora {d}/apertium-qgb-eng.qgb-eng.arx"
+            " | rtx-proc -a {d}/qgb-eng.rtx.bin"
+            " | lsx-proc {d}/qgb-eng.revautoseq.bin"
         ),
         "gen": (
-            "lt-proc -g {d}/glb-eng.autogen.bin"
-            " | lt-proc -p {d}/glb-eng.autopgen.bin"
+            "lt-proc -g {d}/qgb-eng.autogen.bin"
+            " | lt-proc -p {d}/qgb-eng.autopgen.bin"
         ),
     },
 }
@@ -572,10 +572,10 @@ _APERTIUM_PIPELINES = {
 
 # Steps the eng<->glb pair gained with its preferences (AP_SETVAR): the biprefs
 # CG opens the transfer half, so a user's lexical override (one reading) is
-# never undone; glb-eng-variety.py respells the output for eng_variety=US.
+# never undone; qgb-eng-variety.py respells the output for eng_variety=US.
 # Added only when built, so an older compiled pair still works.
-for _dir, _t, _g in (("eng-glb", "eng-glb.biprefs.rlx.bin", None),
-                     ("glb-eng", "glb-eng.biprefs.rlx.bin", "glb-eng-variety.py")):
+for _dir, _t, _g in (("eng-qgb", "eng-qgb.biprefs.rlx.bin", None),
+                     ("qgb-eng", "qgb-eng.biprefs.rlx.bin", "qgb-eng-variety.py")):
     if os.path.exists(os.path.join(APERTIUM_DIR, _t)):
         _APERTIUM_PIPELINES[_dir]["transfer"] = (
             "cg-proc {d}/" + _t + " | " + _APERTIUM_PIPELINES[_dir]["transfer"])
@@ -622,7 +622,7 @@ def _read_prefs(path):
 
 def _split_mode(mode_text):
     """Compiled mode pipeline -> {front, transfer, gen} or None."""
-    # pipes may end a line (jpn-glb); only whitespace-delimited "|" separates
+    # pipes may end a line (jpn-qgb); only whitespace-delimited "|" separates
     # programs, so a "|" inside a sed or regex argument is left alone
     flat = re.sub(r"\s+\|\s+", " | ", mode_text.replace("\n", " ").strip())
     progs = [p.strip().replace("$1", "-g").replace("$2", "") for p in flat.split(" | ")]
@@ -664,7 +664,7 @@ def _pairs():
             text = open(compiled, encoding="utf-8").read()
             # quoted absolute paths only (sed expressions are quoted too)
             missing = [f for f in re.findall(r"'(/[^']+)'", text) if not os.path.exists(f)]
-            # The compiled mode is the pipeline the pair really runs (eng-glb gained its mwe,
+            # The compiled mode is the pipeline the pair really runs (eng-qgb gained its mwe,
             # relative-clause, story and post-format steps there); the hand-written eng
             # halves are only a fallback for a mode that cannot be split.
             halves = _split_mode(text) if text else None
@@ -677,16 +677,16 @@ def _pairs():
             if variant:
                 label += f" ({variant})"
             prefs = _read_prefs(os.path.join(d, "prefs", name + ".xml"))
-            # Story mode is shared by every pair into Globasa (apertium-glb's glb-story.py);
+            # Story mode is shared by every pair into Globasa (apertium-qgb's qgb-story.py);
             # only the eng pair declares it in a prefs file, so offer it wherever the step runs.
-            if "glb-story.py" in text and not any(p["id"] == "story" for p in prefs):
+            if "qgb-story.py" in text and not any(p["id"] == "story" for p in prefs):
                 prefs.append({"id": "story", "kind": "switch", "options": [],
                               "description": 'Story mode: narrative past without "le"'})
             pairs[name] = {"mode": name, "dir": d, "label": label, "src": src, "tgt": tgt,
                            "note": " ".join(note.split()) if variant else "",
                            "halves": halves, "available": not reason, "reason": reason,
                            "prefs": prefs}
-    order = lambda p: (p["mode"] not in ("eng-glb", "glb-eng"), p["label"])
+    order = lambda p: (p["mode"] not in ("eng-qgb", "qgb-eng"), p["label"])
     _pairs_cache = {p["mode"]: p for p in sorted(pairs.values(), key=order)}
     return _pairs_cache
 
@@ -868,7 +868,7 @@ def _suppress_tense_markers(transfer_str, biltrans_tokens, tenses, direction):
     Returns (modified stream, set of biltrans indices where the marker is
     togglable) so the frontend knows which verbs to hang a nun chip on.
     """
-    if direction != "eng-glb":
+    if direction != "eng-qgb":
         return transfer_str, set()
 
     finite = _finite_verbs(biltrans_tokens)
@@ -903,14 +903,14 @@ def _apply_overrides(biltrans_tokens, overrides, articles, direction):
 
     overrides: {str(idx): chosen_lemma}
     articles: {str(idx): "un"|"a"|"the"|""}
-    direction: "eng-glb" or "glb-eng"
+    direction: "eng-qgb" or "qgb-eng"
 
     Returns modified biltrans string ready for the back half.
     """
-    # eng→glb: find which nouns follow suppressed articles and should have
+    # eng→qgb: find which nouns follow suppressed articles and should have
     # their <sg> changed to <sp> to prevent transfer-rule un insertion
     suppress_sg = set()  # biltrans indices of nouns to suppress
-    if direction == "eng-glb":
+    if direction == "eng-qgb":
         for i, tok in enumerate(biltrans_tokens):
             if tok["is_suppressed_article"]:
                 idx_str = str(i)
@@ -942,16 +942,16 @@ def _apply_overrides(biltrans_tokens, overrides, articles, direction):
                 result_units.append(raw)
                 continue
 
-        # Handle article insertion (glb→eng): insert det before noun
-        if direction == "glb-eng" and tok["is_noun"] and idx_str in articles:
+        # Handle article insertion (qgb→eng): insert det before noun
+        if direction == "qgb-eng" and tok["is_noun"] and idx_str in articles:
             art = articles[idx_str]
             if art == "the":
                 result_units.append("^the<det><def><sp>/the<det><def><sp>$")
             elif art == "a":
                 result_units.append("^a<det><ind><sg>/a<det><ind><sg>$")
 
-        # Handle eng→glb: suppress @-prefixed articles (keep them out of stream)
-        if direction == "eng-glb" and tok["is_suppressed_article"]:
+        # Handle eng→qgb: suppress @-prefixed articles (keep them out of stream)
+        if direction == "eng-qgb" and tok["is_suppressed_article"]:
             # Article is always removed from biltrans; un suppression is done
             # by changing noun's <sg> to <sp> (see suppress_sg above)
             continue
@@ -1029,8 +1029,8 @@ def _build_token_info(output_text, biltrans_tokens, direction, tense_toggles=())
 
     interactions = []
     for i, tok in enumerate(biltrans_tokens):
-        # Suppressed articles (eng→glb): emit info for un toggle
-        if direction == "eng-glb" and tok["is_suppressed_article"]:
+        # Suppressed articles (eng→qgb): emit info for un toggle
+        if direction == "eng-qgb" and tok["is_suppressed_article"]:
             # Find the next noun token's lemma in the output
             # The noun following this article can have un toggled
             interactions.append({
@@ -1040,7 +1040,7 @@ def _build_token_info(output_text, biltrans_tokens, direction, tense_toggles=())
             })
             continue
 
-        # Present-tense verbs (eng->glb): emit info for the nun toggle. The
+        # Present-tense verbs (eng->qgb): emit info for the nun toggle. The
         # chip hangs on the next verb in the output, which for periphrastic
         # tenses is not this token but the lexical verb it governs.
         if i in tense_toggles:
@@ -3143,7 +3143,7 @@ def api_translate():
     """
     data = request.get_json()
     text = (data.get("text", "") or "").strip()
-    direction = data.get("direction", "eng-glb")
+    direction = data.get("direction", "eng-qgb")
     overrides = data.get("overrides", {})
     articles = data.get("articles", {})
     tenses = data.get("tenses", {})

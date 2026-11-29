@@ -192,5 +192,5 @@ Faster alignment, edition diffs and parsing (needs Rust): ./setup.sh --fast
 
 Optional, machine-specific extras (the viewer runs without them):
     WV_AUDIO_DIR=/path/to/clips       pronunciation recordings (<word>.ogg)
-    WV_APERTIUM_DIR=/path/to/apertium-glb-eng   compiled pair, for /translate
+    WV_APERTIUM_DIR=/path/to/apertium-qgb-eng   compiled pair, for /translate
 EOF

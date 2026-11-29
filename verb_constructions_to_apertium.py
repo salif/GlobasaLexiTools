@@ -1,14 +1,14 @@
-# Governed prepositions (verb_constructions.tsv) -> lexical selection in the X->glb pairs.
+# Governed prepositions (verb_constructions.tsv) -> lexical selection in the X->qgb pairs.
 # Output only: the source of truth is verb_constructions.tsv (verb_constructions.py builds the
 # proposals from the Wiktionary senses); nothing is read back from the pairs.
 #
 #   python3 verb_constructions_to_apertium.py
-#   (cd GlobasaTranslation/apertium-glb-deu && make)   # likewise nld, fra, spa
+#   (cd GlobasaTranslation/apertium-qgb-deu && make)   # likewise nld, fra, spa
 #
 # For each row with sense_status=ok (stage 1, the Wiktionary sense) and status=ok (stage 2, a
 # fluent speaker's decision) and a governed preposition (kind obj or prep, not reflexive):
 #   lrx   verb [0-2 words] prep  ->  the row's Globasa preposition, or el when the Globasa verb
-#         takes the object directly (kind obj; the shared step glb-story.py drops el, Xwexi 03
+#         takes the object directly (kind obj; the shared step qgb-story.py drops el, Xwexi 03
 #         "typically omitted"); the verb itself is selected as the row's Globasa verb.
 #   dix   r="RL" entries the pair lacks: the verb (glb <- source) and the preposition's Globasa
 #         reading (el/tem/... <- prep), so lrx has something to select.
@@ -16,8 +16,8 @@
 # reflexive pronoun handled in the transfer (pending, see verb_constructions.py).
 #
 # Writes, per pair, blocks BEGIN/END verb-constructions:
-#   apertium-glb-X.glb-X.dix     above the build_bidix marker
-#   apertium-glb-X.X-glb.lrx     before </rules>
+#   apertium-qgb-X.qgb-X.dix     above the build_bidix marker
+#   apertium-qgb-X.X-qgb.lrx     before </rules>
 import html
 import re
 from collections import Counter, defaultdict
@@ -72,9 +72,9 @@ for r in ok:
         by_pair[PAIRS[r["lang"]]].append(r)
 
 for code, prs in sorted(by_pair.items()):
-    pair = HERE / "GlobasaTranslation" / f"apertium-glb-{code}"
-    dix_path = pair / f"apertium-glb-{code}.glb-{code}.dix"
-    lrx_path = pair / f"apertium-glb-{code}.{code}-glb.lrx"
+    pair = HERE / "GlobasaTranslation" / f"apertium-qgb-{code}"
+    dix_path = pair / f"apertium-qgb-{code}.qgb-{code}.dix"
+    lrx_path = pair / f"apertium-qgb-{code}.{code}-qgb.lrx"
     dix = strip_block(dix_path.read_text(encoding="utf-8"))
     lrx = strip_block(lrx_path.read_text(encoding="utf-8"))
     entries, rules, done = [], [], set()
@@ -99,6 +99,6 @@ for code, prs in sorted(by_pair.items()):
     lrx = lrx[:j] + "  " + BEGIN + "\n" + "\n".join(rules) + "\n  " + END + "\n" + lrx[j:]
     dix_path.write_text(dix, encoding="utf-8")
     lrx_path.write_text(lrx, encoding="utf-8")
-    print(f"apertium-glb-{code}: {len(prs)} constructions, {len(entries)} dix entries, {len(rules)} lrx rules")
+    print(f"apertium-qgb-{code}: {len(prs)} constructions, {len(entries)} dix entries, {len(rules)} lrx rules")
 
 print(f"{len(ok)} rows vetted ok in both stages; skipped: {dict(skipped) or 'none'}")

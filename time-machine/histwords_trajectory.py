@@ -1,5 +1,5 @@
 # Script tier: decade-by-decade sense trajectory of chosen English words in HistWords (1800-1990),
-# to suggest the year ranges for year-keyed eng->glb choices (e.g. queer -> kwir, man -> insan).
+# to suggest the year ranges for year-keyed eng->qgb choices (e.g. queer -> kwir, man -> insan).
 # Per decade: mean cosine similarity of the word to each probe set (one set per sense; the probe
 # words stand for that sense), plus the word's nearest neighbours. Similarities are within one
 # decade, so no alignment is needed. A probe word missing in a decade is skipped.

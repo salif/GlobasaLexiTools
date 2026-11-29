@@ -1,5 +1,5 @@
 // Where the browser translator's time goes, to judge what a Rust port of the Python steps could
-// win: one eng->glb translation of a Time Machine chapter, timed per step and split into
+// win: one eng->qgb translation of a Time Machine chapter, timed per step and split into
 //   wasm tools (lt-proc, cg-proc, rtx-proc ...), Python steps in Pyodide (own work only),
 //   the in-browser tagger + parser (ONNX) and the LitBank model, both awaited by the neural steps.
 //   python3 web/test/capped.py node web/test/step_timing.mjs [off|mobile|desktop] [CHAPTER] [profile] [SAVE_DIR]
@@ -36,7 +36,7 @@ await t.init({
   icu: readFileSync(path.join(dist, "wasm", "icudt68l.dat")), nfcn: readFileSync(path.join(dist, "wasm", "nfcn.nrm")),
   pyodide, runnerPy: readFileSync(path.join(web, "py", "runner.py"), "utf8"),
 });
-const manifest = JSON.parse(readFileSync(path.join(dist, "pairs", "eng-glb.json"), "utf8"));
+const manifest = JSON.parse(readFileSync(path.join(dist, "pairs", "eng-qgb.json"), "utf8"));
 await t.loadMode(manifest, async (f) => readFileSync(path.join(dist, "pairs", f.url)));
 const tagger = await new EnglishTagger().load(pathToFileURL(path.join(dist, "tagger", "en") + "/").href, ort, file);
 t.setNlp("eng", tagger);
@@ -92,7 +92,7 @@ t.runStep = (p, args, stream, env) => {
 };
 
 const t0 = performance.now();
-const r = await t.translate("eng-glb", text);
+const r = await t.translate("eng-qgb", text);
 const total = performance.now() - t0;
 
 const pyTotal = [...pyOwn.values()].reduce((a, b) => a + b, 0);

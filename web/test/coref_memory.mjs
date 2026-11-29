@@ -1,5 +1,5 @@
 // LitBank mode memory budget: a whole Time Machine chapter (VIII, the longest, ~4,200 words)
-// through the full eng->glb pipeline (wasm tools, Pyodide, tagger + parser, LitBank model) with
+// through the full eng->qgb pipeline (wasm tools, Pyodide, tagger + parser, LitBank model) with
 // one window profile. Fails when the process's peak RSS passes the profile's budget (user,
 // 2026-11-27: mobile 1 GB, desktop 2 GB for the whole tab). Node stands in for the tab here (no
 // Chromium in this sandbox): its RSS includes V8, the wasm heaps and onnxruntime's arena.
@@ -35,7 +35,7 @@ await t.init({
   icu: readFileSync(path.join(dist, "wasm", "icudt68l.dat")), nfcn: readFileSync(path.join(dist, "wasm", "nfcn.nrm")),
   pyodide: await loadPyodide(), runnerPy: readFileSync(path.join(web, "py", "runner.py"), "utf8"),
 });
-const manifest = JSON.parse(readFileSync(path.join(dist, "pairs", "eng-glb.json"), "utf8"));
+const manifest = JSON.parse(readFileSync(path.join(dist, "pairs", "eng-qgb.json"), "utf8"));
 await t.loadMode(manifest, async (f) => readFileSync(path.join(dist, "pairs", f.url)));
 const tagger = await new EnglishTagger().load(pathToFileURL(path.join(dist, "tagger", "en") + "/").href, ort, file);
 t.setNlp("eng", tagger);
@@ -49,7 +49,7 @@ const loaded = rss();
 let peak = loaded;
 const timer = setInterval(() => { peak = Math.max(peak, rss()); }, 100);
 const t0 = performance.now();
-const r = await t.translate("eng-glb", text);
+const r = await t.translate("eng-qgb", text);
 const secs = (performance.now() - t0) / 1000;
 clearInterval(timer);
 peak = Math.max(peak, rss(), process.resourceUsage().maxRSS / 1024 ** 2);

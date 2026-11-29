@@ -1,5 +1,5 @@
 """
-Score the den-/hin- focus stage (glb-neural.py focus) on the Christie excerpt: the English TUs
+Score the den-/hin- focus stage (qgb-neural.py focus) on the Christie excerpt: the English TUs
 of "Preata de Mansenyor Quin fal Agatha Christie" (extend_tmx_christie.py) are translated as
 one document, one TU per line, so focus carries across sentences, then the person-reference
 forms of each output line are aligned with those of the Globasa TU.
@@ -25,7 +25,7 @@ from collections import Counter
 
 TMX = "Doxo_passages_extended.tmx"
 CONTEXT = "Preata de Mansenyor Quin fal Agatha Christie"
-PAIR = "GlobasaTranslation/apertium-glb-eng"
+PAIR = "GlobasaTranslation/apertium-qgb-eng"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 FORMS = {"te", "ete", "dente", "denete", "hinte", "hinete", "tesu", "etesu", "densu", "hinsu", "sesu"}
 FOCUS = {"dente", "denete", "hinte", "hinete", "densu", "hinsu"}
@@ -57,7 +57,7 @@ def translate(lines, setvar=""):
         f.write("\n".join(lines) + "\n")
         path = f.name
     try:
-        r = subprocess.run(["apertium", "-d", PAIR, "eng-glb", path], capture_output=True,
+        r = subprocess.run(["apertium", "-d", PAIR, "eng-qgb", path], capture_output=True,
                            text=True, env=env)
     finally:
         os.unlink(path)

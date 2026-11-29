@@ -81,16 +81,16 @@ The earlier word-list-only run (Dec 2024 list, en+es) had 67 / 8 / 21 none.
 - `rendering.md`: how Hebrew constructions are rendered in Globasa.
 - `data/`: generated tables (bulk data → `Warehouse2/Language/Bible translation/globasa/`).
 
-## apertium-hbo-glb
+## apertium-hbo-qgb
 
-`apertium-hbo-glb/`: a Hebrew → Globasa Apertium pair, modelled on
-`apertium-glb-eng` (installed copy: `/usr/local/old-apertium-2024/share/apertium/`).
+`apertium-hbo-qgb/`: a Hebrew → Globasa Apertium pair, modelled on
+`apertium-qgb-eng` (installed copy: `/usr/local/old-apertium-2024/share/apertium/`).
 
 - `curated/bidix.tsv`: the bilingual list, the source of truth (one default
   per Hebrew lemma + PoS, alternatives and basis per row).
-- `make_bidix.py`: TSV → `apertium-hbo-glb.hbo-glb.dix`; Globasa tags
-  (noun gender) come from the apertium-glb analyser.
-- `apertium-hbo-glb.hbo-glb.rtx`: transfer rules implementing `rendering.md`
+- `make_bidix.py`: TSV → `apertium-hbo-qgb.hbo-qgb.dix`; Globasa tags
+  (noun gender) come from the apertium-qgb analyser.
+- `apertium-hbo-qgb.hbo-qgb.rtx`: transfer rules implementing `rendering.md`
   (tag patterns are adjacent: `v.*.consec`; no clause rule may start with NP).
 - `prep_stream.py`: first reading, NFC, drops article/maqaf/את and the
   verse-initial *wa*, retags wayyiqtol (`wayy`) and jussive.
@@ -110,7 +110,7 @@ The earlier word-list-only run (Dec 2024 list, en+es) had 67 / 8 / 21 none.
   from verbs of saying (rendering.md "Speech"); dashes, parentheses and quote
   corrections per word (rendering.md "Relative clauses, parenthesis").
 - `translate.sh [STREAM]`: pronouns/constructs/punctuation tagging → prep → pretransfer →
-  bidix → rtx → apertium-glb generator → `postformat.py`. Unknown-to-generator
+  bidix → rtx → apertium-qgb generator → `postformat.py`. Unknown-to-generator
   words go to stderr.
 - `tmx.py`: the draft as TMX (`FORMAT=tmx ./translate.sh`): one `<tu>` per
   verse, `tuid`/x-ref the verse, Hebrew from the stream's surface forms,
@@ -136,7 +136,7 @@ basis of every change `data/Gen_1_glb_draft.md`.
   Nyland's *The Source New Testament* (meanings from contemporary
   documentary Greek: papyri, inscriptions); Septuagint-influenced Greek
   (Semitisms, Septuagintal idioms and terms) routed through the Hebrew
-  equivalent and the hbo-glb lexicon, so the same Hebrew concept gets the
+  equivalent and the hbo-qgb lexicon, so the same Hebrew concept gets the
   same Globasa word in both Testaments. Needs: a Greek→Hebrew equivalence
   list for LXX vocabulary (e.g. Hatch–Redpath style), and a way to mark
   which Greek words are "Septuagintal" in a given passage.
@@ -151,7 +151,7 @@ basis of every change `data/Gen_1_glb_draft.md`.
   καὶ ἐγένετο (= וַיְהִי) + time clause, paratactic καί chains (= *wa*),
   ἰδού (= הִנֵּה → `Am oko,`), "answered and said". Keep these recognisably
   parallel to the Globasa Old Testament rather than normalising them.
-- **Other Greek texts (Homer and later)** (project owner): a grc→glb pair
+- **Other Greek texts (Homer and later)** (project owner): a grc→qgb pair
   whose analyser and bidix use Apertium preferences/variants (`v=` on dix
   entries, compiled per variant with `lt-comp -v`) for stages and dialects:
   Homeric/Epic-Ionic, Attic, Koine, Septuagintal. Starting point:
@@ -200,6 +200,6 @@ basis of every change `data/Gen_1_glb_draft.md`.
    Portuguese column; the word list has none.
 2. **Greek:** the extension's Ancient Greek column can do for the NT what
    the Hebrew column does here, and it is the right period.
-3. **The pair:** an `apertium-hbo-glb` pair. Bilingual dictionary from
+3. **The pair:** an `apertium-hbo-qgb` pair. Bilingual dictionary from
    `*_glb.tsv`; transfer rules from `rendering.md`; generation through the
-   installed `apertium-glb`.
+   installed `apertium-qgb`.

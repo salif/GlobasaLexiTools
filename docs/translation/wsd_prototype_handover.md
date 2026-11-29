@@ -1,4 +1,4 @@
-# Context-based Globasa word choice (eng→glb): the prototype experiment — handover
+# Context-based Globasa word choice (eng→qgb): the prototype experiment — handover
 
 Written 2026-11-27 for a **separate session**. Do not mix it with the browser parser / LitBank
 work (`browser_parser_handover.md`); that session builds the browser side, this one only measures.
@@ -7,7 +7,7 @@ period-sense work, which is a different track).
 
 ## 1. The question
 
-When the eng→glb bidix offers several Globasa words for an English word, can a contextual
+When the eng→qgb bidix offers several Globasa words for an English word, can a contextual
 embedding pick the one the translator would use, better than the pipeline does now? This is an
 offline experiment on the desktop GPU. The browser comes later, and only if the numbers justify it.
 
@@ -30,15 +30,15 @@ te/to class are side issues here.
 
 ## 3. Test set and bar
 
-- `GlobasaTranslation/apertium-glb-eng/test/lexsel_eval.py` builds the silver items: for every
-  word where the bidix offers several Globasa lemmas (eng-glb-biprefs stream) and exactly one of
+- `GlobasaTranslation/apertium-qgb-eng/test/lexsel_eval.py` builds the silver items: for every
+  word where the bidix offers several Globasa lemmas (eng-qgb-biprefs stream) and exactly one of
   them occurs in the gold translation, that lemma is the label. The pipeline's own choice is read
-  from the eng-glb-lex stream. It writes `test/local/lexsel_items.tsv`. Reuse its item extraction;
+  from the eng-qgb-lex stream. It writes `test/local/lexsel_items.tsv`. Reuse its item extraction;
   its reranker part is the earlier, failed baseline.
 - **1,045 items** on the eng dev gold. **The bar: the pipeline gets 57.8% right.** The gloss
   cross-encoder (bge-reranker-v2-m3) got 52.6%. Report by coverage band (`CONTEXTUAL_WSD.md` §4):
   every candidate has prototypes / the right one has, some rivals don't / the right one has none.
-- The eng-glb pipeline has changed since 2026-11-21 (rule-gap session, rule_gaps_handover.md
+- The eng-qgb pipeline has changed since 2026-11-21 (rule-gap session, rule_gaps_handover.md
   §6b), so first **re-extract the items and re-measure the 57.8%**: the bar may have moved.
 - Keep dev for development and test for the final number. **No gold sentence (dev or test) may
   go into a prototype.**
@@ -68,7 +68,7 @@ te/to class are side issues here.
      the coref fine-tuning blunted its layers for senses.
    - a small open MiniLM-class English encoder (tens of MB in int8). This is the candidate for
      the default page without the LitBank mode.
-   - mBERT (multilingual: would also serve fra/deu/spa→glb). Its vectors are already cached
+   - mBERT (multilingual: would also serve fra/deu/spa→qgb). Its vectors are already cached
      for the period work in `/media/paleos/Warehouse2/Language/Claude/period_glb/`.
    Check every model's licence and training data (no OntoNotes) before using it.
 4. **Chain consistency (optional, last):** once one mention of an entity gets a confident choice,
@@ -91,12 +91,12 @@ A short report at the end of `CONTEXTUAL_WSD.md` (new section). Contents:
 - the user decision it feeds: word choice in the **default page** (its own small encoder, about
   30–90 MB more) or **only in the LitBank mode** (shared BERT-base, no extra memory).
 
-Scripts go next to the existing ones (`apertium-glb-eng/test/`, `time-machine/bert_words.py`
+Scripts go next to the existing ones (`apertium-qgb-eng/test/`, `time-machine/bert_words.py`
 for cached embeddings). Commit per the atomic-commit rule; push only when asked.
 
 ## 7. State of the files (2026-11-27)
 
 - Committed: `CONTEXTUAL_WSD.md`, `time-machine/period_glb.py`, `time-machine/bert_words.py`,
-  `apertium-glb-eng/test/lexsel_eval.py`.
-- **Not committed** (in the apertium-glb-eng work tree): `test/pivot_oracle.py`,
+  `apertium-qgb-eng/test/lexsel_eval.py`.
+- **Not committed** (in the apertium-qgb-eng work tree): `test/pivot_oracle.py`,
   `test/sibling_pivot.py`. Read them before reusing; ask the user before committing them.

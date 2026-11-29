@@ -80,7 +80,7 @@ const NLP = {
 };
 const nlpLoading = {};
 
-// LitBank mode (src/coref.mjs): an opt-in coreference model for eng->glb, ~120 MB, loaded the
+// LitBank mode (src/coref.mjs): an opt-in coreference model for eng->qgb, ~120 MB, loaded the
 // first time the page switches it on and then cached like the pair files.
 let litbank = null, litbankLoading = null;
 async function setLitbank(on, profile) {

@@ -106,8 +106,8 @@ let modes = [], busy = false, reqId = 0;
 
 function status(text, err = false) { $("status").textContent = text; $("status").className = "status" + (err ? " err" : ""); }
 
-function remember(k, v) { try { localStorage.setItem("glb-tr-" + k, v); } catch {} }
-function recall(k) { try { return localStorage.getItem("glb-tr-" + k); } catch { return null; } }
+function remember(k, v) { try { localStorage.setItem("qgb-tr-" + k, v); } catch {} }
+function recall(k) { try { return localStorage.getItem("qgb-tr-" + k); } catch { return null; } }
 
 let litbankBytes = 0;
 function defaultProfile() {

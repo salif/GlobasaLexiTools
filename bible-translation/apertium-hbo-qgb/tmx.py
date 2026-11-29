@@ -41,7 +41,7 @@ def hebrew_verses(path):
     return out
 
 
-def glb_verses(lines):
+def qgb_verses(lines):
     out = {}
     for line in lines:
         m = REF.match(line)
@@ -54,7 +54,7 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     heb = hebrew_verses(sys.argv[1])
-    glb = glb_verses(sys.stdin)
+    qgb = qgb_verses(sys.stdin)
     refs = list(heb)
     if not refs:
         sys.exit(f"tmx: no verses in {sys.argv[1]}")
@@ -73,10 +73,10 @@ def main():
         tu = ET.SubElement(body, "tu", tuid=ref)
         ET.SubElement(tu, "prop", type="x-context").text = context
         ET.SubElement(tu, "prop", type="x-ref").text = ref
-        ET.SubElement(tu, "prop", type="x-origin").text = "apertium-hbo-glb machine draft"
+        ET.SubElement(tu, "prop", type="x-origin").text = "apertium-hbo-qgb machine draft"
         if para:
             ET.SubElement(tu, "prop", type="x-paragraph").text = para
-        for lang, seg in (("hbo", text), ("glb", glb.get(ref))):
+        for lang, seg in (("hbo", text), ("glb", qgb.get(ref))):
             if seg is None:
                 missing.append(ref)
                 continue

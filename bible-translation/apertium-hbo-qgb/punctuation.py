@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Punctuation by interpretation, for apertium-hbo-glb.
+"""Punctuation by interpretation, for apertium-hbo-qgb.
 
     python3 punctuation.py tag curated/punctuation.tsv < STREAM > STREAM   (pipeline, before prep_stream.py)
 

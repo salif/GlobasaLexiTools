@@ -1,7 +1,7 @@
 """Shared helpers for writing Globasa Apertium dictionaries.
 
 Used by dictionaryPreprocess.py (monolingual + function-word drafts) and
-build_bidix.py (the generated part of the glb-X bilingual dictionaries).
+build_bidix.py (the generated part of the qgb-X bilingual dictionaries).
 """
 
 import os
@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 from Lexilista_parser import GlossPoS, VerbType
 
-# Apertium checkouts. The Globasa pairs (apertium-glb, apertium-glb-eng/-fra/
+# Apertium checkouts. The Globasa pairs (apertium-qgb, apertium-qgb-eng/-fra/
 # -deu/-nld) are submodules here; the upstream monolinguals they build
 # against (apertium-eng, apertium-fra, ...) are plain, untracked clones.
 APERTIUM_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -198,8 +198,8 @@ def lemma_repr(word):
 def bilingual_entry(lang_label, word, lemma_symbol, lemma_gender,
                     gloss, gloss_symbol, gloss_gender, restriction=None,
                     sint=None):
-    """One glb-X <e> line. restriction: None (both ways), "LR" (glb→X only)
-    or "RL" (X→glb only). sint: whether the English adjective is synthetic;
+    """One qgb-X <e> line. restriction: None (both ways), "LR" (qgb→X only)
+    or "RL" (X→qgb only). sint: whether the English adjective is synthetic;
     None looks it up in apertium-eng.eng.dix (SYNTHETIC_ADJ_EN)."""
     l_tags = f'<s n="{lemma_symbol}"/>'
     if lemma_gender:

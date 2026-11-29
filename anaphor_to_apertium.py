@@ -1,4 +1,4 @@
-"""Globasa third-person pronoun class per word, for the eng->glb coreference step.
+"""Globasa third-person pronoun class per word, for the eng->qgb coreference step.
 
 Sources (curated, the source of truth; this script only reads them):
   menalariPronouns_edited.tsv   Word -> Pronoun (te, to, "to, te", mante, femte)
@@ -6,16 +6,16 @@ Sources (curated, the source of truth; this script only reads them):
                                 takes the union of its senses' pronouns (a pronoun belongs to a
                                 sense, so flura = te (live plant) + to (cut flower))
 
-Writes glb-anaphor.tsv (Word<TAB>te | to | te,to) into every pair with a coreference step:
-apertium-glb-eng (eng-glb-neural.py), apertium-glb-fra (fra-glb-neural.py) and the pairs using
-the shared glb-neural.py (spa, deu, nld).
+Writes qgb-anaphor.tsv (Word<TAB>te | to | te,to) into every pair with a coreference step:
+apertium-qgb-eng (eng-qgb-neural.py), apertium-qgb-fra (fra-qgb-neural.py) and the pairs using
+the shared qgb-neural.py (spa, deu, nld).
 mante/femte count as te (animate). Words with no recorded pronoun are left out; the step then
 falls back to WordNet and says so in its trace.
 """
 import csv
 from collections import defaultdict
 
-OUTS = [f"GlobasaTranslation/apertium-glb-{lang}/glb-anaphor.tsv"
+OUTS = [f"GlobasaTranslation/apertium-qgb-{lang}/qgb-anaphor.tsv"
         for lang in ("eng", "fra", "spa", "deu", "nld", "jpn")]
 CLASS = {"te": "te", "to": "to", "mante": "te", "femte": "te"}
 

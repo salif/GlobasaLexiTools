@@ -1,6 +1,6 @@
 # English "the" → Globasa ∅ or hin/den: how far does the existing coref output get?
 
-Script: `definiteness/coref_the.py`, with one row per "the" NP in `definiteness/the_items.tsv`. The coref is the stanza GUM model already served by `GlobasaTranslation/apertium-glb-eng/eng-nlp-service.py`; no new models were used. The gold is *Short Stories by Vanege, Globasa – English* (2026-11-21).
+Script: `definiteness/coref_the.py`, with one row per "the" NP in `definiteness/the_items.tsv`. The coref is the stanza GUM model already served by `GlobasaTranslation/apertium-qgb-eng/eng-nlp-service.py`; no new models were used. The gold is *Short Stories by Vanege, Globasa – English* (2026-11-21).
 
 ## Result
 
@@ -35,6 +35,6 @@ The best coref-only rules:
 - **The English is itself a translation** (of the Esperanto originals by way of Globasa), so its "the" partly mirrors Esperanto *la*.
 
 ## Recommendation
-1. **Keep ∅ as the eng→glb default for "the".** This is the current behaviour, and the coref data confirms it. Translationese studies point the same way: translations overuse demonstratives (Kunilovskaya et al. 2021).
+1. **Keep ∅ as the eng→qgb default for "the".** This is the current behaviour, and the coref data confirms it. Translationese studies point the same way: translations overuse demonstratives (Kunilovskaya et al. 2021).
 2. **Hold back any coref-triggered hin/den** until there are more positive examples. The candidate rule is narrow: an anaphoric NP whose head differs from the antecedent's, or whose antecedent was "a N", with 2–3 sentences in between. It needs tens of positives to test. Those would come from the pivots in the original plan (zho/tha/ind Bible verse alignments) or from more Globasa text with English (Doxo).
 3. If the pivot study goes ahead, tighten the labeller first so that only adjectives may stand between hin/den and the noun.

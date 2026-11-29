@@ -41,14 +41,15 @@ venv-lute/
 LuteGlobasa/data/
 LuteGlobasa/config.yml
 bible-translation/sources/
-bible-translation/apertium-hbo-glb/*.bin
+bible-translation/apertium-hbo-qgb/*.bin
 bible-translation/data/*.log
 
 # Apertium checkouts: only the Globasa pairs are tracked (as submodules);
 # upstream monolinguals, the apertium .deb, glb-en and mtnprox stay local.
 GlobasaTranslation/*
-!GlobasaTranslation/apertium-glb
-!GlobasaTranslation/apertium-glb-*
+!GlobasaTranslation/apertium-qgb
+!GlobasaTranslation/apertium-qgb-*
+!GlobasaTranslation/apertium-glb-en
 GlobasaTranslation/apertium-glb-en
 time-machine/cache/
 time-machine/victorian_glb.json

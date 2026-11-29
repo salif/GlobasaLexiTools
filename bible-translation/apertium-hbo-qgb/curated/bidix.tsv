@@ -1,7 +1,7 @@
-# Curated Hebrew -> Globasa bilingual list for apertium-hbo-glb (source of truth;
-# make_bidix.py turns it into apertium-hbo-glb.hbo-glb.dix).
+# Curated Hebrew -> Globasa bilingual list for apertium-hbo-qgb (source of truth;
+# make_bidix.py turns it into apertium-hbo-qgb.hbo-qgb.dix).
 # Columns: hbo lemma (as in the apertium-hbo stream) | hbo PoS tag | Globasa lemma |
-#          Globasa PoS (full tags looked up in apertium-glb) | alternatives | basis
+#          Globasa PoS (full tags looked up in apertium-qgb) | alternatives | basis
 # Basis: "lexicon" = top candidate of data/Gen_1_glb.tsv; "rendering" = a rule or
 # decision in rendering.md; "derived" = regular Globasa derivation not in the word
 # list; "todo" = no good candidate yet.  First row per (hbo, PoS) is the default.

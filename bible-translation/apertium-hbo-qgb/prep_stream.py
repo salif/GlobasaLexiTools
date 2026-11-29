@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prepare an apertium-hbo passage stream (Hebrew-side bin/passage output) for
-the hbo-glb transfer:  stdin -> stdout.
+the hbo-qgb transfer:  stdin -> stdout.
 
 - keeps the first reading of each unit (readings are ordered by parsimony;
   the alternatives are documented in the ambiguity report);

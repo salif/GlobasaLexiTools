@@ -4,9 +4,9 @@ Measurements from 2026-11-21. All scripts are in the repo, none committed yet. T
 contextual embeddings (BERT family) choose the right Globasa word, using how high-resource
 languages translate the source word, and for period texts the sense the word had at the time?
 
-## 1. Translation labels for eng→glb lexical choice
+## 1. Translation labels for eng→qgb lexical choice
 
-Test set: 1,045 silver items from the eng→glb dev gold (`GlobasaTranslation/apertium-glb-eng/test/lexsel_eval.py`).
+Test set: 1,045 silver items from the eng→qgb dev gold (`GlobasaTranslation/apertium-qgb-eng/test/lexsel_eval.py`).
 Each is an English word where the bidix offers several Globasa words and exactly one appears in
 the reference translation. The current pipeline gets 57.8% of them right; a cross-encoder
 reranker reading the candidates' glosses got 52.6%.
@@ -115,7 +115,7 @@ compounds, so word overlap understates real agreement.
 **The method.** Embed the source sentence and pick the candidate whose prototype is nearest.
 Intervene only above a confidence margin; otherwise keep Apertium's choice, labelled
 "(fallback: low confidence)". The models would run in `eng-nlp-service.py`, which already keeps
-transformers loaded on the GPU, hooked in as a Python step after `eng-glb-biprefs`.
+transformers loaded on the GPU, hooked in as a Python step after `eng-qgb-biprefs`.
 
 **Prototypes from vetted senses alone** cover too little. On the 1,045 silver items:
 
@@ -129,7 +129,7 @@ Prototypes therefore need a second source: pivot-labelled corpus sentences (Tato
 the labelling of section 1, 85–92% precise) plus Globasa's own Doxo/Xwexi usage, keeping the
 dev/test splits out.
 
-**Which encoder:** a modern or multilingual one (mBERT also covers the fra/deu/spa→glb pairs)
+**Which encoder:** a modern or multilingual one (mBERT also covers the fra/deu/spa→qgb pairs)
 for modern text; MacBERTh with the year prior for period mode.
 
 The bar to beat is the pipeline's 57.8% on the silver items. Untested.
@@ -260,8 +260,8 @@ Ask the user before committing.
 
 | Path | What |
 |---|---|
-| `GlobasaTranslation/apertium-glb-eng/test/pivot_oracle.py` | gloss-label ceiling |
-| `GlobasaTranslation/apertium-glb-eng/test/sibling_pivot.py` | sibling-translation labels, SimAlign, own tagger pipelines |
+| `GlobasaTranslation/apertium-qgb-eng/test/pivot_oracle.py` | gloss-label ceiling |
+| `GlobasaTranslation/apertium-qgb-eng/test/sibling_pivot.py` | sibling-translation labels, SimAlign, own tagger pipelines |
 | `time-machine/bert_words.py` | word vectors, cached embedding |
 | `time-machine/macberth_map.py` | MacBERTh → mBERT map (`MAP_PERIOD=sources` keeps the works unseen) |
 | `time-machine/period_senses.py` | pooled sense inventory, year prior, dictionary links, Globasa candidates |

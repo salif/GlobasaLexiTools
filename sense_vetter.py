@@ -25,7 +25,7 @@ course order (Doxo_course_ranking.csv) are optional.
 
 The view "Queue" lists the senses of a queue file (SV_QUEUE, by default the one
 parallel_lexsel/vetting_queue.py writes) in the queue's order, each with its evidence: the
-French word of Le Petit Prince it would give the glb-fra pair, how often the text needs it, and
+French word of Le Petit Prince it would give the qgb-fra pair, how often the text needs it, and
 what the English and Chinese translations aligned to it.
 
 The view "Relabel" lists the vetted senses the Menalari extension could not find any more
@@ -49,9 +49,9 @@ then the viewer's own cache (its /rebuild route when it runs at WV_URL, default
 http://127.0.0.1:5000; otherwise WordViewerLMDB/ is dropped and rebuilt at its next start).
 
 The button "Rebuild" reruns the Wiktionary extension with the page's verdicts, build_bidix.py (every
-glb-X bidix) and make in every configured GlobasaTranslation/apertium-glb-X pair. Only when the
+qgb-X bidix) and make in every configured GlobasaTranslation/apertium-qgb-X pair. Only when the
 Le Petit Prince data exists does it then run parallel_lexsel/resolution.py (which of the book's
-French words the glb-fra pair knows now) and vetting_queue.py (resolved words leave the queue).
+French words the qgb-fra pair knows now) and vetting_queue.py (resolved words leave the queue).
 """
 import collections
 import csv
@@ -89,7 +89,7 @@ PAGE_FILE = "sense_vetter.html"
 PORT = int(os.environ.get("SV_PORT", 8090))
 # Optional queue of senses proposed by another tool, shown as the view "queue" in its own order
 # with its evidence: by default parallel_lexsel/vetting_queue.py's senses that would give the
-# glb-fra pair the French words of Le Petit Prince it lacks.
+# qgb-fra pair the French words of Le Petit Prince it lacks.
 QUEUE_FILE = os.environ.get("SV_QUEUE", os.path.join("parallel_lexsel_cache", "lpp", "fra_glb",
                                                      "vetting_queue.tsv"))
 QUEUE_EVIDENCE = 3  # French words shown per queued sense
@@ -734,10 +734,10 @@ def counts(scope, query, include_vetted, tag=""):
                    "remaining": len(found) if scope == "unsure" else sum(not is_vetted(s) for s in found)}
 
 
-# "Rebuild": rerun the Wiktionary extension (with this page's verdicts), every glb-X bidix
+# "Rebuild": rerun the Wiktionary extension (with this page's verdicts), every qgb-X bidix
 # (build_bidix.py) and every built pair (make), so the verdicts reach the translators. When the
 # Le Petit Prince data exists (parallel_lexsel), it then checks which French words of the book the
-# glb-fra pair knows now and rebuilds the queue: that part concerns only the book's vocabulary.
+# qgb-fra pair knows now and rebuilds the queue: that part concerns only the book's vocabulary.
 # About a minute (pairs whose dix changed recompile); one run at a time, in a thread, polled by
 # the page. A pair that fails to build is reported and the others still build.
 PAIRS_ROOT = "GlobasaTranslation"
@@ -749,15 +749,15 @@ rebuild_lock = threading.Lock()
 
 
 def built_pairs():
-    """The glb-X pair checkouts that have been configured (a Makefile), e.g. apertium-glb-fra."""
+    """The qgb-X pair checkouts that have been configured (a Makefile), e.g. apertium-qgb-fra."""
     if not os.path.isdir(PAIRS_ROOT):
         return []
     return sorted(d for d in os.listdir(PAIRS_ROOT)
-                  if d.startswith("apertium-glb-") and os.path.exists(os.path.join(PAIRS_ROOT, d, "Makefile")))
+                  if d.startswith("apertium-qgb-") and os.path.exists(os.path.join(PAIRS_ROOT, d, "Makefile")))
 
 
 def lpp_summary():
-    """Le Petit Prince vocabulary: which French words the glb-fra pair lacked it knows now."""
+    """Le Petit Prince vocabulary: which French words the qgb-fra pair lacked it knows now."""
     if not os.path.exists(RESOLUTION_FILE):
         return None
     with open(RESOLUTION_FILE, encoding="utf-8") as f:

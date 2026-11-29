@@ -1,4 +1,4 @@
-// In-browser English PoS tagging for the eng->glb pipeline: stanza's combined and gum
+// In-browser English PoS tagging for the eng->qgb pipeline: stanza's combined and gum
 // taggers (non-transformer), exported to ONNX by web/tagger/export_stanza_pos.py, run with
 // onnxruntime-web. analyze(text) answers like eng-nlp-service.py's /analyze, as far as a
 // tagger can: upos/xpos/feats from the combined model, xpos2 from the gum model (the

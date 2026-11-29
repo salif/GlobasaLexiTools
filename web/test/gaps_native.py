@@ -1,4 +1,4 @@
-"""Structure gaps in spa->glb / epo->glb (docs/translation/rule_gaps_handover.md): constructions
+"""Structure gaps in spa->qgb / epo->qgb (docs/translation/rule_gaps_handover.md): constructions
 from the pair's own tagger stage (native apertium, neural steps off, 4 sentences at a time,
 each under ulimit -v 2 GB) vs
 chrF against the gold, and the error marks (@ no translation, # generation, * unknown).
@@ -13,11 +13,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = "/home/paleos/PycharmProjects/GlobasaLexiTools"
 ns = {}
-exec("\n".join(open(f"{ROOT}/GlobasaTranslation/apertium-glb-eng/test/score.py").read().splitlines()[:30]), ns)
+exec("\n".join(open(f"{ROOT}/GlobasaTranslation/apertium-qgb-eng/test/score.py").read().splitlines()[:30]), ns)
 chrf = ns["chrf"]
 lang, out_path = sys.argv[1], sys.argv[2]
-d = f"{ROOT}/GlobasaTranslation/apertium-glb-{lang}"
-files = {"spa": ["spa-glb-babel.tsv", "spa-glb-xwexi.tsv"], "epo": ["epo-glb-vanege-dev.tsv", "epo-glb-xwexi.tsv"]}[lang]
+d = f"{ROOT}/GlobasaTranslation/apertium-qgb-{lang}"
+files = {"spa": ["spa-qgb-babel.tsv", "spa-qgb-xwexi.tsv"], "epo": ["epo-qgb-vanege-dev.tsv", "epo-qgb-xwexi.tsv"]}[lang]
 rows = []
 for f in files:
     for l in open(f"{ROOT}/parallel_gold_cache/{lang}/{f}", encoding="utf-8"):
@@ -26,7 +26,7 @@ for f in files:
         s, g = l.rstrip("\n").split("\t")[:2]
         if s.strip() and g.strip():
             rows.append({"set": f.split("-")[2].split(".")[0], "src": s.strip(), "gold": g.strip()})
-env = dict(os.environ, GLB_NEURAL="0", ENG_GLB_NEURAL="0", FRA_GLB_NEURAL="0")
+env = dict(os.environ, QGB_NEURAL="0", ENG_QGB_NEURAL="0", FRA_QGB_NEURAL="0")
 
 
 def run(r):
@@ -34,8 +34,8 @@ def run(r):
         p = subprocess.run(["bash", "-c", f"ulimit -v 2097152; apertium -d '{d}' {mode}"], input=r["src"] + "\n",
                            capture_output=True, text=True, timeout=120, env=env)
         return p.stdout.strip()
-    r["out"] = ap(f"{lang}-glb")
-    r["tagged"] = ap(f"{lang}-glb-tagger")
+    r["out"] = ap(f"{lang}-qgb")
+    r["tagged"] = ap(f"{lang}-qgb-tagger")
     return r
 
 
@@ -168,7 +168,7 @@ for r in rows:
     for c in cons(r):
         stats[c].append(r)
 mean = sum(r["chrf"] for r in rows) / len(rows)
-print(f"{lang}->glb: {len(rows)} sentences ({Counter(r['set'] for r in rows)}), mean chrF {100 * mean:.1f}")
+print(f"{lang}->qgb: {len(rows)} sentences ({Counter(r['set'] for r in rows)}), mean chrF {100 * mean:.1f}")
 print(f"{'construction':48} {'n':>4} {'chrF':>6} {'vs rest':>8}")
 tab = []
 for c, rs in stats.items():

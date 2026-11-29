@@ -95,7 +95,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0.75rem 1rem 40vh; }
   <button id="undo" title="Undo your last judgement, even from an earlier session">Undo</button>
   <button id="bulk" title="Score 4 (probably applies) on every sense currently loaded that you have not scored">Accept all loaded</button>
   <button id="rebuildViewer" title="Only what the Word Viewer needs: the Wiktionary extension, then the viewer's cache (no bidixes, pairs or shared sheet)">Rebuild viewer</button>
-  <button id="rebuild" title="Write your scores into the shared sheet, rerun the Wiktionary extension with the scores, rebuild every glb-X bidix and pair; where the Le Petit Prince data exists, also check which of the book's French words the glb-fra pair knows now (about a minute)">Rebuild</button>
+  <button id="rebuild" title="Write your scores into the shared sheet, rerun the Wiktionary extension with the scores, rebuild every qgb-X bidix and pair; where the Le Petit Prince data exists, also check which of the book's French words the qgb-fra pair knows now (about a minute)">Rebuild</button>
   <span class="keys"><kbd>5</kbd> applies <kbd>4</kbd> probably <kbd>3</kbd> unsure <kbd>2</kbd> probably not <kbd>1</kbd> doesn't (<kbd>Y</kbd> = 4, <kbd>N</kbd> = 2, <kbd>M</kbd> = 3) <kbd>P</kbd> peek other senses <kbd>S</kbd> skip <kbd>K</kbd> back <kbd>W</kbd> next word <kbd>Q</kbd> previous word <kbd>U</kbd> undo last <kbd>A</kbd> accept the proposal (countries view)</span>
 </header>
 <div id="rebuild-status" hidden></div>
@@ -435,7 +435,7 @@ function lppHtml(l) {
   const total = l.resolved + l.missing, tokens = l.tokens_resolved + l.tokens_missing;
   const newOnes = l.new.map(w => `<b>${esc(w.fr)}</b> ×${w.freq} → ${esc(w.glb.join(", "))}`).join(" · ");
   return `<div class="new"><b>Le Petit Prince vocabulary</b> (checked ${esc(l.when.replace("T", " "))}):
-    ${l.resolved} of ${total} French words the glb-fra pair lacked are resolved (${l.tokens_resolved} of ${tokens}
+    ${l.resolved} of ${total} French words the qgb-fra pair lacked are resolved (${l.tokens_resolved} of ${tokens}
     tokens), ${l.missing} still missing.
     ${l.new_count ? `${l.first_run ? "First check, resolved so far" : "Newly resolved"} (${l.new_count}): ${newOnes}${l.new_count > l.new.length ? " …" : ""}`
       : "None newly resolved."}</div>`;

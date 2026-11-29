@@ -1,4 +1,4 @@
-"""Structure gaps in eng->glb (docs/translation/rule_gaps_handover.md): English constructions,
+"""Structure gaps in eng->qgb (docs/translation/rule_gaps_handover.md): English constructions,
 found from the tagger's Penn tags, ranked by chrF against the rest; the most frequent error marks
 (@ no bidix translation, # generation failure) and English function words left in the output.
     python3 web/test/gap_report.py DUMP.jsonl      (DUMP from web/test/gap_dump.mjs)
@@ -9,7 +9,7 @@ import sys
 from collections import Counter, defaultdict
 
 ns = {}
-exec("\n".join(open("/home/paleos/PycharmProjects/GlobasaLexiTools/GlobasaTranslation/apertium-glb-eng/test/score.py")
+exec("\n".join(open("/home/paleos/PycharmProjects/GlobasaLexiTools/GlobasaTranslation/apertium-qgb-eng/test/score.py")
                .read().splitlines()[:30]), ns)
 chrf = ns["chrf"]
 rows = [json.loads(l) for l in open(sys.argv[1])]

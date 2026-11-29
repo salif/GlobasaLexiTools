@@ -127,7 +127,7 @@ interpretive and recorded per phrase.
 - **Not attested in Doxo:** descriptive `X fe Y` with nature nouns, and
   `fe perya de`. Both follow the grammar's stated patterns.
 
-How the pair applies this (`apertium-hbo-glb`, 2026-11-14):
+How the pair applies this (`apertium-hbo-qgb`, 2026-11-14):
 
 - **Default relation:** `de` when the dependent is a person (rtx list
   `persons`: God, YHWH, humans, kin, office holders, people), `fe`
@@ -166,7 +166,7 @@ How the pair applies this (`apertium-hbo-glb`, 2026-11-14):
 
 ## Syntax from the treebank
 
-`apertium-hbo-glb/syntax.py` merges UD Ancient Hebrew PTNK (Swanson &
+`apertium-hbo-qgb/syntax.py` merges UD Ancient Hebrew PTNK (Swanson &
 Tyers 2022; dependencies from MACULA, morphology ETCBC) into the stream by
 word id. What the rules take from it:
 
@@ -300,7 +300,7 @@ Hebrew marks gender in the second and third person (verbs agree as well); the fi
 - **Default: unmarked.** *te/ete* (any life form: xwexi darsu 05), *yu/uyu*, *mi/imi*; *to/oto* only for things. *te* stays right for concise prose and for generic statements.
 - **Masculine plural is mixed by default** (*ete*, *uyu*): it addresses mixed groups (Gen 1:28 "be fruitful", to humanity created "male and female"). *manete/manuyu* only where the group is all male by interpretation.
 - **What the grammar settles** (`GENDER=1 ./translate.sh`): the addressee's sex in the second person: 2 m sg → *manyu*, 2 f sg → *femyu*, 2 f pl → *femuyu*.
-- **Everything else is interpretation, per occurrence:** `apertium-hbo-glb/curated/pronouns.tsv` (word id → *mante*, *femte*, *manete*, *femete*, *manuyu*, *to* …). Third-person gender is grammatical (הוּא is also "it"), so *mante/femte* are chosen for persons where the translator wants the sex marked. An entry on a verb sets the subject pronoun the rules insert from its agreement (Gen 1:5 "te namegi").
+- **Everything else is interpretation, per occurrence:** `apertium-hbo-qgb/curated/pronouns.tsv` (word id → *mante*, *femte*, *manete*, *femete*, *manuyu*, *to* …). Third-person gender is grammatical (הוּא is also "it"), so *mante/femte* are chosen for persons where the translator wants the sex marked. An entry on a verb sets the subject pronoun the rules insert from its agreement (Gen 1:5 "te namegi").
 
 ## Fronting and focus
 
@@ -335,7 +335,7 @@ Usage notes:
   - mid-clause insertions such as נְאֻם יְהוָה: dashes.
   - Asides between complete sentences are background, not parenthesis.
 - **In the pair:** dashes and parentheses are curated per word in
-  `apertium-hbo-glb/curated/punctuation.tsv` (`punctuation.py`): the stream
+  `apertium-hbo-qgb/curated/punctuation.tsv` (`punctuation.py`): the stream
   tags neither parenthesis nor apposition. Seeded with 1:16 (the two great
   lights spelled out). Not seeded: the draft's 1:1–2 dashes, which belong
   to the subordinate reading of 1:1 (`Fe xoru feki …`) that the rules do not

@@ -1,4 +1,4 @@
-# Next step: a dependency parser in the browser (eng→glb) — handover
+# Next step: a dependency parser in the browser (eng→qgb) — handover
 
 Written 2026-11-27 for the next session. It continues `rule_gaps_handover.md` (§6b is the
 session before this one; read §1 ground rules and §3 measuring there first).
@@ -56,7 +56,7 @@ Before any of this: measure on the desktop how many gold sesu need a chain at al
 ## 1d. LitBank mode (user, 2026-11-27): an opt-in coreference mode for the browser translator
 
 The user asked for a **LitBank mode**: the browser translator gets an optional setting that
-loads a LitBank-trained coreference model, so the coref stage of eng→glb (sesu, it/they
+loads a LitBank-trained coreference model, so the coref stage of eng→qgb (sesu, it/they
 classes) runs in the page as on the desktop. The default page stays as it is; the mode is a
 larger, opt-in download.
 
@@ -88,7 +88,7 @@ larger, opt-in download.
   3. Convert the chains to the service's `coref` shape (`[[{start, end, head}]]`, word indices
      of the browser tokenisation; head = the mention word whose parse head lies outside it).
   4. UI: a "LitBank mode" switch (download size shown, cached like the tagger). In `BROWSER_NLP`,
-     map `("eng-glb-neural.py", "coref")` when the mode is on. Off: rule 3 (parse only).
+     map `("eng-qgb-neural.py", "coref")` when the mode is on. Off: rule 3 (parse only).
      Notes list the mode as on or off.
   5. Measure: sesu in output against gold, chrF on eng dev, browser vs desktop (electra + roberta
      GUM coref). LitBank covers PER/LOC/FAC/GPE/ORG/VEH entities only, so it/its for things gets
@@ -106,7 +106,7 @@ So the text is resolved in pieces:
    chapter (dispose every tensor; reuse one session). The analysis of a finished chapter is
    cached by its text, so translating it again costs nothing. Headings are recognised by
    `Chapter N` / `CHAPTER N` / a Roman numeral on its own line, Markdown `#` lines, and Title
-   Case lines on their own (the same test as `title_case()` in eng-glb-neural.py). A text with
+   Case lines on their own (the same test as `title_case()` in eng-qgb-neural.py). A text with
    no heading is one chapter.
 2. **Windows inside a chapter.** A chapter can be 5–10k words, so within it the model runs on
    windows of about 512 wordpieces (Tibert's split setting) and merges the clusters across
@@ -169,7 +169,7 @@ So the text is resolved in pieces:
 §6b of rule_gaps_handover.md (and my report to the user) says no sesu stage exists. **That is
 wrong.** sesu is already in the desktop pipeline:
 
-- `GlobasaTranslation/apertium-glb-eng/eng-glb-neural.py`, stage `coref` (it runs after
+- `GlobasaTranslation/apertium-qgb-eng/eng-qgb-neural.py`, stage `coref` (it runs after
   `cg-proc`, before the tagger). `coreferent()` (about line 567) decides whether the possessive
   and the clause subject corefer:
   1. the same coreference chain → sesu;
@@ -180,7 +180,7 @@ wrong.** sesu is already in the desktop pipeline:
 
   `make_reflexive()` rewrites the reading to `prpers<det><pos><ref>…` (bidix `se<det><pos>` =
   sesu). The subject comes from the dependency parse: `head`/`deprel` (nsubj) of each word.
-- `glb-neural.py` stage `se` (`stage_se`) is the Spanish *se* stage, not sesu. That is what
+- `qgb-neural.py` stage `se` (`stage_se`) is the Spanish *se* stage, not sesu. That is what
   misled me.
 
 So in the browser, the coref stage does nothing at all. Rule 3 needs **only a parse**. Rule 1
@@ -192,7 +192,7 @@ also needs coreference chains; without them, noun subjects ("Oliver thanked … 
 | | desktop (`eng-nlp-service.py`, port 8597) | browser (`web/src/tagger.mjs`) |
 |---|---|---|
 | PoS | stanza combined_electra-large + gum second tagger | stanza combined_nocharlm + gum_nocharlm as ONNX (`web/tagger/export_stanza_pos.py`) |
-| depparse | stanza combined_electra-large; tree decoder in Rust (`glb_stanza.fast_depparse`, rust/globasa_fast) | **none** |
+| depparse | stanza combined_electra-large; tree decoder in Rust (`qgb_stanza.fast_depparse`, rust/globasa_fast) | **none** |
 | coref | stanza gum-nospeakers_roberta-large-lora | **none** |
 
 The service's `/analyze` answer (`analyze_piece`, eng-nlp-service.py ~line 70) is the
@@ -202,19 +202,19 @@ tagger answers the same shape without `head`/`deprel`/`coref`. A browser parser 
 and `deprel` to the same words.
 
 How the browser substitutes a model for the service: `web/build_modes.py` `BROWSER_NLP` maps
-`("eng-glb-neural.py", "pos")` to the in-page tagger (the step's `ENG_NLP_URL` points to
+`("eng-qgb-neural.py", "pos")` to the in-page tagger (the step's `ENG_NLP_URL` points to
 `http://browser-nlp`, and `web/py/runner.py` answers it via `pipeline.mjs` → `this.nlp[lang]
-.analyze(req)`). Today only the `pos` stage is mapped. The `coref` stage of eng-glb-neural.py,
-and `glb-neural.py eng parse/focus`, get the "(fallback: no neural service in browser)" switch
+.analyze(req)`). Today only the `pos` stage is mapped. The `coref` stage of eng-qgb-neural.py,
+and `qgb-neural.py eng parse/focus`, get the "(fallback: no neural service in browser)" switch
 (`NEURAL` in build_modes.py).
 
 ## 4. Suggested plan
 
 1. **Measure the ceiling first, on the desktop.** Start the service
-   (`cd GlobasaTranslation/apertium-glb-eng && ../../venv/bin/python eng-nlp-service.py`, GPU,
+   (`cd GlobasaTranslation/apertium-qgb-eng && ../../venv/bin/python eng-nlp-service.py`, GPU,
    cap it), then run the eng dev gold natively with and without it
-   (`ENG_GLB_NEURAL=0` vs on). Count sesu in output vs gold, and the chrF difference. Also count
-   how many sesu come from rule 3 (the fallback label in `ENG_GLB_NEURAL_TRACE`) against rule 1
+   (`ENG_QGB_NEURAL=0` vs on). Count sesu in output vs gold, and the chrF difference. Also count
+   how many sesu come from rule 3 (the fallback label in `ENG_QGB_NEURAL_TRACE`) against rule 1
    (chains). That says how much a parser alone would bring.
 2. **Export stanza's non-transformer English depparse** (combined_nocharlm depparse, decided §1b; the same
    pretrain vectors the tagger already ships) to ONNX, modelled on `web/tagger/export_stanza_pos.py`:
@@ -228,15 +228,15 @@ and `glb-neural.py eng parse/focus`, get the "(fallback: no neural service in br
    - Model files go to the work dir next to the tagger exports
      (`/media/paleos/Warehouse2/Language/Claude/browser_tagger/`; /dev/sdb2 is full); then
      `web/build.sh` copies them into `dist/tagger/en`.
-3. **Wire it in.** `tagger.mjs analyze()` fills `head`/`deprel`. Map `("eng-glb-neural.py",
+3. **Wire it in.** `tagger.mjs analyze()` fills `head`/`deprel`. Map `("eng-qgb-neural.py",
    "coref")` in `BROWSER_NLP`; the stage gets `coref: []`. Check that the code tolerates empty
-   chains: rule 3 should then fire. Do the same for `glb-neural.py eng parse` if its checks
+   chains: rule 3 should then fire. Do the same for `qgb-neural.py eng parse` if its checks
    (names, that/which) only need the parse.
 4. **Coreference in the browser:** search for a small open coref model (§1b constraints) and
    report the candidates to the user (licence, training data, size, accuracy on GUM if known)
    before wiring one in. Until then rule 3 only.
 5. Then the parser-based rules from rule_gaps_handover.md §4: bare relatives (`acl:relcl` with no
-   relative word → *hu … da*; `eng-glb-relative.py` rewrites relatives today) and participle
+   relative word → *hu … da*; `eng-qgb-relative.py` rewrites relatives today) and participle
    clauses (`advcl`/`acl` VBG/VBN). Zero false positives: act only on unambiguous trees.
 
 ## 4a. Done 2026-11-27 (parser session): §4 steps 1–3
@@ -268,7 +268,7 @@ cerebrum 2026-11-21; "the star … its light").
   see cerebrum).
 - `web/src/mst.mjs` (port of mst.rs): 200/200 trees identical to stanza (`web/test/mst_check.mjs`).
 - `tagger.mjs` fills lemma/head/deprel; the analysis is cached (pos and coref send the same text).
-  `BROWSER_NLP` maps `eng-glb-neural.py coref` and `glb-neural.py eng parse` (key = script +
+  `BROWSER_NLP` maps `eng-qgb-neural.py coref` and `qgb-neural.py eng parse` (key = script +
   args), both `needs_parse`. Without the parser files they fall back to the neural switch. The
   notes now say "(fallback: no coreference model in browser; …)" instead of "no parser".
 - Results: eng dev mean chrF 63.46 → 63.8; per set (60 lines) curated 83.2, UDHR 49.4,
@@ -284,7 +284,7 @@ bare relatives / participle clauses on the parse (§4 step 5). The parse is in t
   `cd web && python3 test/capped.py node test/gap_dump.mjs OUT.jsonl && python3 test/gap_report.py OUT.jsonl`.
   The last run's output is the session baseline: mean chrF 63.46, 37 sentences with #. To
   compare runs per sentence, copy the small `cmpj.py` logic (chrF from
-  `apertium-glb-eng/test/score.py`).
+  `apertium-qgb-eng/test/score.py`).
 - Per set: `python3 test/capped.py node test/tagger_quality.mjs 60` (now: curated 83.2, UDHR 49.4,
   P&C 53.0, Tell-tale 73.7, Thirty 66.7).
 - Parity: `python3 test/capped.py node test/parity.mjs` must stay "all modes identical"
@@ -299,12 +299,12 @@ bare relatives / participle clauses on the parse (§4 step 5). The parse is in t
 
 Everything from 2026-11-27 is committed locally, nothing pushed:
 
-- main repo: 740c251 (apertium-glb, -eng submodules + handover), ba0f0ae (trace.mjs), d3c4f01
+- main repo: 740c251 (apertium-qgb, -eng submodules + handover), ba0f0ae (trace.mjs), d3c4f01
   (OpenWolf).
-- apertium-glb-epo, apertium-glb-spa and apertium-epo are separate repos with their own commits.
+- apertium-qgb-epo, apertium-qgb-spa and apertium-epo are separate repos with their own commits.
 
 Lists waiting for the user's curation: the `check` rows of
-`apertium-glb-epo/epo_glb_affixes.tsv`, the `alt` rows of `apertium-glb-eng/phrasal_verbs.tsv`.
+`apertium-qgb-epo/epo_qgb_affixes.tsv`, the `alt` rows of `apertium-qgb-eng/phrasal_verbs.tsv`.
 
 ## 4b. LitBank mode built (2026-11-27, evening session)
 
@@ -324,12 +324,12 @@ the session; the measurements still running are in §4c when they finished.
   tolerated), paragraph windows (mobile 512 / desktop 1024 pieces), Tibert's hierarchical merge,
   a chapter cache.
 - Wiring: `tagger.analyze(text, {coref})` (only the coref and focus steps ask for chains),
-  `BROWSER_NLP` coref + new `glb-neural.py eng focus` (`needs_coref`, `note_coref`,
+  `BROWSER_NLP` coref + new `qgb-neural.py eng focus` (`needs_coref`, `note_coref`,
   `fallback_coref`), runner.py analyses keyed by `BROWSER_NLP_COREF`, index.json `litbank`,
   page checkbox + mobile/desktop profile, worker loads `coref/en/` on demand, build.sh copies the
   export if present.
-- `eng-glb-neural.py to_text` (apertium-glb-eng): newline inside a superblank = paragraph break,
-  destxt's final "." skipped, as glb-neural.py does. Before, the English text had no line breaks at
+- `eng-qgb-neural.py to_text` (apertium-qgb-eng): newline inside a superblank = paragraph break,
+  destxt's final "." skipped, as qgb-neural.py does. Before, the English text had no line breaks at
   all, and it differed from the focus step's text (bug-342). **This changes the eng text for
   every input, desktop included:** the eng dev baseline was re-measured (§4c).
 
@@ -345,14 +345,14 @@ the session; the measurements still running are in §4c when they finished.
 - Tibert's own path needs > 12 GB on a 450-word window, and its merge builds a spans × spans
   matrix over the whole text (bug-343): the Tibert reference is limited to windows ≤ 250 words.
 
-**Speed / memory** (node, 1 thread; Time Machine ch. VIII, 4,184 words, full eng→glb pipeline,
+**Speed / memory** (node, 1 thread; Time Machine ch. VIII, 4,184 words, full eng→qgb pipeline,
 `web/test/coref_memory.mjs`): LitBank off 75 s, peak 0.73 GB; mobile profile 225 s, peak
 0.96 GB (budget 1 GB: passes, little headroom). Encoder = 93% of the model's time (~1 s per
 128-piece segment in wasm; 0.3 s native). Ways out without changing results: threads via
 coi-serviceworker (Pages cannot send COOP/COEP), the WebGPU backend.
 
 **Open:**
-- the shared man-/fem- rule (glb-neural.py stage_manfem) gives "the dog" → *manbwaw*: an eng
+- the shared man-/fem- rule (qgb-neural.py stage_manfem) gives "the dog" → *manbwaw*: an eng
   noun whose bidix lists a man- translation counts as male on its first mention. It is the
   desktop's behaviour too; the browser now runs the stage. Not changed — needs a decision.
 - GitHub site + Hugging Face hosting: decisions in memory `project_github_site` (separate site
@@ -368,5 +368,5 @@ new baseline). Stopped unfinished: the LitBank-on run. To resume (node = emsdk's
    list every new extra not in the gold). Also `LITBANK=1 … tagger_quality.mjs 60` per set.
 2. Timings for the Rust question: `node test/step_timing.mjs off VIII`, `… mobile VIII`, then
    `… off VIII profile …/work/steps` and `python3 test/step_native.py …/work/steps`.
-3. parity.mjs (must stay "all modes identical"), then atomic local commits (apertium-glb-eng
+3. parity.mjs (must stay "all modes identical"), then atomic local commits (apertium-qgb-eng
    to_text; exporter; coref.mjs + tests; wiring + page; docs). Not pushed.

@@ -6,7 +6,7 @@
 // pairs were developed and checked with) and libc++ (Emscripten) differ. lt-proc's
 // State::NFinals sorts all analyses by weight, so a German adjective with 40 equally
 // weighted readings came out in another order, and a later first-reading choice changed
-// a translation (deu-glb UDHR: "kulturali haki" vs native "kulturali Kanan").
+// a translation (deu-qgb UDHR: "kulturali haki" vs native "kulturali Kanan").
 // This is the libstdc++ algorithm (bits/stl_algo.h, stl_heap.h; unchanged since GCC 4.x),
 // so the wasm tools reproduce the native order exactly.
 #pragma once

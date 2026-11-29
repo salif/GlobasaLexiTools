@@ -876,7 +876,7 @@ def simalign_pivot(tmx_path, glb_en_a3_path):
     1. Extract multi-way TUs (UDHR + P&C) from TMX
     2. Parse existing glb↔en alignment from GIZA++ A3 output
     3. Run SimAlign on en↔X for each target language
-    4. Compose: glb→en→X to get glb↔X word pairs
+    4. Compose: qgb→en→X to get glb↔X word pairs
 
     Returns dict of {lang_code: [(glb_word, tgt_word), ...]}
     """
@@ -948,7 +948,7 @@ def simalign_pivot(tmx_path, glb_en_a3_path):
             for en_pos, x_pos in en_x_pairs:
                 en_to_x.setdefault(en_pos, []).append(x_pos)
 
-            # Compose: glb→en→X
+            # Compose: qgb→en→X
             # glb_en_align: src_pos → set of tgt_pos (in factored A3)
             # We need to map A3 target positions (factored en) back to raw en positions
             # Since factored en may differ in tokenization, use string matching
@@ -1064,7 +1064,7 @@ def run_giza(lang1, lang2, pairs, work_dir, concordance_pairs=None):
     # Build seed dictionary
     dict_path = build_seed_dict(lang2, work_dir)
 
-    # GIZA++ forward: glb → en
+    # GIZA++ forward: qgb → en
     print("  Running GIZA++ forward...")
     subprocess.run([
         str(GIZA),
@@ -1077,7 +1077,7 @@ def run_giza(lang1, lang2, pairs, work_dir, concordance_pairs=None):
         "-dictionary", str(dict_path.name),
     ], cwd=str(work_dir), check=True, capture_output=True)
 
-    # GIZA++ backward: en → glb
+    # GIZA++ backward: en → qgb
     print("  Running GIZA++ backward...")
     cooc_rev = f"{lang2}_{lang1}.cooc"
     with open(work_dir / cooc_rev, "w") as cooc_f:
@@ -1181,8 +1181,8 @@ def parse_a3(a3_file):
 
 def gdfa_symmetrize(fwd_aligns, bwd_aligns):
     """Grow-diag-final-and symmetrization.
-    fwd_aligns: list of (tgt_tokens, src_tokens, src2tgt_dict) from glb→en
-    bwd_aligns: list of (src_tokens, tgt_tokens, tgt2src_dict) from en→glb
+    fwd_aligns: list of (tgt_tokens, src_tokens, src2tgt_dict) from qgb→en
+    bwd_aligns: list of (src_tokens, tgt_tokens, tgt2src_dict) from en→qgb
     Returns: list of (src_tokens, tgt_tokens, set of (src_pos, tgt_pos) pairs)
     """
     results = []
@@ -1617,7 +1617,7 @@ def _build_eflomal_priors(lang2, priors_file, word_pairs):
                 fert_count += 1
 
         # HMM distortion priors (language-pair-specific word order)
-        # HMMF jump alpha: forward direction (glb→tgt)
+        # HMMF jump alpha: forward direction (qgb→tgt)
         #   jump = difference in target position between consecutive source words
         #   Positive jump = target word is to the right (monotone)
         #   Negative jump = target word is to the left (reordering)

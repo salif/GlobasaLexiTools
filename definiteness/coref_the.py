@@ -1,14 +1,14 @@
 # How far does the existing coreference output get in choosing Globasa ∅ vs demonstrative
-# (hin/den) for English "the"?  No new models: coref comes from the running eng->glb NLP service
-# (GlobasaTranslation/apertium-glb-eng/eng-nlp-service.py, stanza GUM coref), the same output the
-# `coref` stage of eng-glb-neural.py uses.
+# (hin/den) for English "the"?  No new models: coref comes from the running eng->qgb NLP service
+# (GlobasaTranslation/apertium-qgb-eng/eng-nlp-service.py, stanza GUM coref), the same output the
+# `coref` stage of eng-qgb-neural.py uses.
 #
 # Gold: "Short Stories by Vanege, Globasa - English.xlsx" (one Globasa sentence per row with its
 # English translation).  Label of a "the" NP = whether the Globasa row has hin/den right before a
 # Globasa word whose word-list English gloss is the NP's head lemma; rows where no such word is
 # found are "unaligned" and left out of the scores (never guessed).
 #
-#   1. start the service:  cd GlobasaTranslation/apertium-glb-eng; ../../venv/bin/python eng-nlp-service.py
+#   1. start the service:  cd GlobasaTranslation/apertium-qgb-eng; ../../venv/bin/python eng-nlp-service.py
 #   2. venv/bin/python definiteness/coref_the.py      -> definiteness/the_items.tsv + tables on stdout
 import csv
 import json
@@ -37,7 +37,7 @@ POS_PREFIX = re.compile(r"^\s*[a-z]+\.?:\s*")
 QUOTES = re.compile(r"[\"“”]")
 
 
-# ── service client: the same request eng-glb-neural.py's analyze() sends (that file runs its
+# ── service client: the same request eng-qgb-neural.py's analyze() sends (that file runs its
 #    pipeline at import time, so it is not imported) ─────────────────────────────────────────
 def analyze(text):
     req = urllib.request.Request(URL, data=json.dumps({"text": text}).encode(),
@@ -47,7 +47,7 @@ def analyze(text):
         return json.loads(r.read())
 
 
-def chain_of(w, chains):                     # as in eng-glb-neural.py
+def chain_of(w, chains):                     # as in eng-qgb-neural.py
     return next((k for k, c in enumerate(chains) if w["i"] in {m["head"] for m in c}), None)
 
 

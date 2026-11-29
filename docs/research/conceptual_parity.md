@@ -557,7 +557,7 @@ not openly licensed.
 
 **Pipelines.**
 
-- `apertium-glb-grc`: a period- and genre-dependent sense for *psychē*.
+- `apertium-qgb-grc`: a period- and genre-dependent sense for *psychē*.
 - `apertium-qgb-zho`: bidix entries for 魂 / 魄 / 氣.
 - Doxo reader pages and Anki cards.
 

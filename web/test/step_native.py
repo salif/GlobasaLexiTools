@@ -1,4 +1,4 @@
-"""The eng->glb Python steps under native CPython, on the exact streams the browser gave them
+"""The eng->qgb Python steps under native CPython, on the exact streams the browser gave them
 (saved by step_timing.mjs ... SAVE_DIR): Pyodide's time vs CPython's per step, the wasm penalty.
 Neural steps (pos/coref/parse/focus) need an NLP service natively and are skipped; their
 Pyodide profile (step_timing.mjs profile) shows where their time goes.

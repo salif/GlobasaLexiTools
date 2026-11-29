@@ -17,8 +17,8 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent
 WL = HERE / "victorian_wordlist.tsv"
 GLOSSARY = HERE / "obscure_resolved.tsv"
-ENG_AN = ROOT / "GlobasaTranslation" / "apertium-glb-eng" / "eng-glb.automorf-untrimmed.bin"
-GLB_AN = ROOT / "GlobasaTranslation" / "apertium-glb" / "glb.automorf.bin"
+ENG_AN = ROOT / "GlobasaTranslation" / "apertium-qgb-eng" / "eng-qgb.automorf-untrimmed.bin"
+GLB_AN = ROOT / "GlobasaTranslation" / "apertium-qgb" / "qgb.automorf.bin"
 COLS = ["headword", "eng_tags", "sense", "glb", "glb_tags", "glb_how", "layer", "apertium", "reason",
         "attested", "notes"]
 APERTIUM = {"pref", "add", "no", "pending"}

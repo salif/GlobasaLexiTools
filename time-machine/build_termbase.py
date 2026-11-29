@@ -40,7 +40,7 @@ gl_index = {}
 for r in glossary:
     gl_index.setdefault((r["lemma"].strip().lower(), r["glb"].strip()), []).append(r)
 
-APERTIUM = {"pref": "preference (AP_SETVAR=victorian)", "add": "eng→glb entry", "no": "", "pending": ""}
+APERTIUM = {"pref": "preference (AP_SETVAR=victorian)", "add": "eng→qgb entry", "no": "", "pending": ""}
 entries = {}
 for w in wordlist:
     head = w["headword"]

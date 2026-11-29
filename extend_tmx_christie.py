@@ -9,7 +9,7 @@ master passages CSV, from the three-column table in
                               [neo fokus: te], [dente → te], [fokus in logalari] ...)
 
 The notes illustrate the den-/hin- reference-focus guidelines and are the gold for
-glb-neural.py's focus stage (focus_eval.py). The CSV has no column for them, so it gets
+qgb-neural.py's focus stage (focus_eval.py). The CSV has no column for them, so it gets
 glb + en only.
 
 Run from the repo root; pass --write to apply, with no argument it prints the alignment for

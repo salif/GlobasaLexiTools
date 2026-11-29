@@ -31,9 +31,9 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 from apertium_common import APERTIUM_ROOT  # noqa: E402
 
-PAIRS = ["glb-eng", "glb-fra", "glb-spa", "glb-epo", "glb-deu", "glb-nld"]
+PAIRS = ["qgb-eng", "qgb-fra", "qgb-spa", "qgb-epo", "qgb-deu", "qgb-nld"]
 # Not in the browser yet: jpn (MeCab front end), grc (treebank corpus pipelines).
-EXCLUDED = {"glb-jpn": "needs MeCab in the browser", "glb-grc": "corpus pipelines, not text"}
+EXCLUDED = {"qgb-jpn": "needs MeCab in the browser", "qgb-grc": "corpus pipelines, not text"}
 OUT = os.path.join(HERE, "dist", "pairs")
 TOOLS = {"lt-proc", "cg-proc", "apertium-tagger", "apertium-pretransfer", "lrx-proc",
          "lsx-proc", "apertium-anaphora", "rtx-proc", "apertium-destxt", "apertium-retxt",
@@ -41,17 +41,17 @@ TOOLS = {"lt-proc", "cg-proc", "apertium-tagger", "apertium-pretransfer", "lrx-p
 # Files of the apertium installation itself, served from web/dist/wasm/ (build_wasm.sh)
 SYSTEM_FILES = {"/usr/share/apertium/nfcn.nrm": "/icu/nfcn.nrm"}
 DATA_EXT = (".py", ".tsv", ".json", ".lst")
-LANG_NAMES = {"glb": "Globasa", "eng": "English", "deu": "German", "fra": "French",
+LANG_NAMES = {"qgb": "Globasa", "eng": "English", "deu": "German", "fra": "French",
               "nld": "Dutch", "spa": "Spanish", "epo": "Esperanto"}
 # Same as the Word Viewer's translation aide: choice = one option at a time.
 PREF_KINDS = {"eng_variety": "choice"}
 
 # Python steps that need a local NLP service, and the switch that turns each off.
 # The runner sets the switch and reports "(fallback: no neural service in browser)".
-# glb-neural.py's manfem and render stages need no service and run as they are.
-NEURAL = {"glb-neural.py": ("GLB_NEURAL", {"parse", "coref", "focus"}),
-          "eng-glb-neural.py": ("ENG_GLB_NEURAL", None),
-          "fra-glb-neural.py": ("FRA_GLB_NEURAL", None)}
+# qgb-neural.py's manfem and render stages need no service and run as they are.
+NEURAL = {"qgb-neural.py": ("QGB_NEURAL", {"parse", "coref", "focus"}),
+          "eng-qgb-neural.py": ("ENG_QGB_NEURAL", None),
+          "fra-qgb-neural.py": ("FRA_QGB_NEURAL", None)}
 
 # Steps whose service the page can stand in for with a model of its own (src/tagger.mjs), keyed
 # by the step's script and arguments: the step's client is pointed at http://browser-nlp
@@ -65,21 +65,21 @@ LITBANK_LIMIT = ("LitBank model: people, places, organisations and vehicles only
                  "things gets no chain; no chain crosses a chapter heading or scene break")
 # needs_coref: run on the browser model only with the LitBank mode on (else the neural switch);
 # note_coref / fallback_coref: note and limit when the mode is on.
-ENG_PAGE = {"lang": "eng", "env": {"ENG_NLP_URL": "http://browser-nlp", "GLB_NLP_URL": "http://browser-nlp"}}
+ENG_PAGE = {"lang": "eng", "env": {"ENG_NLP_URL": "http://browser-nlp", "QGB_NLP_URL": "http://browser-nlp"}}
 BROWSER_NLP = {
-    ("eng-glb-neural.py", "pos"): {
+    ("eng-qgb-neural.py", "pos"): {
         **ENG_PAGE, "note": "in-browser tagger and parser (stanza combined + gum tagger, combined parser; "
                             "non-transformer)",
         "no_parser": "no parser in browser, so the name and that/which checks are skipped"},
-    ("eng-glb-neural.py", "coref"): {
+    ("eng-qgb-neural.py", "coref"): {
         **ENG_PAGE, "needs_parse": True, "note": "in-browser parser",
         "fallback": "no coreference model in browser (LitBank mode off); sesu only for an agreeing "
                     "pronoun subject with no other owner in the clause",
         "note_coref": "in-browser parser + LitBank coreference (bert-base, LitBank-trained)",
         "fallback_coref": LITBANK_LIMIT},
-    ("glb-neural.py", "eng", "parse"): {
+    ("qgb-neural.py", "eng", "parse"): {
         **ENG_PAGE, "needs_parse": True, "note": "in-browser parser (questions)"},
-    ("glb-neural.py", "eng", "focus"): {
+    ("qgb-neural.py", "eng", "focus"): {
         **ENG_PAGE, "needs_parse": True, "needs_coref": True,
         "note": "in-browser parser + LitBank coreference (focus tracking)",
         "note_coref": "in-browser parser + LitBank coreference (focus tracking)",
@@ -157,7 +157,7 @@ def build_mode(pair, d, name):
             files.add(script)
             files |= script_refs(script, os.path.dirname(script))
             args = []
-            for a in argv[1:]:           # e.g. fra-glb-imparfait.py <pair>/fra-glb.imparfait.json
+            for a in argv[1:]:           # e.g. fra-qgb-imparfait.py <pair>/fra-qgb.imparfait.json
                 if a.startswith("/"):
                     files.add(a)
                     args.append(virtual(a))
@@ -203,14 +203,14 @@ def main():
         for m in re.finditer(r'<mode name="([^"]+)"([^>]*)>', xml):
             name, attrs = m.groups()
             src, tgt, variant = mode_langs(name)
-            if 'install="yes"' not in attrs or "glb" not in (src, tgt):
+            if 'install="yes"' not in attrs or "qgb" not in (src, tgt):
                 continue
             if not os.path.exists(os.path.join(d, "modes", name + ".mode")):
                 continue
             steps, files = build_mode(pair, d, name)
             text = open(os.path.join(d, "modes", name + ".mode"), encoding="utf-8").read()
             prefs = read_prefs(os.path.join(d, "prefs", name + ".xml"))
-            if "glb-story.py" in text and not any(p["id"] == "story" for p in prefs):
+            if "qgb-story.py" in text and not any(p["id"] == "story" for p in prefs):
                 prefs.append({"id": "story", "kind": "switch", "options": [],
                               "description": 'Story mode: narrative past without "le"'})
             entries = []
@@ -235,7 +235,7 @@ def main():
                           # the page offers its LitBank mode (src/coref.mjs) for this direction
                           "litbank": any("note_coref" in s.get("browser_nlp", {}) for s in steps),
                           "bytes": sum(e["size"] for e in entries)})
-    index.sort(key=lambda p: (p["mode"] not in ("eng-glb", "glb-eng"), p["label"]))
+    index.sort(key=lambda p: (p["mode"] not in ("eng-qgb", "qgb-eng"), p["label"]))
     # content hash of everything copied: the page's cache name, so a rebuild invalidates it
     h = hashlib.sha256()
     for r, _, fs in sorted(os.walk(OUT)):

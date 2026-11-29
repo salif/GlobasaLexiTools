@@ -1,6 +1,6 @@
 """Export stanza's small English PoS taggers to ONNX for the browser translator.
 
-The desktop eng->glb pipeline prunes Apertium's readings with two stanza taggers
+The desktop eng->qgb pipeline prunes Apertium's readings with two stanza taggers
 (eng-nlp-service.py: combined + gum, electra-large) where both agree on the Penn tag.
 In the browser the same pair runs in their non-transformer form (combined_nocharlm,
 gum_nocharlm: UD EWT/GUM, CC BY-SA / CC BY; 96.0 / 93.0 Penn accuracy on EWT test):

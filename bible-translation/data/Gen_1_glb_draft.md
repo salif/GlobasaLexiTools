@@ -1,6 +1,6 @@
 # Genesis 1 — Globasa draft
 
-Machine output: `Gen_1_glb_machine.tmx` (apertium-hbo-glb, `FORMAT=tmx ./translate.sh`).
+Machine output: `Gen_1_glb_machine.tmx` (apertium-hbo-qgb, `FORMAT=tmx ./translate.sh`).
 This file is the revision of that output. Each verse gives the revised text,
 then what changed and why. Sources: `rendering.md` (R), Isaksson, *The Verb in
 Classical Hebrew* (2024) on the conjunction *wa* (I), the Doxo corpus (D),

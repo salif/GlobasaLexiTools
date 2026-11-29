@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construct chains by interpretation, for apertium-hbo-glb.
+"""Construct chains by interpretation, for apertium-hbo-qgb.
 
     python3 constructs.py tag curated/constructs.tsv < STREAM > STREAM   (pipeline, before prep_stream.py)
     python3 constructs.py suggest [STREAM]                                (for the translator)
@@ -39,7 +39,7 @@ UNIT = re.compile(r"\^([^/$]+)/([^$]+)\$")
 ID = re.compile(r"<id:(\d+)>")
 VERSE = re.compile(r"\[([A-Za-z0-9]+\.\d+\.\d+)\]")
 HERE = os.path.dirname(os.path.abspath(__file__))
-RTX = os.path.join(HERE, "apertium-hbo-glb.hbo-glb.rtx")
+RTX = os.path.join(HERE, "apertium-hbo-qgb.hbo-qgb.rtx")
 
 # option -> tag the rtx reads
 OPTIONS = {"de": "rde", "fe": "rfe", "head": "ahd", "dep": "adp"}

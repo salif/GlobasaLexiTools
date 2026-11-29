@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// LitBank coreference for the browser eng->glb pipeline (the page's opt-in "LitBank mode").
+// LitBank coreference for the browser eng->qgb pipeline (the page's opt-in "LitBank mode").
 //
 // Model: compnet-renard/bert-base-cased-literary-coref-v2 (weights MIT, trained on LitBank,
 // CC BY 4.0), an end-to-end span model after Lee et al. 2017. The inference below is a port of
@@ -310,7 +310,7 @@ export function bucket(dist, buckets) {
 }
 
 // ── checkpoints and windows ──────────────────────────────────────────────
-// The neural steps send the text with every line break as "\n\n" (eng-glb-neural.py to_text),
+// The neural steps send the text with every line break as "\n\n" (eng-qgb-neural.py to_text),
 // so a block between blank lines is a paragraph, a heading or a scene break.
 const TITLE_SMALL = new Set(["a", "an", "the", "of", "and", "or", "in", "on", "at", "to", "for", "with", "from", "by"]);
 const HEADING_RE = /^(?:#{1,6}\s.*|(?:chapter|book|part)\s+(?:\d+|[ivxlcdm]+|[a-z]+)\b[^.!?]{0,60}|[ivxlcdm]+\.?)$/i;
@@ -322,7 +322,7 @@ export function isCheckpoint(block) {
   const t = block.trim().replace(/\s*\.$/, "");
   if (!t) return false;
   if (SCENE_RE.test(t) || HEADING_RE.test(t)) return true;
-  // Title Case heading (as title_case() in eng-glb-neural.py), stricter: no other punctuation
+  // Title Case heading (as title_case() in eng-qgb-neural.py), stricter: no other punctuation
   // or quotation marks at all (a comma: "Yes, Mr Smith."), at most 10 words
   if (/[.!?"“”:;,]/.test(t)) return false;
   const ws = t.split(/[\s,]+/).filter((w) => /^\p{L}/u.test(w));

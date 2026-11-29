@@ -1,4 +1,4 @@
-// eng->glb in the browser pipeline, with and without the in-browser tagger (src/tagger.mjs):
+// eng->qgb in the browser pipeline, with and without the in-browser tagger (src/tagger.mjs):
 // chrF (as test/score.py: character 1-6-grams, beta 2, best over " | " alternatives) and
 // exact matches on the curated sentences and the eng dev sets, each line on its own.
 //   python3 web/test/capped.py node web/test/tagger_quality.mjs [LINES_PER_FILE]
@@ -53,7 +53,7 @@ await t.init({
   icu: readFileSync(path.join(dist, "wasm", "icudt68l.dat")), nfcn: readFileSync(path.join(dist, "wasm", "nfcn.nrm")),
   pyodide: await loadPyodide(), runnerPy: readFileSync(path.join(web, "py", "runner.py"), "utf8"),
 });
-const manifest = JSON.parse(readFileSync(path.join(dist, "pairs", "eng-glb.json"), "utf8"));
+const manifest = JSON.parse(readFileSync(path.join(dist, "pairs", "eng-qgb.json"), "utf8"));
 await t.loadMode(manifest, async (f) => readFileSync(path.join(dist, "pairs", f.url)));
 const tagger = await new EnglishTagger().load(pathToFileURL(path.join(dist, "tagger", "en") + "/").href, ort,
   async (url) => new Uint8Array(readFileSync(new URL(url))));
@@ -65,9 +65,9 @@ if (process.env.LITBANK === "1") {
   tagger.setCoref(coref);
 }
 
-const sets = [["curated", path.join(repo, "GlobasaTranslation/apertium-glb-eng/test/eng-glb-curated.tsv"), 1000]];
+const sets = [["curated", path.join(repo, "GlobasaTranslation/apertium-qgb-eng/test/eng-qgb-curated.tsv"), 1000]];
 for (const f of ["udhr", "pnc", "telltale", "thirty"]) {
-  sets.push([f, path.join(repo, `parallel_gold_cache/eng/eng-glb-${f}-dev.tsv`), PER_FILE]);
+  sets.push([f, path.join(repo, `parallel_gold_cache/eng/eng-qgb-${f}-dev.tsv`), PER_FILE]);
 }
 for (const [name, file, limit] of sets) {
   const rows = gold(file, limit);
@@ -77,7 +77,7 @@ for (const [name, file, limit] of sets) {
     let sum = 0, exact = 0;
     const t0 = performance.now();
     for (const [src, ref] of rows) {
-      const out = (await t.translate("eng-glb", src)).output;
+      const out = (await t.translate("eng-qgb", src)).output;
       const refs = ref.split(" | ");
       sum += Math.max(...refs.map((r) => chrf(out, r)));
       if (refs.includes(out)) exact++;

@@ -4,7 +4,7 @@
 #   pairs/    mode manifests and the compiled pair files       (build_modes.py)
 #   pyodide/  Pyodide core, self-hosted (pinned in package.json)
 #   ort/      onnxruntime-web, plain wasm build (pinned in package.json)
-#   tagger/en/ the English PoS taggers and parser for the eng->glb neural steps
+#   tagger/en/ the English PoS taggers and parser for the eng->qgb neural steps
 #             (tagger/export_stanza_pos.py, tagger/export_stanza_depparse.py;
 #             TAGGER_EXPORT / PARSER_EXPORT, default on Warehouse2)
 #   coref/en/ the LitBank mode's coreference model, only if exported

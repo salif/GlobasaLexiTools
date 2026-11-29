@@ -40,7 +40,7 @@ function add(id, text, budget) {
 }
 
 for (const set of ["udhr", "pnc", "telltale", "thirty"]) {
-  const lines = readFileSync(path.join(repo, `parallel_gold_cache/eng/eng-glb-${set}-dev.tsv`), "utf8").split("\n");
+  const lines = readFileSync(path.join(repo, `parallel_gold_cache/eng/eng-qgb-${set}-dev.tsv`), "utf8").split("\n");
   lines.forEach((line, n) => {
     if (!line || line.startsWith("#")) return;
     const [src, gold] = line.split("\t");

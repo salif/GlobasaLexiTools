@@ -309,7 +309,7 @@ h1 {
   border-color: var(--color-search-btn);
 }
 
-/* article selector (glb->eng) */
+/* article selector (qgb->eng) */
 .article-selector {
   display: inline-block;
   font-size: 0.7rem;
@@ -441,8 +441,8 @@ h1 {
   <div class="pair-bar">
     <label for="pair-select">Pair</label>
     <select id="pair-select" onchange="setDirection(this.value)">
-      <option value="eng-glb">English &rarr; Globasa</option>
-      <option value="glb-eng">Globasa &rarr; English</option>
+      <option value="eng-qgb">English &rarr; Globasa</option>
+      <option value="qgb-eng">Globasa &rarr; English</option>
     </select>
   </div>
   <p class="pair-note" id="pair-note" hidden></p>
@@ -475,7 +475,7 @@ h1 {
 /* ============================================================
    State
    ============================================================ */
-let direction = 'eng-glb';
+let direction = 'eng-qgb';
 let overrides = {};
 let articles = {};
 let tenses = {};
@@ -521,7 +521,7 @@ function loadPairs() {
       });
       let saved = null;
       try { saved = localStorage.getItem('translationAidePair'); } catch (e) {}
-      const start = (saved && pairs[saved] && pairs[saved].available) ? saved : 'eng-glb';
+      const start = (saved && pairs[saved] && pairs[saved].available) ? saved : 'eng-qgb';
       sel.value = start;
       setDirection(start);
     })
@@ -700,7 +700,7 @@ function renderOutput(data) {
     }
   }
 
-  // Present-tense markers (eng->glb): output word index -> the biltrans index
+  // Present-tense markers (eng->qgb): output word index -> the biltrans index
   // whose nun it toggles. The chip hangs on the next verb in the output, which
   // for periphrastic tenses ("does not eat") is not the token carrying <pres>.
   const tenseToggleOutputIdxs = new Map();
@@ -740,7 +740,7 @@ function renderOutput(data) {
 
     // Markers Globasa leaves off by default. Both sit before the word they
     // attach to, and both compose with whatever the word itself renders as.
-    if (dir === 'eng-glb') {
+    if (dir === 'eng-qgb') {
       if (ix && ix.is_noun && unToggleOutputIdxs.has(i)) {
         const artIdx = findSuppressedArticleIdx(interactions, ix.biltrans_idx);
         if (artIdx != null) {
@@ -764,8 +764,8 @@ function renderOutput(data) {
       body.addEventListener('click', makePolysemyHandler(ix));
       span.appendChild(body);
     }
-    // C. glb->eng: article insertion on bare nouns
-    else if (dir === 'glb-eng' && ix && ix.is_noun) {
+    // C. qgb->eng: article insertion on bare nouns
+    else if (dir === 'qgb-eng' && ix && ix.is_noun) {
       const currentArticle = articles[ix.biltrans_idx] || '';
       const artSpan = document.createElement('span');
       artSpan.classList.add('article-selector');
@@ -852,7 +852,7 @@ function makePolysemyHandler(ix) {
 }
 
 /* ============================================================
-   Marker chips (eng->glb): un before a noun, nun before a verb
+   Marker chips (eng->qgb): un before a noun, nun before a verb
    ============================================================ */
 function makeMarkerChip(label, store, idx) {
   const chip = document.createElement('span');
@@ -871,7 +871,7 @@ function makeMarkerChip(label, store, idx) {
 }
 
 /* ============================================================
-   Article dropdown handler (glb->eng)
+   Article dropdown handler (qgb->eng)
    ============================================================ */
 function makeArticleHandler(idx) {
   return function(e) {

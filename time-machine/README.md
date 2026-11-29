@@ -128,25 +128,25 @@ Seeded on 2026-11-19 with 528 senses (245 period, 228 rare, 55 technical). The 9
 
 ## Apertium preferences: `AP_SETVAR=victorian`
 
-The English→Globasa pair (`GlobasaTranslation/apertium-glb-eng`) can now translate period traps in their Victorian sense. It uses Apertium's preferences mechanism (apertium ≥ 3.9, as in apertium-nno-nob). The bilingual dictionary holds both translations, and a constraint grammar run right after `lt-proc -b` (`eng-glb.biprefs.rlx`) keeps the modern one unless the stream variable is set.
+The English→Globasa pair (`GlobasaTranslation/apertium-qgb-eng`) can now translate period traps in their Victorian sense. It uses Apertium's preferences mechanism (apertium ≥ 3.9, as in apertium-nno-nob). The bilingual dictionary holds both translations, and a constraint grammar run right after `lt-proc -b` (`eng-qgb.biprefs.rlx`) keeps the modern one unless the stream variable is set.
 
 ```bash
-cd GlobasaTranslation/apertium-glb-eng
-echo "He will be here presently." | apertium -d . eng-glb                               # … nunli
-echo "He will be here presently." | AP_SETVAR=victorian apertium -d . eng-glb           # … nerxali
-echo "It was a queer thing."      | AP_SETVAR=victorian=presently apertium -d . eng-glb # only presently switches
-echo "It was a queer thing."      | AP_SETVAR=victorian=-queer apertium -d . eng-glb    # all but queer
-echo "It was a queer thing."      | AP_SETVAR=eng_variety=Victorian apertium -d . eng-glb  # = victorian
+cd GlobasaTranslation/apertium-qgb-eng
+echo "He will be here presently." | apertium -d . eng-qgb                               # … nunli
+echo "He will be here presently." | AP_SETVAR=victorian apertium -d . eng-qgb           # … nerxali
+echo "It was a queer thing."      | AP_SETVAR=victorian=presently apertium -d . eng-qgb # only presently switches
+echo "It was a queer thing."      | AP_SETVAR=victorian=-queer apertium -d . eng-qgb    # all but queer
+echo "It was a queer thing."      | AP_SETVAR=eng_variety=Victorian apertium -d . eng-qgb  # = victorian
 ```
 
 - **What is exported:** `termbase_to_apertium.py` exports the word list's `apertium=pref` and `apertium=add` rows, using the list's own tags and never reading the dictionary. It writes:
   - the dictionary entries (`r="RL"`, English→Globasa only) in a BEGIN/END block above the `build_bidix` marker;
   - the CG file;
-  - `eng-glb.preferences.xml`, installed as `prefs/eng-glb.xml`.
+  - `eng-qgb.preferences.xml`, installed as `prefs/eng-qgb.xml`.
 - **Approval rule:** the period sense must be the normal Victorian reading of the word. A lemma-level switch must not carry a sense that only fits one passage, such as *carriage* → posture or *company* → crowd. An ungated addition must not mistranslate modern text. That excludes *ever* → always and *scarce* → hardly, for example. *fancy* needs a modern rival entry first.
 - **First export:** 7 preferences (*presently, queer, curious, awfully, frightfully, apartment, purpose* as a verb) and 12 new English→Globasa entries for words that had none (*smite, behold, bough, feign, meddle*, …).
 - **Victorian as a variety of English:** for English→Globasa input, `eng_variety` offers `GB`, `US` and `Victorian`. `Victorian` is the same as `AP_SETVAR=victorian`, and the translation aide shows it in its English-variety menu. The separate `victorian` preference stays declared for per-word selection from the command line. Globasa→English output offers only GB and US.
-- **Shared with the English-variety preference:** Victorian English is British English. The British-sense rules for English input (*fall* ≠ autumn, *gas* ≠ petrol) are generated once, by `eng_variety_to_apertium.py` (repo root), from `eng_variety_patch.tsv`. They fire for `AP_SETVAR=eng_variety=GB`, for `eng_variety=Victorian`, **and** for any `victorian` setting. Each generator writes its own fragment: `apertium-glb-eng.eng-glb.victorian.rlx` and `….variety.rlx`, plus `eng-glb.victorian.preferences.xml` and `….variety.preferences.xml`. The pair's Makefile concatenates them into `eng-glb.biprefs.rlx.bin` and `prefs/eng-glb.xml`, which declares both `victorian` and `eng_variety`.
+- **Shared with the English-variety preference:** Victorian English is British English. The British-sense rules for English input (*fall* ≠ autumn, *gas* ≠ petrol) are generated once, by `eng_variety_to_apertium.py` (repo root), from `eng_variety_patch.tsv`. They fire for `AP_SETVAR=eng_variety=GB`, for `eng_variety=Victorian`, **and** for any `victorian` setting. Each generator writes its own fragment: `apertium-qgb-eng.eng-qgb.victorian.rlx` and `….variety.rlx`, plus `eng-qgb.victorian.preferences.xml` and `….variety.preferences.xml`. The pair's Makefile concatenates them into `eng-qgb.biprefs.rlx.bin` and `prefs/eng-qgb.xml`, which declares both `victorian` and `eng_variety`.
 - **What doesn't fit:** multiword expressions, period grammar and words missing from the English analyser are outside preferences. In current Apertium only constraint grammar reads stream variables. Those go to the multiword module, to rtx rules that only fire on archaic patterns, and to apertium-eng respectively.
 - **Regression check:** with `AP_SETVAR` unset, all-dev output is identical (0 of 1,117 lines changed). all-test changed only on *dad*, so an lrx default was added for it. chrF is 57.6 on dev and 57.8 on test.
 - **Caveat:** 1,321 ambiguous English lemma+POS pairs in the pair have no lexical-selection rule, so their default is transducer order and can flip whenever any entry is added.
@@ -171,5 +171,5 @@ python3 time-machine/period_dicts.py            # Rhodes/O'Connor/Velázquez →
 python3 time-machine/victorian_wordlist.py sync # new glossary senses → word list (pending)
 python3 time-machine/victorian_wordlist.py check
 python3 time-machine/build_termbase.py          # word list → victorian_glb.{tsv,json,html}
-python3 time-machine/termbase_to_apertium.py   # word list → apertium-glb-eng (then: make in the pair)
+python3 time-machine/termbase_to_apertium.py   # word list → apertium-qgb-eng (then: make in the pair)
 ```

@@ -1,8 +1,8 @@
 // Parity: every mode in web/dist/pairs/index.json, run in wasm + Pyodide and natively
 // (the apertium command: apertium -d <pair> <mode>), on the same text: the output must
 // be identical.
-// The native run gets the same switches the browser sets (GLB_NEURAL=0, ENG_GLB_NEURAL=0,
-// FRA_GLB_NEURAL=0), so the comparison is of the rule-based pipelines.
+// The native run gets the same switches the browser sets (QGB_NEURAL=0, ENG_QGB_NEURAL=0,
+// FRA_QGB_NEURAL=0), so the comparison is of the rule-based pipelines.
 //
 //   node web/test/parity.mjs [mode ...]
 //   PARITY_N=40          lines per mode (from parallel_gold_cache/<lang>/*.tsv)
@@ -27,12 +27,12 @@ const web = path.join(here, "..");
 const repo = path.join(web, "..");
 const dist = path.join(web, "dist");
 const N = Number(process.env.PARITY_N || 40);
-const tmp = mkdtempSync(path.join(tmpdir(), "glb-parity-"));
+const tmp = mkdtempSync(path.join(tmpdir(), "qgb-parity-"));
 const SETVAR = process.env.PARITY_SETVAR || "";
 const NATIVE_KB = Math.round(Number(process.env.PARITY_NATIVE_GB || 4) * 1024 * 1024);
 // every native pipeline runs under ulimit -v, so a blow-up (rtx-proc) fails, never swaps
 const capped = (cmd) => `ulimit -v ${NATIVE_KB}; ${cmd}`;
-const NEURAL_OFF = { GLB_NEURAL: "0", ENG_GLB_NEURAL: "0", FRA_GLB_NEURAL: "0" };
+const NEURAL_OFF = { QGB_NEURAL: "0", ENG_QGB_NEURAL: "0", FRA_QGB_NEURAL: "0" };
 
 const index = JSON.parse(readFileSync(path.join(dist, "pairs", "index.json"), "utf8"));
 const only = process.argv.slice(2);
@@ -40,12 +40,12 @@ const modes = index.modes.filter((m) => !only.length || only.includes(m.mode));
 
 function sample(m) {
   if (process.env.PARITY_TEXT) return process.env.PARITY_TEXT.split("\n");
-  const lang = m.src === "glb" ? m.tgt : m.src;
+  const lang = m.src === "qgb" ? m.tgt : m.src;
   const dir = path.join(repo, "parallel_gold_cache", lang);
   const lines = [];
   if (existsSync(dir)) {
     for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsv")).sort()) {
-      const col = f.startsWith(`${lang}-glb`) ? (m.src === "glb" ? 1 : 0) : (m.src === "glb" ? 0 : 1);
+      const col = f.startsWith(`${lang}-qgb`) ? (m.src === "qgb" ? 1 : 0) : (m.src === "qgb" ? 0 : 1);
       for (const line of readFileSync(path.join(dir, f), "utf8").split("\n")) {
         if (!line || line.startsWith("#")) continue;
         const cell = (line.split("\t")[col] || "").trim();
@@ -60,7 +60,7 @@ function sample(m) {
 
 function nativeRun(m, text) {
   // the apertium command itself (plain text: destxt, wblank-mode pipeline, retxt)
-  const pairDir = path.join(repo, "GlobasaTranslation", `apertium-${m.src === "glb" ? `glb-${m.tgt}` : `glb-${m.src}`}`);
+  const pairDir = path.join(repo, "GlobasaTranslation", `apertium-${m.src === "qgb" ? `qgb-${m.tgt}` : `qgb-${m.src}`}`);
   // input as a file: started from Node, the wrapper's stdin path is not readable and
   // apertium-destxt only prints its usage
   const inFile = path.join(tmp, "in.txt");

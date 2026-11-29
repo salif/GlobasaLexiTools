@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pronoun gender by interpretation, for apertium-hbo-glb.
+"""Pronoun gender by interpretation, for apertium-hbo-qgb.
 
     python3 pronouns.py tag curated/pronouns.tsv < STREAM > STREAM   (pipeline, before prep_stream.py)
     python3 pronouns.py suggest [STREAM]                              (for the translator)
@@ -75,15 +75,15 @@ def tag_unit(m, table):
     ids = ID.findall(analysis)
     if not ids or ids[0] not in table:
         return m.group(0)
-    word_id, glb = ids[0], table[ids[0]]
-    gtag, person, number = PRONOUNS[glb]
+    word_id, qgb = ids[0], table[ids[0]]
+    gtag, person, number = PRONOUNS[qgb]
     readings = analysis.split("/")
     out = []
     for reading in readings:
         parts = parts_of(reading)
         target = next((i for i, p in enumerate(parts) if "<prn>" in p), None)
         if target is None and person is None:
-            print(f"pronouns: {word_id} {surface}: {glb} needs a pronoun suffix", file=sys.stderr)
+            print(f"pronouns: {word_id} {surface}: {qgb} needs a pronoun suffix", file=sys.stderr)
         elif target is None:
             target = next((i for i, p in enumerate(parts) if "<v>" in p), None)
         if target is not None:
@@ -91,7 +91,7 @@ def tag_unit(m, table):
             tags = re.findall(r"<([^>]+)>", p)
             if (person and person in tags and number not in tags and "<prn>" in p
                     and not (number == "pl" and "du" in tags)):
-                print(f"pronouns: {word_id} {surface}: {glb} is {number}, the Hebrew is not",
+                print(f"pronouns: {word_id} {surface}: {qgb} is {number}, the Hebrew is not",
                       file=sys.stderr)
             parts[target] = ID.sub(lambda i: f"<{gtag}>" + i.group(0), p, count=1) \
                 if ID.search(p) else p + f"<{gtag}>"

@@ -35,11 +35,15 @@ def git(path, *args):
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
-def repo_entry(path, url, problems):
+# the parts of GlobasaLexiTools the bundle is built from (other uncommitted files do not matter)
+OWN_PATHS = ["web", "apertium_common.py", "clause_rules_to_apertium.py", "build_bidix.py"]
+
+
+def repo_entry(path, url, problems, paths=()):
     name = os.path.basename(path)
     head = git(path, "rev-parse", "HEAD")
     branch = git(path, "branch", "--show-current")
-    dirty = bool(git(path, "status", "--porcelain", "--untracked-files=no"))
+    dirty = bool(git(path, "status", "--porcelain", "--untracked-files=no", "--", *paths))
     if dirty:
         problems.append(f"{name}: uncommitted changes")
     remote = subprocess.run(["git", "ls-remote", url, f"refs/heads/{branch}"], capture_output=True, text=True,
@@ -62,7 +66,7 @@ def main():
     problems = []
     sources = {"built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "licence": "GPL-3.0-or-later (see LICENSE); the components below keep their own licences"}
-    sources["GlobasaLexiTools"] = repo_entry(ROOT, "https://github.com/Palaeos/GlobasaLexiTools.git", problems)
+    sources["GlobasaLexiTools"] = repo_entry(ROOT, "https://github.com/Palaeos/GlobasaLexiTools.git", problems, OWN_PATHS)
     sources["pairs"] = {}
     for p in PAIRS:
         d = os.path.join(PAIRS_DIR, p)

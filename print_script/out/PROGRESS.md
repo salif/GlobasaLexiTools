@@ -69,3 +69,22 @@ Plan: `~/.claude/plans/mossy-dreaming-bentley.md`. One entry per milestone, newe
 - **The square block reads like an abugida,** with small vowel marks top right; its texture is airier and less even.
 - **For your review:** compare the samples on `review.html`. The layout search favours linear on area and the square block on final cost once the coupling between first-consonant and reduced forms is included.
 - **Note:** `out/` and the cache now hold finalist 0 (it ran last). A plain `make -C print_script` (no layout) rebuilds the hand-made layout's tables first (~1.5 min).
+
+## M6 Pixel-first glyphs (binary done; SDF running)
+`pixel_glyphs.py` → `out/pixel_glyphs.json`, `out/pixel_key.png`. Layout: the Hangul-like square block from the DP, at 16 px per em. Zones: first consonant 7×11 px, mark 7×3, vowel and final 7×7.
+- **Constraints (all hard):**
+  - 1-px strokes, one connected shape, at most 2 strokes, open counters;
+  - easy to write: at most 4 corners, no near-retrace sharper than 20° (sharp *A*-like apexes allowed, your request);
+  - first consonants fill their zone; no 180° twins; strict pairs kept apart.
+  - Geometry from **digital straight segments**, and complexity measured on the rendered traced form, so staircases count as no detail (your question on assessing shapes cleanly on a grid).
+- **Results** (same observer and cost; all glyphs valid, no constraint broken):
+
+| Slot | Pixel font | Traced print form | Current stroke alphabet |
+|---|---|---|---|
+| first consonant | **5.28** | 6.87 | 8.85 |
+| r/l/y/w mark | **1.23** | 1.27 | 1.45 |
+| vowel | **2.07** | 2.78 | 2.72 |
+| final | **1.89** | 2.05 | 2.34 |
+
+- **The pixel font looks like a genuine sprite script.** The marks became the simplest shapes (a tick, two corners, a small box), as low choice predicts. The traced print forms are angular, because the straight-segment tracing has no curves yet. A few first consonants still look scribbly.
+- **Bug found and fixed:** invalid rasterised starts were "repaired" by random pixel flips, which leaves noise; such starts are now seeded from other valid pool shapes (`.wolf/buglog.json`).

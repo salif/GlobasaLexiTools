@@ -1,54 +1,230 @@
 [
  {
-  "name": "sampled spirit 3",
-  "total": 5.220000000000001,
+  "name": "Hangul-like: jamo strokes, circle",
+  "total": 124.304,
   "score": {
-   "misses": 0,
-   "simplicity": 3.32,
+   "misses": 12,
+   "simplicity": 2.77,
+   "coherence_bits": 31.7,
+   "width": 9
+  },
+  "spirit": "circle+diagonal+horizontal+vertical | frame 3x3 | no crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
+ },
+ {
+  "name": "sampled spirit 22",
+  "total": 124.47000000000001,
+  "score": {
+   "misses": 12,
+   "simplicity": 3.17,
+   "coherence_bits": 20.0,
+   "width": 9
+  },
+  "spirit": "circle+diagonal+horizontal+sweep | frame 3x4 | no crossings | mixing | curve 0.8 second 1.2 | cell 9x12, marks 5 px"
+ },
+ {
+  "name": "sampled spirit 15",
+  "total": 144.274,
+  "score": {
+   "misses": 14,
+   "simplicity": 2.74,
+   "coherence_bits": 31.7,
+   "width": 9
+  },
+  "spirit": "bowl+circle+hook+sweep | headline | frame 3x4 | no crossings | no mixing | curve 0.0 second 0.3 | cell 9x12, marks 4 px"
+ },
+ {
+  "name": "sampled spirit 13",
+  "total": 144.61,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.11,
+   "coherence_bits": 40.0,
+   "width": 7
+  },
+  "spirit": "bowl+circle+diagonal+horizontal+vertical | frame 3x4 | no crossings | mixing | curve 0.3 second 0.6 | cell 7x12, marks 4 px"
+ },
+ {
+  "name": "sampled spirit 20",
+  "total": 144.694,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.16,
+   "coherence_bits": 31.7,
+   "width": 9
+  },
+  "spirit": "hook+horizontal+sweep+vertical | headline | frame 3x3 | crossings | no mixing | curve 0.8 second 0.6 | cell 9x12, marks 4 px"
+ },
+ {
+  "name": "sampled spirit 17",
+  "total": 144.76,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.26,
+   "coherence_bits": 40.0,
+   "width": 7
+  },
+  "spirit": "bowl+diagonal+hook+sweep | frame 3x3 | no crossings | mixing | curve 0.8 second 0.3 | cell 7x12, marks 6 px"
+ },
+ {
+  "name": "sampled spirit 2",
+  "total": 144.76000000000002,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.06,
+   "coherence_bits": 40.0,
+   "width": 9
+  },
+  "spirit": "bowl+circle+horizontal+sweep+vertical | frame 3x3 | no crossings | mixing | curve 0.0 second 0.6 | cell 9x12, marks 4 px"
+ },
+ {
+  "name": "Kana-like: Yong strokes, sweeps, hooks",
+  "total": 144.784,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.25,
+   "coherence_bits": 31.7,
+   "width": 9
+  },
+  "spirit": "hook+horizontal+sweep+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
+ },
+ {
+  "name": "sampled spirit 8",
+  "total": 144.83,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.33,
+   "coherence_bits": 40.0,
+   "width": 7
+  },
+  "spirit": "bowl+diagonal+horizontal+sweep | frame 3x3 | no crossings | mixing | curve 0.8 second 0.6 | cell 7x12, marks 5 px"
+ },
+ {
+  "name": "Brahmic-like: headline, stems, bowls, loops",
+  "total": 144.84,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.14,
+   "coherence_bits": 40.0,
+   "width": 9
+  },
+  "spirit": "bowl+circle+horizontal+vertical | headline | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
+ },
+ {
+  "name": "Latin-like: stems, bowls, arches",
+  "total": 144.914,
+  "score": {
+   "misses": 14,
+   "simplicity": 3.38,
+   "coherence_bits": 31.7,
+   "width": 9
+  },
+  "spirit": "bowl+horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
+ },
+ {
+  "name": "sampled spirit 11",
+  "total": 145.86399999999998,
+  "score": {
+   "misses": 14,
+   "simplicity": 4.13,
+   "coherence_bits": 31.7,
+   "width": 11
+  },
+  "spirit": "bowl+horizontal+vertical | frame 3x4 | no crossings | no mixing | curve 0.8 second 1.2 | cell 11x12, marks 5 px"
+ },
+ {
+  "name": "sampled spirit 14",
+  "total": 146.27,
+  "score": {
+   "misses": 14,
+   "simplicity": 4.77,
+   "coherence_bits": 20.0,
+   "width": 11
+  },
+  "spirit": "bowl+hook+sweep+vertical | frame 3x4 | no crossings | no mixing | curve 0.8 second 1.2 | cell 11x12, marks 6 px"
+ },
+ {
+  "name": "sampled spirit 6",
+  "total": 154.17,
+  "score": {
+   "misses": 15,
+   "simplicity": 2.67,
+   "coherence_bits": 20.0,
+   "width": 11
+  },
+  "spirit": "horizontal+sweep | frame 3x3 | no crossings | no mixing | curve 0.3 second 0.3 | cell 11x12, marks 6 px"
+ },
+ {
+  "name": "sampled spirit 23",
+  "total": 155.134,
+  "score": {
+   "misses": 15,
+   "simplicity": 3.6,
+   "coherence_bits": 31.7,
+   "width": 9
+  },
+  "spirit": "bowl+sweep+vertical | headline | frame 2x3 | crossings | mixing | curve 0.8 second 0.6 | cell 9x12, marks 4 px"
+ },
+ {
+  "name": "Runic: stems and diagonals",
+  "total": 163.97,
+  "score": {
+   "misses": 16,
+   "simplicity": 2.67,
+   "coherence_bits": 20.0,
+   "width": 9
+  },
+  "spirit": "diagonal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
+ },
+ {
+  "name": "sampled spirit 3",
+  "total": 175.46,
+  "score": {
+   "misses": 17,
+   "simplicity": 3.56,
    "coherence_bits": 40.0,
    "width": 11
   },
   "spirit": "bowl+hook+horizontal+sweep+vertical | headline | frame 2x3 | no crossings | mixing | curve 0.0 second 1.2 | cell 11x12, marks 6 px"
  },
  {
-  "name": "sampled spirit 14",
-  "total": 6.57,
+  "name": "sampled spirit 24",
+  "total": 203.75,
   "score": {
-   "misses": 0,
-   "simplicity": 4.67,
-   "coherence_bits": 40.0,
-   "width": 11
-  },
-  "spirit": "bowl+hook+sweep+vertical | frame 3x4 | no crossings | no mixing | curve 0.8 second 1.2 | cell 11x12, marks 6 px"
- },
- {
-  "name": "sampled spirit 17",
-  "total": 13.549999999999999,
-  "score": {
-   "misses": 1,
-   "simplicity": 2.45,
+   "misses": 20,
+   "simplicity": 2.65,
    "coherence_bits": 20.0,
    "width": 7
   },
-  "spirit": "bowl+diagonal+hook+sweep | frame 3x3 | no crossings | mixing | curve 0.8 second 0.3 | cell 7x12, marks 6 px"
+  "spirit": "circle+sweep | frame 3x4 | no crossings | mixing | curve 0.0 second 0.6 | cell 7x12, marks 5 px"
  },
  {
   "name": "sampled spirit 21",
-  "total": 13.66,
+  "total": 204.45,
   "score": {
-   "misses": 1,
-   "simplicity": 2.56,
-   "coherence_bits": 20.0,
+   "misses": 20,
+   "simplicity": 2.95,
+   "coherence_bits": 40.0,
    "width": 7
   },
   "spirit": "bowl+circle+diagonal+hook | headline | frame 3x4 | no crossings | no mixing | curve 0.0 second 1.2 | cell 7x12, marks 6 px"
  },
  {
-  "name": "sampled spirit 19",
-  "total": 16.194,
+  "name": "sampled spirit 1",
+  "total": 225.69,
   "score": {
-   "misses": 1,
-   "simplicity": 4.66,
+   "misses": 22,
+   "simplicity": 4.59,
+   "coherence_bits": 20.0,
+   "width": 7
+  },
+  "spirit": "bowl+circle+sweep | frame 2x3 | crossings | no mixing | curve 0.8 second 0.6 | cell 7x12, marks 6 px"
+ },
+ {
+  "name": "sampled spirit 19",
+  "total": 246.274,
+  "score": {
+   "misses": 24,
+   "simplicity": 4.74,
    "coherence_bits": 31.7,
    "width": 9
   },
@@ -56,197 +232,32 @@
  },
  {
   "name": "sampled spirit 16",
-  "total": 23.479999999999997,
+  "total": 273.65999999999997,
   "score": {
-   "misses": 2,
-   "simplicity": 2.38,
+   "misses": 27,
+   "simplicity": 2.56,
    "coherence_bits": 20.0,
    "width": 7
   },
   "spirit": "diagonal+horizontal | frame 3x3 | crossings | mixing | curve 0.3 second 0.3 | cell 7x12, marks 6 px"
  },
  {
-  "name": "Hangul-like: jamo strokes, circle",
-  "total": 23.974,
+  "name": "Square: cardinal lines only",
+  "total": 284.35999999999996,
   "score": {
-   "misses": 2,
-   "simplicity": 2.44,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "circle+diagonal+horizontal+vertical | frame 3x3 | no crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
- },
- {
-  "name": "Brahmic-like: headline, stems, bowls, loops",
-  "total": 24.084,
-  "score": {
-   "misses": 2,
-   "simplicity": 2.55,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "bowl+circle+horizontal+vertical | headline | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
- },
- {
-  "name": "sampled spirit 22",
-  "total": 24.199999999999996,
-  "score": {
-   "misses": 2,
-   "simplicity": 2.9,
+   "misses": 28,
+   "simplicity": 3.06,
    "coherence_bits": 20.0,
    "width": 9
   },
-  "spirit": "circle+diagonal+horizontal+sweep | frame 3x4 | no crossings | mixing | curve 0.8 second 1.2 | cell 9x12, marks 5 px"
- },
- {
-  "name": "Latin-like: stems, bowls, arches",
-  "total": 24.454,
-  "score": {
-   "misses": 2,
-   "simplicity": 2.92,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "bowl+horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
- },
- {
-  "name": "Kana-like: Yong strokes, sweeps, hooks",
-  "total": 24.503999999999998,
-  "score": {
-   "misses": 2,
-   "simplicity": 2.97,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "hook+horizontal+sweep+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
- },
- {
-  "name": "sampled spirit 6",
-  "total": 24.58,
-  "score": {
-   "misses": 2,
-   "simplicity": 3.08,
-   "coherence_bits": 20.0,
-   "width": 11
-  },
-  "spirit": "horizontal+sweep | frame 3x3 | no crossings | no mixing | curve 0.3 second 0.3 | cell 11x12, marks 6 px"
- },
- {
-  "name": "sampled spirit 11",
-  "total": 25.194000000000003,
-  "score": {
-   "misses": 2,
-   "simplicity": 3.46,
-   "coherence_bits": 31.7,
-   "width": 11
-  },
-  "spirit": "bowl+horizontal+vertical | frame 3x4 | no crossings | no mixing | curve 0.8 second 1.2 | cell 11x12, marks 5 px"
- },
- {
-  "name": "Runic: stems and diagonals",
-  "total": 33.68,
-  "score": {
-   "misses": 3,
-   "simplicity": 2.38,
-   "coherence_bits": 20.0,
-   "width": 9
-  },
-  "spirit": "diagonal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
- },
- {
-  "name": "sampled spirit 13",
-  "total": 33.714000000000006,
-  "score": {
-   "misses": 3,
-   "simplicity": 2.38,
-   "coherence_bits": 31.7,
-   "width": 7
-  },
-  "spirit": "bowl+circle+diagonal+horizontal+vertical | frame 3x4 | no crossings | mixing | curve 0.3 second 0.6 | cell 7x12, marks 4 px"
- },
- {
-  "name": "sampled spirit 20",
-  "total": 34.124,
-  "score": {
-   "misses": 3,
-   "simplicity": 2.59,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "hook+horizontal+sweep+vertical | headline | frame 3x3 | crossings | no mixing | curve 0.8 second 0.6 | cell 9x12, marks 4 px"
- },
- {
-  "name": "sampled spirit 2",
-  "total": 34.403999999999996,
-  "score": {
-   "misses": 3,
-   "simplicity": 2.87,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "bowl+circle+horizontal+sweep+vertical | frame 3x3 | no crossings | mixing | curve 0.0 second 0.6 | cell 9x12, marks 4 px"
- },
- {
-  "name": "sampled spirit 1",
-  "total": 36.384,
-  "score": {
-   "misses": 3,
-   "simplicity": 5.05,
-   "coherence_bits": 31.7,
-   "width": 7
-  },
-  "spirit": "bowl+circle+sweep | frame 2x3 | crossings | no mixing | curve 0.8 second 0.6 | cell 7x12, marks 6 px"
- },
- {
-  "name": "sampled spirit 8",
-  "total": 43.77,
-  "score": {
-   "misses": 4,
-   "simplicity": 2.67,
-   "coherence_bits": 20.0,
-   "width": 7
-  },
-  "spirit": "bowl+diagonal+horizontal+sweep | frame 3x3 | no crossings | mixing | curve 0.8 second 0.6 | cell 7x12, marks 5 px"
- },
- {
-  "name": "sampled spirit 24",
-  "total": 44.11,
-  "score": {
-   "misses": 4,
-   "simplicity": 3.01,
-   "coherence_bits": 20.0,
-   "width": 7
-  },
-  "spirit": "circle+sweep | frame 3x4 | no crossings | mixing | curve 0.0 second 0.6 | cell 7x12, marks 5 px"
- },
- {
-  "name": "sampled spirit 15",
-  "total": 44.174,
-  "score": {
-   "misses": 4,
-   "simplicity": 2.64,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "bowl+circle+hook+sweep | headline | frame 3x4 | no crossings | no mixing | curve 0.0 second 0.3 | cell 9x12, marks 4 px"
- },
- {
-  "name": "sampled spirit 23",
-  "total": 44.943999999999996,
-  "score": {
-   "misses": 4,
-   "simplicity": 3.41,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "bowl+sweep+vertical | headline | frame 2x3 | crossings | mixing | curve 0.8 second 0.6 | cell 9x12, marks 4 px"
+  "spirit": "horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
  },
  {
   "name": "sampled spirit 12",
-  "total": 45.394000000000005,
+  "total": 285.55400000000003,
   "score": {
-   "misses": 4,
-   "simplicity": 4.06,
+   "misses": 28,
+   "simplicity": 4.22,
    "coherence_bits": 31.7,
    "width": 7
   },
@@ -254,43 +265,21 @@
  },
  {
   "name": "sampled spirit 10",
-  "total": 55.794000000000004,
+  "total": 295.86400000000003,
   "score": {
-   "misses": 5,
-   "simplicity": 4.06,
+   "misses": 29,
+   "simplicity": 4.13,
    "coherence_bits": 31.7,
    "width": 11
   },
   "spirit": "circle+hook+vertical | frame 3x4 | crossings | no mixing | curve 0.0 second 1.2 | cell 11x12, marks 5 px"
  },
  {
-  "name": "Square: cardinal lines only",
-  "total": 74.24000000000001,
-  "score": {
-   "misses": 7,
-   "simplicity": 2.94,
-   "coherence_bits": 20.0,
-   "width": 9
-  },
-  "spirit": "horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px"
- },
- {
-  "name": "sampled spirit 7",
-  "total": 94.724,
-  "score": {
-   "misses": 9,
-   "simplicity": 3.19,
-   "coherence_bits": 31.7,
-   "width": 9
-  },
-  "spirit": "circle+hook+horizontal | headline | frame 3x3 | no crossings | no mixing | curve 0.0 second 1.2 | cell 9x12, marks 5 px"
- },
- {
   "name": "sampled spirit 18",
-  "total": 104.00000000000001,
+  "total": 344.03,
   "score": {
-   "misses": 10,
-   "simplicity": 2.9,
+   "misses": 34,
+   "simplicity": 2.93,
    "coherence_bits": 20.0,
    "width": 7
   },
@@ -298,35 +287,46 @@
  },
  {
   "name": "sampled spirit 9",
-  "total": 114.79,
+  "total": 354.80999999999995,
   "score": {
-   "misses": 11,
-   "simplicity": 3.49,
+   "misses": 35,
+   "simplicity": 3.51,
    "coherence_bits": 20.0,
    "width": 9
   },
   "spirit": "hook+horizontal | frame 3x3 | no crossings | no mixing | curve 0.0 second 1.2 | cell 9x12, marks 6 px"
  },
  {
-  "name": "sampled spirit 4",
-  "total": 433.48,
+  "name": "sampled spirit 7",
+  "total": 374.724,
   "score": {
-   "misses": 43,
+   "misses": 37,
+   "simplicity": 3.19,
+   "coherence_bits": 31.7,
+   "width": 9
+  },
+  "spirit": "circle+hook+horizontal | headline | frame 3x3 | no crossings | no mixing | curve 0.0 second 1.2 | cell 9x12, marks 5 px"
+ },
+ {
+  "name": "sampled spirit 5",
+  "total": 603.76,
+  "score": {
+   "misses": 60,
+   "simplicity": 2.52,
+   "coherence_bits": 7.0,
+   "width": 11
+  },
+  "spirit": "circle+vertical | headline | frame 2x3 | crossings | no mixing | curve 0.3 second 0.6 | cell 11x12, marks 6 px"
+ },
+ {
+  "name": "sampled spirit 4",
+  "total": 623.4799999999999,
+  "score": {
+   "misses": 62,
    "simplicity": 2.42,
    "coherence_bits": 8.0,
    "width": 9
   },
   "spirit": "hook+horizontal | headline | frame 2x3 | crossings | no mixing | curve 0.0 second 0.3 | cell 9x12, marks 6 px"
- },
- {
-  "name": "sampled spirit 5",
-  "total": 453.84000000000003,
-  "score": {
-   "misses": 45,
-   "simplicity": 2.6,
-   "coherence_bits": 7.0,
-   "width": 11
-  },
-  "spirit": "circle+vertical | headline | frame 2x3 | crossings | no mixing | curve 0.3 second 0.6 | cell 11x12, marks 6 px"
  }
 ]

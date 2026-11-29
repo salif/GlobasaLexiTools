@@ -28,6 +28,13 @@ OUT = os.path.join(HERE, "out")
 stats = json.load(open(os.path.join(OUT, "block_stats.json"), encoding="utf8"))
 sizes = json.load(open(os.path.join(OUT, "script_sizes.json"), encoding="utf8"))
 NOISE, EYE = sizes["noise_sd"], sizes["eye_sigma_px"]
+GLANCE_EM, GLANCE_NOISE = sizes["glance_sigma_em"], sizes["glance_noise_sd"]
+# legibility at small sizes (user: stronger constraints): a letter must ALSO be distinct (a) at SMALL x the
+# design size with a 1 px pen (early system fonts at small point sizes), (b) at a glance (coarse low-pass
+# observer calibrated on Latin, script_sizes.py), and (c) keep its topology at the small size (same parts and
+# counters as at the design size: no counter fills in, no strokes merge)
+SMALL = .75
+DESIGN_PX_PER_EM = 16                 # the 12 px consonant cell is about .75 em at 16 px/em
 EPS_PAIR = .0025
 CW, CH = 9, 12                 # consonant cell in screen pixels (about 16 px/em)
 MW, MH = 9, 5                  # vowel / medial mark cell
@@ -207,15 +214,109 @@ def raster(lines, w, h, pen=PEN):
     return (a > .5).astype(np.float32)
 
 
-def blurred(img):
-    return scipy.ndimage.gaussian_filter(np.pad(img, 3), EYE)
+def blurred(img, sigma=None):
+    sigma = sigma or EYE
+    return scipy.ndimage.gaussian_filter(np.pad(img, int(3 * sigma) + 1), sigma)
 
 
-def confusion(a, b):
-    """Pixel-reader confusion of two glyphs, upright and with either turned 180 degrees."""
-    A, Bb = blurred(a), blurred(b)
-    d = [np.linalg.norm(A - Bb), np.linalg.norm(A[::-1, ::-1] - Bb), np.linalg.norm(A - Bb[::-1, ::-1])]
-    return sum(scipy.stats.norm.cdf(-x / (2 * NOISE)) for x in d)
+SHIFT = 1                        # position tolerance in pixels (human letter recognition is position-tolerant)
+
+
+def shift_dist(A, Bb, shift=SHIFT):
+    """Smallest Euclidean distance over small shifts of B (arrays padded, so rolling is safe)."""
+    return min(np.linalg.norm(A - np.roll(np.roll(Bb, dy, 0), dx, 1))
+               for dy in range(-shift, shift + 1) for dx in range(-shift, shift + 1))
+
+
+def confusion(a, b, sigma=None, noise=None, rotated=True):
+    """Reader confusion of two glyphs (position-tolerant), upright and, for boustrophedon, with either turned
+    180 degrees."""
+    noise = noise or NOISE
+    A, Bb = blurred(a, sigma), blurred(b, sigma)
+    d = [shift_dist(A, Bb)]
+    if rotated:
+        d += [shift_dist(A[::-1, ::-1], Bb), shift_dist(A, Bb[::-1, ::-1])]
+    return sum(scipy.stats.norm.cdf(-x / (2 * noise)) for x in d)
+
+
+def coarse(img):
+    """Half resolution, area-averaged (a coarse look at the letter)."""
+    h, w = img.shape
+    p = np.pad(img, ((0, h % 2), (0, w % 2)))
+    return p.reshape(p.shape[0] // 2, 2, p.shape[1] // 2, 2).mean((1, 3))
+
+
+def topo(img):
+    _, parts = scipy.ndimage.label(img > .5, structure=np.ones((3, 3)))
+    bg, nb = scipy.ndimage.label(img <= .5)
+    edge = set(np.unique(np.concatenate([bg[0], bg[-1], bg[:, 0], bg[:, -1]])))
+    return parts, sum(1 for i in range(1, nb + 1) if i not in edge)
+
+
+GLANCE_SIGMA = math.hypot(EYE, GLANCE_EM * DESIGN_PX_PER_EM)
+
+
+def views(lines, w, h):
+    """The images a letter is judged on: design size (2 px pen), small size (1 px pen), glance."""
+    big = raster(lines, w, h)
+    small = raster(lines, max(3, round(w * SMALL)), max(3, round(h * SMALL)), pen=1)
+    # writable (user): strokes must not merge as if the letter were thicker in a spot: no solid 3 x 3 ink
+    # block with the 2 px pen, no solid 2 x 2 block with the 1 px pen
+    thick = bool(scipy.ndimage.minimum_filter(big, 3, mode="constant").any()
+                 or scipy.ndimage.minimum_filter(small, 2, mode="constant").any())
+    return {"design": big, "small": small, "coarse": coarse(big), "topology_ok": topo(small) == topo(big) and not thick}
+
+
+def distinct(va, vb):
+    """Worst confusion over the three position-tolerant readers: design size, small size, coarse."""
+    return max(confusion(va["design"], vb["design"], noise=NOISE_R["design"]),
+               confusion(va["small"], vb["small"], noise=NOISE_R["small"]),
+               confusion(va["coarse"], vb["coarse"], noise=NOISE_R["coarse"]))
+
+
+def latin_views(px=16):
+    """Latin lowercase (DejaVu Sans) as the same kind of binary pixel letters, in one common cell."""
+    fpath = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    out = {}
+    for name, size, pen_px in (("design", px, None), ("small", round(px * SMALL), None)):
+        f = ImageFont.truetype(fpath, size * SS)
+        asc, desc = f.getmetrics()
+        imgs = []
+        for ch in "abcdefghijklmnopqrstuvwxyz":
+            wd = int(math.ceil(f.getlength(ch) / SS)) + 1
+            im = Image.new("L", (wd * SS, (asc + desc + SS - 1) // SS * SS), 0)
+            ImageDraw.Draw(im).text((0, 0), ch, fill=255, font=f)
+            a = np.asarray(im, dtype=np.float32)
+            a = a.reshape(a.shape[0] // SS, SS, a.shape[1] // SS, SS).mean((1, 3)) / 255
+            imgs.append((a > .5).astype(np.float32))
+        H = max(i.shape[0] for i in imgs)
+        W = max(i.shape[1] for i in imgs)
+        out[name] = [np.pad(i, ((0, H - i.shape[0]), (0, W - i.shape[1]))) for i in imgs]
+    out["coarse"] = [coarse(i) for i in out["design"]]
+    return out
+
+
+def calibrate_reader(imgs):
+    """Noise at which Latin lowercase has 1% mean identification error (union bound, upright only: Latin is
+    not read turned) under this position-tolerant reader."""
+    n = len(imgs)
+    D = np.zeros((n, n))
+    for i in range(n):
+        for j in range(i + 1, n):
+            D[i, j] = D[j, i] = shift_dist(blurred(imgs[i]), blurred(imgs[j]))
+    np.fill_diagonal(D, np.inf)
+    lo, hi = 1e-4, 1e3
+    for _ in range(60):
+        mid = math.sqrt(lo * hi)
+        err = np.mean(np.minimum(1, scipy.stats.norm.cdf(-D / (2 * mid)).sum(1)))
+        lo, hi = (mid, hi) if err < .01 else (lo, mid)
+    return lo
+
+
+_lat = latin_views()
+NOISE_R = {k: calibrate_reader(v) for k, v in _lat.items()}
+print("readers calibrated on Latin lowercase (1% error, position-tolerant):",
+      {k: round(v, 4) for k, v in NOISE_R.items()}, flush=True)
 
 
 CHARACTERISTIC = ("arc", "sweep", "hook", "circle")
@@ -226,39 +327,76 @@ def tier(names):
     return int(any(n.startswith(CHARACTERISTIC) for n in names))
 
 
+SHIFTS = [(dy, dx) for dy in range(-SHIFT, SHIFT + 1) for dx in range(-SHIFT, SHIFT + 1)]
+READERS = ("design", "small", "coarse")
+
+
+def _min_dist(Xf, Ys):
+    """(n,) smallest distance of each row of Xf (n, D) to any row of Ys (m, D): |x|^2 + |y|^2 - 2 x.y."""
+    d2 = (Xf ** 2).sum(1)[:, None] + (Ys ** 2).sum(1)[None] - 2 * Xf @ Ys.T
+    return np.sqrt(np.maximum(d2.min(1), 0))
+
+
+def conf_against(A, Ar, b, br, noise):
+    """(C,) confusion of every candidate (blurred stack A, turned stack Ar) with one glyph (b, turned br),
+    position-tolerant (b shifted by up to SHIFT), upright and with either turned 180 degrees."""
+    Bs = np.stack([np.roll(np.roll(b, dy, 0), dx, 1) for dy, dx in SHIFTS]).reshape(len(SHIFTS), -1)
+    Brs = np.stack([np.roll(np.roll(br, dy, 0), dx, 1) for dy, dx in SHIFTS]).reshape(len(SHIFTS), -1)
+    Af, Arf = A.reshape(len(A), -1), Ar.reshape(len(A), -1)
+    return sum(scipy.stats.norm.cdf(-d / (2 * noise)) for d in (_min_dist(Af, Bs), _min_dist(Arf, Bs), _min_dist(Af, Brs)))
+
+
 def greedy(cands, order, w, h):
     """Letters in order of frequency take the simplest candidate distinct from those already placed.
     The spirit's characteristic strokes are a FALLBACK (user): plain shapes first; a characteristic stroke
     only when no plain shape keeps the letter distinct from the more common letters, preferring a more
-    common one-stroke letter plus one characteristic stroke (the featural pattern of Hangul ㄱ -> ㅋ)."""
-    imgs = [raster(c[0], w, h) for c in cands]
-    blank = np.zeros((h, w), dtype=np.float32)
-    chosen, used = {}, set()
+    common one-stroke letter plus one characteristic stroke (the featural pattern of Hangul ㄱ -> ㅋ).
+    Vectorised: every candidate is blurred once per reader; when a letter is placed, the confusion of ALL
+    candidates with it is computed in one matrix product and kept as a running worst, so each choice is a
+    masked look-up."""
+    vs = [views(c[0], w, h) for c in cands]
+    imgs = [v["design"] for v in vs]
+    C = len(cands)
+    stacks = {}
+    for r in READERS:
+        A = np.stack([blurred(v[r]) for v in vs]).astype(np.float32)
+        stacks[r] = (A, np.ascontiguousarray(A[:, ::-1, ::-1]))
+
+    def conf_with(k=None):
+        out = np.zeros(C)
+        for r in READERS:
+            A, Ar = stacks[r]
+            b, br = (A[k], Ar[k]) if k is not None else (np.zeros_like(A[0]), np.zeros_like(A[0]))
+            out = np.maximum(out, conf_against(A, Ar, b, br, NOISE_R[r]))
+        return out
+    admissible = np.array([im.any() and v["topology_ok"] for im, v in zip(imgs, vs)])
+    admissible &= conf_with(None) <= EPS_PAIR                             # distinct from the blank
+    worst = np.zeros(C)
+    used = np.zeros(C, dtype=bool)
     names_of = [c[2] if isinstance(c[2], list) else [c[2]] for c in cands]
+    T = np.array([tier(n) for n in names_of])
+    cost = np.array([c[1] for c in cands])
+    chosen = {}
     for x in order:
         placed_single = {names_of[k][0] for k in chosen.values() if len(names_of[k]) == 1}
-        by_cost = sorted(range(len(cands)), key=lambda k: (
-            tier(names_of[k]),
-            0 if tier(names_of[k]) and len(names_of[k]) == 2 and placed_single & set(names_of[k]) else 1,
-            cands[k][1]))
-        pick = None
-        for k in by_cost:
-            if k in used or not imgs[k].any():
-                continue
-            if confusion(imgs[k], blank) > EPS_PAIR:
-                continue
-            if all(confusion(imgs[k], imgs[j]) <= EPS_PAIR for j in chosen.values()):
-                pick = k
-                break
-        if pick is None and len(used) == len(cands):                       # grammar exhausted
+        share = np.array([0 if T[k] and len(names_of[k]) == 2 and placed_single & set(names_of[k]) else 1
+                          for k in range(C)])
+        rank = np.lexsort((cost, share, T))
+        ok = admissible & ~used & (worst <= EPS_PAIR)
+        hits = rank[ok[rank]]
+        if len(hits):
+            pick = int(hits[0])
+        elif used.all():                                                  # grammar exhausted
             print(f"    {x}: (fallback: the grammar has fewer shapes than letters; left blank)", flush=True)
             continue
-        if pick is None:                                                   # closest, labelled
-            pick = min((k for k in range(len(cands)) if k not in used),
-                       key=lambda k: max([confusion(imgs[k], imgs[j]) for j in chosen.values()] or [0]))
+        else:                                                             # closest, labelled
+            pool = np.nonzero(~used & admissible)[0]
+            pool = pool if len(pool) else np.nonzero(~used)[0]
+            pick = int(pool[np.argmin(worst[pool])])
             print(f"    {x}: (fallback: no candidate distinct enough; closest)", flush=True)
         chosen[x] = pick
-        used.add(pick)
+        used[pick] = True
+        worst = np.maximum(worst, conf_with(pick))
     return {x: (cands[k], imgs[k]) for x, k in chosen.items()}, [x for x in order if x not in chosen]
 
 
@@ -280,7 +418,47 @@ def ranked(part):
 
 
 consonants = ranked("onset")
-vowels = ranked("vowel")
+# the absence of a vowel after a consonant counts as a vowel (user): a dummy vowel sign (virama), used for
+# the half blocks (clusters outside native phonotactics), ranked by its frequency among the vowel signs
+VIRAMA = "∅"
+_vr = dict(stats["rates_per_block"]["vowel"])
+_vr[VIRAMA] = sum(v for k, v in stats["rates_per_block"]["half"].items())
+vowels = [k for k, _ in sorted(_vr.items(), key=lambda kv: -kv[1])]
+VIRAMA_RATE = _vr[VIRAMA]
+
+# reduced signs (user): codas (and medials) frequent in COMMON words get a reduced sign, by frequency: the
+# most frequent ones covering REDUCED_COVERAGE of coda (medial) uses in the COMMON_N most frequent Doxo words
+# (token-weighted); the rarer ones keep the full forms (coda allomorph; subjoined consonant)
+import collections
+import re as _re
+COMMON_N, REDUCED_COVERAGE = 500, .9
+_tmx = open(os.path.join(B.ROOT, "Doxo_passages.tmx"), encoding="utf8").read()
+_words = collections.Counter(w for seg in _re.findall(r'xml:lang="glb">\s*<seg>(.*?)</seg>', _tmx, _re.S)
+                             for w in B.WORD_RE.findall(_re.sub(r"<[^>]+>", " ", seg).lower()))
+_parses = B.load_parses()
+_coda, _medial = collections.Counter(), collections.Counter()
+for w, n in _words.most_common(COMMON_N):
+    for e in B.word_elements(w, _parses)[0]:
+        if e[0] == "B":
+            if e[4]:
+                _coda[e[4]] += n
+            if e[2]:
+                _medial[e[2]] += n
+
+
+def reduced_set(counts):
+    total, acc, out = sum(counts.values()), 0, []
+    for k, v in counts.most_common():
+        if acc >= REDUCED_COVERAGE * total:
+            break
+        out.append(k)
+        acc += v
+    return out
+
+
+REDUCED_CODAS, REDUCED_MEDIALS = reduced_set(_coda), reduced_set(_medial)
+CODAS = ranked("final")
+print("reduced codas", REDUCED_CODAS, dict(_coda), "| reduced medials", REDUCED_MEDIALS, dict(_medial), flush=True)
 passage = S.passage_text()
 parses = B.load_parses()
 sample_words = passage.split()[:14]
@@ -324,6 +502,31 @@ def describe(g):
             f"{g.get('second_cost', .6)} | cell {g.get('cw', CW)}x{CH}, marks {g.get('mh', MH)} px")
 
 
+CODA_W = 5                      # half-width coda forms and reduced coda signs
+
+
+def coda_allomorphs(cons):
+    """Coda allomorphs of the native codas, derived from each consonant by ONE rule (user: a set of coda
+    allomorphs): squash the whole letter to half width, or keep its first stroke; the rule leaving the codas
+    most distinct (fewest confusable pairs, then simplest) is chosen."""
+    best = None
+    for rule in ("squash", "first stroke"):
+        forms = {}
+        for x in CODAS:
+            if x not in cons:
+                continue
+            lines = cons[x][0][0]
+            if rule == "first stroke":
+                body = [l for l in lines if l[0][1] > 0 or l[-1][1] > 0] or lines   # not the headline
+                lines = body[-1:] if len(body) > 1 else body
+            forms[x] = views(lines, CODA_W, CH)
+        clash = sum(distinct(forms[a], forms[b]) > EPS_PAIR for i, a in enumerate(forms) for b in list(forms)[i + 1:])
+        ink = sum(v["design"].sum() for v in forms.values())
+        if best is None or (clash, ink) < best[0]:
+            best = ((clash, ink), {k: v["design"] for k, v in forms.items()}, rule)
+    return best[1], f"{best[2]} ({best[0][0]} confusable pairs)"
+
+
 def build(g):
     global CW, MH
     CW, MH = g.get("cw", 9), g.get("mh", 5)
@@ -332,7 +535,10 @@ def build(g):
         return None
     cons, miss_c = greedy(cands, consonants, CW, CH)
     vow, miss_v = greedy(marks(g), vowels, CW, MH)
-    rc, rv = stats["rates_per_block"]["onset"], stats["rates_per_block"]["vowel"]
+    g["_coda_forms"], g["_coda_rule"] = coda_allomorphs(cons)
+    g["_red_coda"], _ = greedy(marks(g), REDUCED_CODAS, CODA_W, MH)
+    g["_red_med"], _ = greedy(marks(g), REDUCED_MEDIALS, CW, MH)
+    rc, rv = stats["rates_per_block"]["onset"], _vr
     simp = sum(rc[x] * cons[x][0][1] for x in cons) / sum(rc[x] for x in cons) \
         + sum(rv[x] * vow[x][0][1] for x in vow) / sum(rv[x] for x in vow)
     types = {n.split("(")[0] for x in cons for n in cons[x][0][2]}
@@ -378,7 +584,8 @@ Z = 4                                                                      # mag
 font = ImageFont.load_default(size=14)
 rows = []
 ALWAYS = ("Hangul-like", "Brahmic-like")                    # always shown next to the best sampled spirits
-shown = results[:SHOW - len(ALWAYS)] + [r for r in results if r[1].startswith(ALWAYS)]
+shown = results[:SHOW - len(ALWAYS)]
+shown += [r for r in results if r[1].startswith(ALWAYS) and r not in shown]
 for total, name, g, cons, vow, score in shown:
     rows.append((f"{name}: {describe(g)}  | misses {score['misses']}, simplicity {score['simplicity']}, "
                  f"coherence {score['coherence_bits']} bits", g, cons, vow))
@@ -388,8 +595,16 @@ def glyph_pixels(lines, w, h):
     return raster(lines, w, h)
 
 
+def ink_crop(img):
+    """Columns that carry ink (signs and coda forms take only their own width)."""
+    cols = np.nonzero(img.any(0))[0]
+    return img[:, cols[0]:cols[-1] + 1] if len(cols) else img[:, :1]
+
+
 def sample_line(cons, vow, g=None):
-    """Sample text as a pixel image: vowel above the consonant, medial subjoined, final as a half form."""
+    """Sample text as a pixel image (Brahmic structure): vowel sign above the consonant; a frequent medial as
+    its reduced sign below, a rare one as the subjoined consonant; a frequent coda as its reduced sign beside
+    the consonant, a rare one as its coda allomorph; a cluster consonant with the virama (dummy vowel)."""
     global CW, MH
     if g:
         CW, MH = g.get("cw", 9), g.get("mh", 5)
@@ -402,10 +617,19 @@ def sample_line(cons, vow, g=None):
                 cols.append(np.zeros((H, 1)))
                 continue
             if e[0] == "H":
-                onset, med, vw, fin = e[1], "", "", ""
+                onset, med, vw, fin = e[1], "", VIRAMA, ""
             else:
                 _, onset, med, vw, fin = e
-            w = CW + (5 if fin else 0)
+            # no white space (user): a reduced coda sign goes into the empty subjoined band when there is no
+            # medial, otherwise beside the consonant with its own ink width; coda forms take their ink width
+            red_c = fin in g["_red_coda"]
+            coda_img = None
+            if fin and red_c:
+                coda_img = ink_crop(g["_red_coda"][fin][1])
+            elif fin and fin in g["_coda_forms"]:
+                coda_img = ink_crop(g["_coda_forms"][fin])
+            below = red_c and not med
+            w = CW + (coda_img.shape[1] + 1 if coda_img is not None and not below else 0)
             cell = np.zeros((H, w))
             if onset in cons:
                 cell[top:top + body, :CW] = cons[onset][1]
@@ -414,10 +638,21 @@ def sample_line(cons, vow, g=None):
             if vw in vow:
                 mk = vow[vw][1]
                 cell[:mk.shape[0], :mk.shape[1]] = np.maximum(cell[:mk.shape[0], :mk.shape[1]], mk)
-            if med and med in cons:
-                cell[top + body + 1:, :CW] = raster(cons[med][0][0], CW, MH)
-            if fin and fin in cons:
-                cell[top:top + body, CW + 1:CW + 5] = raster(cons[fin][0][0], 4, CH)
+            if med:
+                if med in g["_red_med"]:
+                    mk = g["_red_med"][med][1]
+                    cell[top + body + 1:top + body + 1 + mk.shape[0], :mk.shape[1]] = mk
+                elif med in cons:
+                    cell[top + body + 1:, :CW] = raster(cons[med][0][0], CW, MH)
+            if coda_img is not None:
+                ch_, cw_ = coda_img.shape
+                if below:
+                    cell[top + body + 1:top + body + 1 + ch_, CW - cw_:CW] = coda_img
+                elif red_c:
+                    y0 = top + (body - ch_) // 2
+                    cell[y0:y0 + ch_, CW + 1:CW + 1 + cw_] = coda_img
+                else:
+                    cell[top:top + ch_, CW + 1:CW + 1 + cw_] = coda_img
             cols += [cell, np.zeros((H, 1))]
         cols.append(np.zeros((H, 5)))
     return np.concatenate(cols, 1)
@@ -425,7 +660,7 @@ def sample_line(cons, vow, g=None):
 
 samples = [sample_line(c, v, g) for _, g, c, v in rows]
 width = max(120 + len(consonants) * (11 + 3) * Z, 120 + max(s.shape[1] for s in samples) * 2, 1400) + 20
-row_h = (CH + 22) * Z + (6 + 20) * Z + 3 * (6 * 2 + CH + 2) + 70
+row_h = (CH + 22) * Z * 2 + (6 + 20) * Z * 3 + 3 * (6 * 2 + CH + 2) + 120
 sheet = Image.new("RGB", (width, row_h * len(rows) + 20), (252, 250, 245))
 d = ImageDraw.Draw(sheet)
 
@@ -454,8 +689,33 @@ for (gname, g, cons, vow), sample in zip(rows, samples):
         if x in vow:
             paste_pixels(vow[x][1], X, y, Z)
         d.text((X + MW * Z // 2 - 4, y + MH * Z + 2), x, fill=(150, 40, 40), font=font)
-    d.text((10, y), "vowel signs", fill=(110, 110, 110), font=font)
+    d.text((10, y), "vowel signs\n(∅ = virama)", fill=(110, 110, 110), font=font)
     y += MH * Z + 22
+    X = 120
+    d.text((10, y), "coda forms\n" + g["_coda_rule"].split(" (")[0], fill=(110, 110, 110), font=font)
+    for x in CODAS:
+        if x in g["_coda_forms"]:
+            img = g["_coda_forms"][x]
+            paste_pixels(img, X, y, Z)
+            d.text((X + 4, y + CH * Z + 2), x, fill=(150, 40, 40), font=font)
+            X += (CODA_W + 3) * Z
+    X += 40
+    d.text((X, y), "reduced coda signs", fill=(110, 110, 110), font=font)
+    X += 150
+    for x in REDUCED_CODAS:
+        if x in g["_red_coda"]:
+            paste_pixels(g["_red_coda"][x][1], X, y, Z)
+            d.text((X + 4, y + MH * Z + 2), x, fill=(150, 40, 40), font=font)
+            X += (CODA_W + 3) * Z
+    X += 40
+    d.text((X, y), "reduced medial signs", fill=(110, 110, 110), font=font)
+    X += 160
+    for x in REDUCED_MEDIALS:
+        if x in g["_red_med"]:
+            paste_pixels(g["_red_med"][x][1], X, y, Z)
+            d.text((X + 4, y + MH * Z + 2), x, fill=(150, 40, 40), font=font)
+            X += (CW + 3) * Z
+    y += CH * Z + 26
     d.text((10, y), "sample x2", fill=(110, 110, 110), font=font)
     paste_pixels(sample, 120, y, 2)
     y += sample.shape[0] * 2 + 6

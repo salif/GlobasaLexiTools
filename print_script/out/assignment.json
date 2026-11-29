@@ -1,0 +1,1033 @@
+{
+ "settings": {
+  "CONFUSION": 1.0,
+  "TIE": 0.05,
+  "FLOOR": 0.05,
+  "SEP_WEIGHT": 0.5,
+  "TAU_FACTOR": 0.5,
+  "HARD_TAU": 0.3,
+  "RESTARTS": 16,
+  "STEPS": 6000,
+  "CONSISTENCY": 0.03,
+  "ROUNDS": 2,
+  "pool_key": "0b7d71d327e4"
+ },
+ "search": "rust globasa_fast.anneal_slot",
+ "slots": {
+  "onset": {
+   "cost": 3.148707458691206,
+   "unit_terms": 1.0667099952697754,
+   "confusion": 2.0819974634214304,
+   "restart_costs": [
+    3.1487,
+    3.1946,
+    3.1983,
+    3.2071,
+    3.2235,
+    3.2243,
+    3.2262,
+    3.2296,
+    3.2319,
+    3.2343,
+    3.2485,
+    3.249,
+    3.2499,
+    3.2521,
+    3.255,
+    3.2618
+   ],
+   "glyphs": {
+    "b": {
+     "shape": 933,
+     "edges": [
+      0,
+      4,
+      16
+     ],
+     "complexity": 50.92,
+     "pen_lifts": 0,
+     "write_ms": 494,
+     "rate": 0.04359947517514229
+    },
+    "c": {
+     "shape": 2292,
+     "edges": [
+      16,
+      17,
+      50
+     ],
+     "complexity": 33.49,
+     "pen_lifts": 0,
+     "write_ms": 440,
+     "rate": 0.030598338693380356
+    },
+    "d": {
+     "shape": 2387,
+     "edges": [
+      16,
+      25,
+      48
+     ],
+     "complexity": 36.47,
+     "pen_lifts": 0,
+     "write_ms": 526,
+     "rate": 0.07171526551246643
+    },
+    "f": {
+     "shape": 1618,
+     "edges": [
+      8,
+      9,
+      70
+     ],
+     "complexity": 41.98,
+     "pen_lifts": 0,
+     "write_ms": 527,
+     "rate": 0.038077376782894135
+    },
+    "g": {
+     "shape": 1453,
+     "edges": [
+      5,
+      41,
+      56
+     ],
+     "complexity": 38.92,
+     "pen_lifts": 1,
+     "write_ms": 678,
+     "rate": 0.028516732156276703
+    },
+    "h": {
+     "shape": 1638,
+     "edges": [
+      8,
+      12,
+      62
+     ],
+     "complexity": 39.09,
+     "pen_lifts": 0,
+     "write_ms": 542,
+     "rate": 0.04215458407998085
+    },
+    "j": {
+     "shape": 4194,
+     "edges": [
+      48,
+      50,
+      77
+     ],
+     "complexity": 69.3,
+     "pen_lifts": 0,
+     "write_ms": 479,
+     "rate": 0.027473317459225655
+    },
+    "k": {
+     "shape": 1305,
+     "edges": [
+      4,
+      8,
+      33
+     ],
+     "complexity": 37.07,
+     "pen_lifts": 0,
+     "write_ms": 526,
+     "rate": 0.06770284473896027
+    },
+    "l": {
+     "shape": 2113,
+     "edges": [
+      13,
+      19,
+      50
+     ],
+     "complexity": 46.71,
+     "pen_lifts": 0,
+     "write_ms": 479,
+     "rate": 0.06123608723282814
+    },
+    "m": {
+     "shape": 319,
+     "edges": [
+      19,
+      30
+     ],
+     "complexity": 45.82,
+     "pen_lifts": 0,
+     "write_ms": 399,
+     "rate": 0.07637283205986023
+    },
+    "n": {
+     "shape": 2038,
+     "edges": [
+      12,
+      33,
+      62
+     ],
+     "complexity": 53.79,
+     "pen_lifts": 0,
+     "write_ms": 520,
+     "rate": 0.053740017116069794
+    },
+    "p": {
+     "shape": 2452,
+     "edges": [
+      16,
+      32,
+      53
+     ],
+     "complexity": 38.61,
+     "pen_lifts": 0,
+     "write_ms": 542,
+     "rate": 0.0346374474465847
+    },
+    "r": {
+     "shape": 3750,
+     "edges": [
+      36,
+      46,
+      50
+     ],
+     "complexity": 50.78,
+     "pen_lifts": 0,
+     "write_ms": 431,
+     "rate": 0.03332361951470375
+    },
+    "s": {
+     "shape": 924,
+     "edges": [
+      0,
+      3,
+      13
+     ],
+     "complexity": 28.3,
+     "pen_lifts": 0,
+     "write_ms": 437,
+     "rate": 0.08127647638320923
+    },
+    "t": {
+     "shape": 1380,
+     "edges": [
+      5,
+      11,
+      50
+     ],
+     "complexity": 29.46,
+     "pen_lifts": 0,
+     "write_ms": 443,
+     "rate": 0.11445137858390808
+    },
+    "v": {
+     "shape": 1400,
+     "edges": [
+      5,
+      16,
+      29
+     ],
+     "complexity": 56.06,
+     "pen_lifts": 0,
+     "write_ms": 455,
+     "rate": 0.007620389573276043
+    },
+    "w": {
+     "shape": 1386,
+     "edges": [
+      5,
+      12,
+      50
+     ],
+     "complexity": 55.05,
+     "pen_lifts": 0,
+     "write_ms": 495,
+     "rate": 0.010564750991761684
+    },
+    "x": {
+     "shape": 1016,
+     "edges": [
+      0,
+      11,
+      13
+     ],
+     "complexity": 48.59,
+     "pen_lifts": 0,
+     "write_ms": 449,
+     "rate": 0.02795107290148735
+    },
+    "y": {
+     "shape": 3188,
+     "edges": [
+      25,
+      48,
+      53
+     ],
+     "complexity": 59.45,
+     "pen_lifts": 0,
+     "write_ms": 548,
+     "rate": 0.02961537055671215
+    },
+    "z": {
+     "shape": 1498,
+     "edges": [
+      5,
+      46,
+      77
+     ],
+     "complexity": 51.31,
+     "pen_lifts": 0,
+     "write_ms": 431,
+     "rate": 0.0023572565987706184
+    },
+    "∅": {
+     "shape": 0,
+     "edges": [],
+     "complexity": 0.0,
+     "pen_lifts": 0,
+     "write_ms": 0,
+     "rate": null
+    }
+   },
+   "worst_pairs": [
+    [
+     "l",
+     "t",
+     0.0497
+    ],
+    [
+     "d",
+     "y",
+     0.0389
+    ],
+    [
+     "f",
+     "t",
+     0.0378
+    ],
+    [
+     "h",
+     "n",
+     0.037
+    ],
+    [
+     "d",
+     "t",
+     0.0306
+    ]
+   ]
+  },
+  "medial": {
+   "cost": 0.0617765773422434,
+   "unit_terms": 0.05276532843708992,
+   "confusion": 0.00901124890515348,
+   "restart_costs": [
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0618,
+    0.0635
+   ],
+   "glyphs": {
+    "r": {
+     "shape": 997,
+     "edges": [
+      0,
+      8,
+      68
+     ],
+     "complexity": 23.26,
+     "pen_lifts": 0,
+     "write_ms": 513,
+     "rate": 0.01734255440533161
+    },
+    "l": {
+     "shape": 2113,
+     "edges": [
+      13,
+      19,
+      50
+     ],
+     "complexity": 28.62,
+     "pen_lifts": 0,
+     "write_ms": 479,
+     "rate": 0.007701116148382425
+    },
+    "y": {
+     "shape": 3188,
+     "edges": [
+      25,
+      48,
+      53
+     ],
+     "complexity": 33.32,
+     "pen_lifts": 0,
+     "write_ms": 548,
+     "rate": 0.00899327639490366
+    },
+    "w": {
+     "shape": 1386,
+     "edges": [
+      5,
+      12,
+      50
+     ],
+     "complexity": 22.58,
+     "pen_lifts": 0,
+     "write_ms": 495,
+     "rate": 0.006993327289819717
+    },
+    "∅": {
+     "shape": 0,
+     "edges": [],
+     "complexity": 0.0,
+     "pen_lifts": 0,
+     "write_ms": 0,
+     "rate": null
+    }
+   },
+   "worst_pairs": [
+    [
+     "l",
+     "y",
+     0.0024
+    ],
+    [
+     "r",
+     "w",
+     0.0019
+    ],
+    [
+     "y",
+     "w",
+     0.0011
+    ],
+    [
+     "r",
+     "y",
+     0.001
+    ],
+    [
+     "l",
+     "w",
+     0.0009
+    ]
+   ]
+  },
+  "vowel": {
+   "cost": 0.8900320541579276,
+   "unit_terms": 0.691848635673523,
+   "confusion": 0.19818341848440468,
+   "restart_costs": [
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.89,
+    0.8929,
+    0.8929,
+    0.8929,
+    0.914,
+    0.914,
+    0.9164,
+    0.9186
+   ],
+   "glyphs": {
+    "a": {
+     "shape": 3730,
+     "edges": [
+      36,
+      39,
+      77
+     ],
+     "complexity": 20.86,
+     "pen_lifts": 0,
+     "write_ms": 443,
+     "rate": 0.2648129165172577
+    },
+    "e": {
+     "shape": 3920,
+     "edges": [
+      41,
+      46,
+      57
+     ],
+     "complexity": 23.9,
+     "pen_lifts": 0,
+     "write_ms": 437,
+     "rate": 0.22103023529052734
+    },
+    "i": {
+     "shape": 3486,
+     "edges": [
+      33,
+      40,
+      70
+     ],
+     "complexity": 28.49,
+     "pen_lifts": 0,
+     "write_ms": 542,
+     "rate": 0.19353269040584564
+    },
+    "o": {
+     "shape": 924,
+     "edges": [
+      0,
+      3,
+      13
+     ],
+     "complexity": 20.86,
+     "pen_lifts": 0,
+     "write_ms": 437,
+     "rate": 0.15939508378505707
+    },
+    "u": {
+     "shape": 1146,
+     "edges": [
+      0,
+      25,
+      26
+     ],
+     "complexity": 24.99,
+     "pen_lifts": 0,
+     "write_ms": 495,
+     "rate": 0.14080514013767242
+    },
+    "∅": {
+     "shape": 0,
+     "edges": [],
+     "complexity": 0.0,
+     "pen_lifts": 0,
+     "write_ms": 0,
+     "rate": null
+    }
+   },
+   "worst_pairs": [
+    [
+     "a",
+     "e",
+     0.0368
+    ],
+    [
+     "o",
+     "u",
+     0.0232
+    ],
+    [
+     "a",
+     "o",
+     0.0216
+    ],
+    [
+     "e",
+     "i",
+     0.015
+    ],
+    [
+     "a",
+     "u",
+     0.0145
+    ]
+   ]
+  },
+  "final": {
+   "cost": 0.45261460402980447,
+   "unit_terms": 0.3101070821285248,
+   "confusion": 0.1425075219012797,
+   "restart_costs": [
+    0.4526,
+    0.4526,
+    0.4526,
+    0.4526,
+    0.4556,
+    0.4556,
+    0.4556,
+    0.4556,
+    0.4557,
+    0.4563,
+    0.4564,
+    0.4567,
+    0.4567,
+    0.4568,
+    0.4588,
+    0.4589
+   ],
+   "glyphs": {
+    "n": {
+     "shape": 3488,
+     "edges": [
+      33,
+      40,
+      85
+     ],
+     "complexity": 31.02,
+     "pen_lifts": 0,
+     "write_ms": 510,
+     "rate": 0.11080050468444824
+    },
+    "l": {
+     "shape": 3729,
+     "edges": [
+      36,
+      39,
+      73
+     ],
+     "complexity": 27.7,
+     "pen_lifts": 0,
+     "write_ms": 455,
+     "rate": 0.04197244346141815
+    },
+    "r": {
+     "shape": 3325,
+     "edges": [
+      28,
+      70,
+      77
+     ],
+     "complexity": 30.08,
+     "pen_lifts": 0,
+     "write_ms": 549,
+     "rate": 0.03929084911942482
+    },
+    "m": {
+     "shape": 3613,
+     "edges": [
+      33,
+      62,
+      84
+     ],
+     "complexity": 41.02,
+     "pen_lifts": 0,
+     "write_ms": 504,
+     "rate": 0.03348415717482567
+    },
+    "s": {
+     "shape": 924,
+     "edges": [
+      0,
+      3,
+      13
+     ],
+     "complexity": 24.98,
+     "pen_lifts": 0,
+     "write_ms": 437,
+     "rate": 0.02797829359769821
+    },
+    "y": {
+     "shape": 3188,
+     "edges": [
+      25,
+      48,
+      53
+     ],
+     "complexity": 46.36,
+     "pen_lifts": 0,
+     "write_ms": 548,
+     "rate": 0.023569820448756218
+    },
+    "w": {
+     "shape": 1294,
+     "edges": [
+      3,
+      36,
+      77
+     ],
+     "complexity": 37.67,
+     "pen_lifts": 0,
+     "write_ms": 431,
+     "rate": 0.007159069646149874
+    },
+    "∅": {
+     "shape": 0,
+     "edges": [],
+     "complexity": 0.0,
+     "pen_lifts": 0,
+     "write_ms": 0,
+     "rate": null
+    }
+   },
+   "worst_pairs": [
+    [
+     "n",
+     "∅",
+     0.0233
+    ],
+    [
+     "r",
+     "∅",
+     0.0123
+    ],
+    [
+     "s",
+     "∅",
+     0.0115
+    ],
+    [
+     "m",
+     "∅",
+     0.0106
+    ],
+    [
+     "l",
+     "∅",
+     0.0082
+    ]
+   ]
+  },
+  "half": {
+   "cost": 1.0917246320750564,
+   "unit_terms": 0.08724100887775421,
+   "confusion": 1.0044836231973022,
+   "restart_costs": [
+    1.0917,
+    1.1329,
+    1.1332,
+    1.1338,
+    1.1369,
+    1.1416,
+    1.1423,
+    1.1566,
+    1.1675,
+    1.1796,
+    1.1801,
+    1.199,
+    1.2082,
+    1.2084,
+    1.2151,
+    1.2306
+   ],
+   "glyphs": {
+    "b": {
+     "shape": 1302,
+     "edges": [
+      4,
+      5,
+      53
+     ],
+     "complexity": 75.1,
+     "pen_lifts": 0,
+     "write_ms": 514,
+     "rate": 9.999999747378752e-06
+    },
+    "c": {
+     "shape": 2292,
+     "edges": [
+      16,
+      17,
+      50
+     ],
+     "complexity": 42.65,
+     "pen_lifts": 0,
+     "write_ms": 440,
+     "rate": 0.00011825188994407654
+    },
+    "d": {
+     "shape": 2387,
+     "edges": [
+      16,
+      25,
+      48
+     ],
+     "complexity": 46.32,
+     "pen_lifts": 0,
+     "write_ms": 526,
+     "rate": 0.00042245688382536173
+    },
+    "f": {
+     "shape": 918,
+     "edges": [
+      0,
+      1,
+      13
+     ],
+     "complexity": 21.61,
+     "pen_lifts": 0,
+     "write_ms": 423,
+     "rate": 0.004819671157747507
+    },
+    "g": {
+     "shape": 1422,
+     "edges": [
+      5,
+      19,
+      50
+     ],
+     "complexity": 66.52,
+     "pen_lifts": 1,
+     "write_ms": 636,
+     "rate": 0.00011137986439280212
+    },
+    "h": {
+     "shape": 2422,
+     "edges": [
+      16,
+      28,
+      36
+     ],
+     "complexity": 69.43,
+     "pen_lifts": 0,
+     "write_ms": 527,
+     "rate": 0.0005376758053898811
+    },
+    "j": {
+     "shape": 4194,
+     "edges": [
+      48,
+      50,
+      77
+     ],
+     "complexity": 88.75,
+     "pen_lifts": 0,
+     "write_ms": 479,
+     "rate": 0.00011395687761250883
+    },
+    "k": {
+     "shape": 1305,
+     "edges": [
+      4,
+      8,
+      33
+     ],
+     "complexity": 45.99,
+     "pen_lifts": 0,
+     "write_ms": 526,
+     "rate": 0.0015182209899649024
+    },
+    "l": {
+     "shape": 1347,
+     "edges": [
+      5,
+      8,
+      56
+     ],
+     "complexity": 52.4,
+     "pen_lifts": 0,
+     "write_ms": 549,
+     "rate": 0.0003797361860051751
+    },
+    "m": {
+     "shape": 1311,
+     "edges": [
+      4,
+      8,
+      70
+     ],
+     "complexity": 72.97,
+     "pen_lifts": 0,
+     "write_ms": 548,
+     "rate": 0.00013883541396353394
+    },
+    "n": {
+     "shape": 948,
+     "edges": [
+      0,
+      5,
+      30
+     ],
+     "complexity": 64.24,
+     "pen_lifts": 0,
+     "write_ms": 446,
+     "rate": 0.00023393964511342347
+    },
+    "p": {
+     "shape": 2452,
+     "edges": [
+      16,
+      32,
+      53
+     ],
+     "complexity": 48.39,
+     "pen_lifts": 0,
+     "write_ms": 542,
+     "rate": 9.791427874006331e-05
+    },
+    "r": {
+     "shape": 3750,
+     "edges": [
+      36,
+      46,
+      50
+     ],
+     "complexity": 62.54,
+     "pen_lifts": 0,
+     "write_ms": 431,
+     "rate": 0.0008003473631106317
+    },
+    "s": {
+     "shape": 1266,
+     "edges": [
+      3,
+      5,
+      36
+     ],
+     "complexity": 56.54,
+     "pen_lifts": 0,
+     "write_ms": 431,
+     "rate": 0.001380193862132728
+    },
+    "t": {
+     "shape": 1380,
+     "edges": [
+      5,
+      11,
+      50
+     ],
+     "complexity": 38.13,
+     "pen_lifts": 0,
+     "write_ms": 443,
+     "rate": 0.0013721018331125379
+    },
+    "v": {
+     "shape": 1400,
+     "edges": [
+      5,
+      16,
+      29
+     ],
+     "complexity": 71.56,
+     "pen_lifts": 0,
+     "write_ms": 455,
+     "rate": 0.0005992164951749146
+    },
+    "w": {
+     "shape": 2532,
+     "edges": [
+      16,
+      48,
+      73
+     ],
+     "complexity": 73.2,
+     "pen_lifts": 0,
+     "write_ms": 504,
+     "rate": 9.999999747378752e-06
+    },
+    "x": {
+     "shape": 1016,
+     "edges": [
+      0,
+      11,
+      13
+     ],
+     "complexity": 59.75,
+     "pen_lifts": 0,
+     "write_ms": 449,
+     "rate": 0.007560762111097574
+    },
+    "y": {
+     "shape": 3188,
+     "edges": [
+      25,
+      48,
+      53
+     ],
+     "complexity": 74.42,
+     "pen_lifts": 0,
+     "write_ms": 548,
+     "rate": 0.00014475012721959502
+    },
+    "z": {
+     "shape": 1498,
+     "edges": [
+      5,
+      46,
+      77
+     ],
+     "complexity": 62.99,
+     "pen_lifts": 0,
+     "write_ms": 431,
+     "rate": 7.000028563197702e-05
+    },
+    "SEP": {
+     "shape": 2038,
+     "edges": [
+      12,
+      33,
+      62
+     ],
+     "complexity": 66.86,
+     "pen_lifts": 0,
+     "write_ms": 520,
+     "rate": 0.0009483738103881478
+    }
+   },
+   "worst_pairs": [
+    [
+     "k",
+     "SEP",
+     0.0331
+    ],
+    [
+     "g",
+     "SEP",
+     0.0259
+    ],
+    [
+     "f",
+     "SEP",
+     0.0206
+    ],
+    [
+     "m",
+     "SEP",
+     0.0199
+    ],
+    [
+     "n",
+     "SEP",
+     0.0192
+    ]
+   ]
+  }
+ },
+ "relation_to_onset_form": {
+  "medial": {
+   "r": "minor",
+   "l": "same",
+   "y": "same",
+   "w": "same"
+  },
+  "vowel": {},
+  "final": {
+   "n": "minor",
+   "l": "minor",
+   "r": "minor",
+   "m": "minor",
+   "s": "same",
+   "y": "same",
+   "w": "minor"
+  },
+  "half": {
+   "b": "minor",
+   "c": "same",
+   "d": "same",
+   "f": "minor",
+   "g": "minor",
+   "h": "minor",
+   "j": "same",
+   "k": "same",
+   "l": "minor",
+   "m": "minor",
+   "n": "minor",
+   "p": "same",
+   "r": "same",
+   "s": "minor",
+   "t": "same",
+   "v": "same",
+   "w": "minor",
+   "x": "same",
+   "y": "same",
+   "z": "same"
+  }
+ }
+}

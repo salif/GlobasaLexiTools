@@ -29,6 +29,14 @@ export class Translator {
   // A browser model standing in for a pipeline's NLP service (src/tagger.mjs for eng).
   setNlp(lang, analyzer) { this.nlp[lang] = analyzer; }
 
+  // MeCab (src/mecab.mjs) for modes whose manifest needs it (jpn->qgb): runner.py's MeCab
+  // shim calls these two synchronously.
+  setMecab(mecab) {
+    this.mecab = mecab;
+    globalThis.globasa_mecab_parse = (args, text) => mecab.parse(text, args);
+    globalThis.globasa_mecab_charset = (args) => mecab.charset(args);
+  }
+
   // manifest: parsed <mode>.json; fetchFile(entry) -> Promise<Uint8Array>
   async loadMode(manifest, fetchFile, onProgress = () => {}) {
     let done = 0;

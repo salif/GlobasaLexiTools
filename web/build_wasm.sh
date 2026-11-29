@@ -32,6 +32,8 @@ SOURCES=(
   "libxml2 https://github.com/GNOME/libxml2.git v2.13.8"
   "utfcpp https://github.com/nemtrif/utfcpp.git v4.0.6"
   "rapidjson https://github.com/Tencent/rapidjson.git 297637b"
+  # MeCab 0.996 (svn trunk@134, the release Debian/Ubuntu package): wasm/mecab/
+  "mecab https://github.com/taku910/mecab.git 5a7db65"
 )
 
 if [ ! -d "$WASM_WORK/emsdk" ]; then
@@ -65,8 +67,17 @@ mkdir -p "$WASM_WORK/build/multicall"
  emcmake cmake "$HERE/wasm" -DCMAKE_BUILD_TYPE=Release -DSRC="$WASM_WORK/src" -DPREFIX="$PREFIX" >/dev/null &&
  emmake make -j"$(nproc)")
 
+# MeCab for the jpn->qgb front end: its own module, one instance per page (wasm/mecab/)
+mkdir -p "$WASM_WORK/build/mecab"
+(cd "$WASM_WORK/build/mecab" &&
+ emcmake cmake "$HERE/wasm/mecab" -DCMAKE_BUILD_TYPE=Release -DSRC="$WASM_WORK/src" >/dev/null &&
+ emmake make -j"$(nproc)")
+
 mkdir -p "$HERE/dist/wasm"
 cp "$WASM_WORK/build/multicall/apertium.mjs" "$WASM_WORK/build/multicall/apertium.wasm" "$HERE/dist/wasm/"
+cp "$WASM_WORK/build/mecab/mecab.mjs" "$WASM_WORK/build/mecab/mecab.wasm" "$HERE/dist/wasm/"
+# MeCab is GPL/LGPL/BSD; the bundle uses it under the BSD licence
+cp "$WASM_WORK/src/mecab/mecab/BSD" "$HERE/dist/wasm/MECAB-BSD.txt"
 # Synchronous tool calls (Pyodide's subprocess shim needs them): the module is built
 # with WASM_ASYNC_COMPILATION=0, and its one instantiateSync() call is made to reuse a
 # precompiled WebAssembly.Module passed as Module.wasmModule instead of recompiling
@@ -92,7 +103,7 @@ grep -v '^#' "$HERE/wasm/icu_items.txt" | grep . > "$ICU_X/items.lst"
 rm -f "$HERE/dist/wasm/icudt68l.dat"
 # icupkg resolves the list file against -d / -s, so run inside the item folder.
 # --ignore-deps: brkitr/root.res names the Thai/Khmer/Lao/Burmese/CJK dictionaries,
-# which no traced run opens (jpn is not in the browser yet).
+# which no traced run opens (jpn->qgb included: MeCab segments, not ICU).
 (cd "$ICU_X" && icupkg -x items.lst -d . "$ICU_DAT" &&
  icupkg -tl --ignore-deps -s . -a items.lst new "$HERE/dist/wasm/icudt68l.dat")
 # NFC normalisation data for apertium-normalize (from the installed apertium; it is

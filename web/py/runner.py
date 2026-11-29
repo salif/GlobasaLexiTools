@@ -8,6 +8,9 @@ subprocess is replaced by a shim: the scripts only call subprocess.run() on
 lt-proc / cg-proc / apertium-tagger (list form, or one shell pipeline), and those
 calls go to the wasm tools through the synchronous JS bridge globasa_run_tool.
 
+MeCab (tokenize.py of jpn->qgb) is a shim too: Tagger.parse() goes to the page's MeCab
+wasm module (src/mecab.mjs) through globasa_mecab_parse.
+
 NLP requests to http://browser-nlp/ (the URL the page gives a neural client in place of
 its local service) are answered from analyses the page computed in the browser
 (add_analysis). The browser models run asynchronously, so a request with no analysis yet
@@ -172,6 +175,39 @@ shim.PIPE, shim.STDOUT, shim.DEVNULL = -1, -2, -3
 sys.modules["subprocess"] = shim
 
 
+class _MecabDictionaryInfo:
+    def __init__(self, charset):
+        self.charset, self.filename, self.next = charset, "/mecab/ipadic-utf8/sys.dic", None
+
+
+class _MecabTagger:
+    """MeCab.Tagger of the Python binding, as far as the pairs use it: parse(), dictionary_info()."""
+
+    def __init__(self, args=""):
+        if not hasattr(js, "globasa_mecab_parse"):
+            raise RuntimeError("MeCab is not loaded in this page (the mode's manifest needs mecab)")
+        self.args = str(args or "")
+
+    def parse(self, text):
+        return str(js.globasa_mecab_parse(self.args, str(text)))
+
+    def dictionary_info(self):
+        return _MecabDictionaryInfo(str(js.globasa_mecab_charset(self.args)))
+
+
+mecab_shim = types.ModuleType("MeCab")
+mecab_shim.Tagger = _MecabTagger
+sys.modules["MeCab"] = mecab_shim
+
+
+class _Output(io.StringIO):
+    """sys.stdout / sys.stderr of a step; reconfigure() (the jpn scripts call it) is a no-op:
+    the stream is text already."""
+
+    def reconfigure(self, **_):
+        pass
+
+
 NEED_ANALYSIS = -1000
 
 
@@ -185,7 +221,7 @@ def run_step(path, args, stream, env):
     saved = (sys.argv, sys.stdin, sys.stdout, sys.stderr, dict(os.environ))
     sys.argv = [path] + list(args)
     sys.stdin = io.TextIOWrapper(io.BytesIO(stream.encode("utf-8")), encoding="utf-8")
-    out, err = io.StringIO(), io.StringIO()
+    out, err = _Output(), _Output()
     sys.stdout, sys.stderr = out, err
     os.environ.update({str(k): str(v) for k, v in env.items()})
     status, need = 0, None

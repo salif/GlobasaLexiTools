@@ -64,6 +64,16 @@ def draw_mark(draw, name, x0, y0, s):
 assign = json.load(open(os.path.join(OUT, "assignment.json"), encoding="utf8"))["slots"]
 meta = json.load(open(os.path.join(CACHE, "pool.json"), encoding="utf8"))
 boxes, pen = meta["params"]["boxes"], meta["params"]["pen"]
+# with a searched layout (glyph_lib PRINT_SCRIPT_LAYOUT), glyphs sit at the layout's real zone positions
+# (less half the gutter on each side) and a block advances by the layout's cell width
+LAYOUT = meta["params"].get("layout")
+CELL = LAYOUT["cell_width"] if LAYOUT else 1.
+LINEAR = bool(LAYOUT) and LAYOUT.get("family") == "linear"   # parts as letters in a row
+LETTER_GAP = .04                     # extra gap between the letters of a linear layout, in em
+SLOT_ORDER = ("onset", "medial", "vowel", "final")
+if LAYOUT:
+    _g = LAYOUT["gutter"] / 2
+    boxes = dict(boxes, **{p: (x0 + _g, y0 + _g, x1 - _g, y1 - _g) for p, (x0, y0, x1, y1) in LAYOUT["zones"].items()})
 parses = B.load_parses()
 with open(os.path.join(B.ROOT, "word-list.csv"), encoding="utf-8") as fh:
     import csv
@@ -101,6 +111,13 @@ def glyph_lines(draw, slot, sym, x0, y0, s, w_block=1.):
             draw.ellipse([x - r, y - r, x + r, y + r], fill=INK)
 
 
+def block_width(e):
+    """Advance of one syllable: the cell, or in a linear layout the present parts in a row."""
+    if not LINEAR:
+        return CELL
+    return sum(boxes[p][2] - boxes[p][0] + LETTER_GAP for p, sym in zip(SLOT_ORDER, e[1:]) if sym)
+
+
 def layout(tokens):
     """[(width_blocks, kind, payload)] per token, kinds: word, punct."""
     items, sentence_start, quote_open = [], True, False
@@ -118,7 +135,7 @@ def layout(tokens):
         els, _ = B.word_elements(low, parses)
         width = 0.
         for e in els:
-            width += 1 + BLOCK_GAP if e[0] == "B" else HALF_WIDTH + BLOCK_GAP if e[0] == "H" else \
+            width += block_width(e) + BLOCK_GAP if e[0] == "B" else HALF_WIDTH + BLOCK_GAP if e[0] == "H" else \
                 (MARKS["hyphen"][0] + BLOCK_GAP if e[1] == "hyphen" else HAIRLINE)
         items.append((width, "word", (els, proper)))
         sentence_start = False
@@ -141,11 +158,18 @@ def draw_line(items, s):
         els, proper = payload
         start = x
         for e in els:
-            if e[0] == "B":
-                for slot, sym in zip(("onset", "medial", "vowel", "final"), e[1:]):
+            if e[0] == "B" and LINEAR:
+                cx = x
+                for slot, sym in zip(SLOT_ORDER, e[1:]):
+                    if sym:                              # box's left edge at the current position
+                        glyph_lines(d, slot, sym, cx - boxes[slot][0] * s, top, s)
+                        cx += (boxes[slot][2] - boxes[slot][0] + LETTER_GAP) * s
+                x += (block_width(e) + BLOCK_GAP) * s
+            elif e[0] == "B":
+                for slot, sym in zip(SLOT_ORDER, e[1:]):
                     if sym:
                         glyph_lines(d, slot, sym, x, top, s)
-                x += (1 + BLOCK_GAP) * s
+                x += (CELL + BLOCK_GAP) * s
             elif e[0] == "H":
                 glyph_lines(d, "half", e[1], x, top, s, HALF_WIDTH)
                 x += (HALF_WIDTH + BLOCK_GAP) * s

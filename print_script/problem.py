@@ -77,6 +77,26 @@ def fills_slot(lines):
 FILLS = np.array([fills_slot(lines) for lines in meta["polylines"]])
 
 
+def style_ok(shape, style):
+    """Stroke styles (layout_search.py): square = horizontal/vertical lines + at most one diagonal;
+    square_arcs = straight lines and arcs; full = also sweeps, hooks, ticks. Blank and dots always."""
+    if not shape or shape[0] == "dot" or style in (None, "full"):
+        return True
+    P, N = meta["prims"], meta["nodes"]
+    kinds = [P[e][2] for e in shape]
+    if any(isinstance(k, str) for k in kinds):
+        return False
+    if style == "square_arcs":
+        return True
+    diag = sum(1 for e in shape if P[e][2] == 0 and N[P[e][0]][0] != N[P[e][1]][0]
+               and N[P[e][0]][1] != N[P[e][1]][1])
+    return all(k == 0 for k in kinds) and diag <= 1
+
+
+STYLE = meta["params"].get("layout", {}).get("style")
+STYLE_OK = np.array([style_ok(sh, STYLE) for sh in meta["shapes"]])
+
+
 def slot_problem_bytes(k):
     """Estimated peak of slot_problem: transient D, Rmin, Pr (float32) + kept Q, close, close_strict."""
     return 3 * membudget.table_bytes(k) + membudget.table_bytes(k) + 2 * membudget.table_bytes(k, 1)
@@ -122,6 +142,7 @@ def slot_problem(slot):
     c_n = c / c[1:].mean()
     unit = (f[:, None] * (c_n[None] + TIE * write_n[None]))           # (movable symbols, K)
     unit[:, np.array(meta["blob"][slot])] = BANNED                    # loops without a counter
+    unit[:, ~STYLE_OK] = BANNED                                       # the chosen layout's stroke style
     if slot == "onset":                                               # dots and small marks: not onsets
         unit[:, np.array(meta["small"])] = BANNED
         unit[:, ~FILLS] = BANNED                                      # consonants fill their slot

@@ -44,6 +44,17 @@ PARAMS = {
     # a loop must keep an open counter in its slot: hole area >= (min_counter_pens x pen)^2
     "min_counter_pens": 1.5,
 }
+# A layout chosen by layout_search.py (PRINT_SCRIPT_LAYOUT=<layout json>): each slot's box takes that
+# layout's zone SIZE (less the gutter), centred in the em canvas as in the layout search's tables; the
+# real positions are used by render_sample.py. The layout is part of PARAMS, so its tables are cached
+# separately. Without the variable the hand-made boxes above are used.
+if os.environ.get("PRINT_SCRIPT_LAYOUT"):
+    with open(os.environ["PRINT_SCRIPT_LAYOUT"], encoding="utf8") as _fh:
+        _layout = json.load(_fh)
+    for _part, (_x0, _y0, _x1, _y1) in _layout["zones"].items():
+        _w, _h = _x1 - _x0 - _layout["gutter"], _y1 - _y0 - _layout["gutter"]
+        PARAMS["boxes"][_part] = (.5 - _w / 2, .5 - _h / 2, .5 + _w / 2, .5 + _h / 2)
+    PARAMS["layout"] = _layout
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 torch.set_grad_enabled(False)
 

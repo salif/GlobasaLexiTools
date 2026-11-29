@@ -1,0 +1,33 @@
+{
+ "zones": {
+  "onset": [
+   0.0,
+   0.0,
+   0.625,
+   1.0
+  ],
+  "medial": [
+   0.625,
+   0.0,
+   0.875,
+   1.0
+  ],
+  "vowel": [
+   0.875,
+   0.0,
+   1.25,
+   1.0
+  ],
+  "final": [
+   1.25,
+   0.0,
+   1.5,
+   1.0
+  ]
+ },
+ "gutter": 0.0625,
+ "family": "linear",
+ "cell_width": 1.5,
+ "style": "square_arcs",
+ "why": "smallest area within the legibility budget"
+}

@@ -100,3 +100,24 @@ which cannot see `~/.cargo`, rebuild on its own. It builds into the repo venv, f
 - **More human-like letters:** non-accidental-property penalties, Omniglot stroke statistics and an alphabet-coherence term.
 - **A Lagrangian budget** for total misreading risk (bisection on `CONFUSION`).
 - **A general tengwaritis cap:** with the stem template capped, arches (*n b h*) became the next common family. Cap the share of *any* template (topology plus layout class), not only Tengwar's.
+
+## Layout search (choosing the structure)
+
+The script first commits to a **layout structure** (slots for each part of a syllable), then the letters are optimised to fill it. The structure itself is chosen by discrete optimisation:
+
+| Step | Script | Output |
+|---|---|---|
+| Choice per slot (literature-grounded estimators) | `slot_info.py` | `out/slot_info.json` |
+| Slot cost tables and DP over layouts | `layout_search.py` (+ `layout_dp.py`) | `out/layouts.json` |
+| Full pipeline on the best layouts | `finalists.py` | `out/layout_<n>.json`, `out/finalists.json`, runs on `review.html` |
+
+- **`layout_search.py`:**
+  - renders a reduced pool (~2,000 shapes) in zones of every size on a 1/8-em grid;
+  - computes each slot's best alphabet cost per size and stroke style (square, square + arcs, full) under the hard constraints, with letter frequencies *given filled*;
+  - runs a guillotine DP over the cell, where one partition holds all parts so each part keeps its place;
+  - runs a 1-D DP for linear (Latin-like) layouts;
+  - ranks by text area against legibility. The hand-made layout is scored the same way.
+- **`layout_dp.py`** is tested against brute force (`tests/test_layout_dp.py`).
+- **Running the pipeline on a layout:** `PRINT_SCRIPT_LAYOUT=print_script/out/layout_0.json make -C print_script`. Its tables are cached separately (the layout is part of the cache key); without the variable the hand-made layout is used.
+- **Memory:** `membudget.py` checks every heavy stage before it allocates (budget = min(40% RAM, MemAvailable − 3 GB); `PRINT_SCRIPT_MEM_GB` overrides) and caps the data segment, so oversized runs fail instead of freezing the machine.
+- **Smoke test:** `LAYOUT_SMOKE=1 venv/bin/python print_script/layout_search.py` runs a quick end-to-end check.

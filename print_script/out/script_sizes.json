@@ -1,8 +1,10 @@
 {
  "anchor": "Latin lowercase at 16 px/em, 1% error",
- "noise_sd": 0.31026311218738556,
+ "noise_sd": 0.310262992978096,
  "eye_sigma_px": 0.6,
- "target_distinctness": 0.9900000014320506,
+ "glance_sigma_em": 0.1061032953945969,
+ "glance_noise_sd": 0.12610740214586258,
+ "target_distinctness": 0.9900000031461406,
  "scripts": {
   "Latin": {
    "px_per_em": 16,

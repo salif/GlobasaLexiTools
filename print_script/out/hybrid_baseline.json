@@ -1,39 +1,69 @@
 {
  "sdf_px_per_em": 32,
  "screen_px_per_em": 16,
- "steps": 4,
+ "optimiser": "lbfgs",
+ "steps": "30 outer x 10 L-BFGS",
  "slots": {
   "onset": {
-   "loss_start": 0.2053917646408081,
-   "loss_end": 0.20254233479499817,
-   "reverted_glyph_steps": 64,
-   "reverted_by_reason": {},
+   "loss_start": -0.037863120436668396,
+   "loss_end": -0.08351282775402069,
+   "reverted_glyph_steps": 582,
+   "reverted_by_reason": {
+    "writing": 2277,
+    "thickness": 530,
+    "strokes": 136,
+    "fill": 1
+   },
+   "optimiser": "lbfgs",
+   "objective_evaluations": 361,
+   "topology_held_pixels": 0,
    "start": "(fallback: block pixel font resampled into this structure's zones)",
-   "error_at_16px": 7.773362085572444e-06
+   "error_at_16px": 2.6285068088327534e-05,
+   "glance_error_at_16px": 0.0007012119167484343
   },
   "medial": {
-   "loss_start": 0.504414439201355,
-   "loss_end": 0.45125827193260193,
-   "reverted_glyph_steps": 0,
-   "reverted_by_reason": {},
+   "loss_start": 0.3159555494785309,
+   "loss_end": 0.15763016045093536,
+   "reverted_glyph_steps": 53,
+   "reverted_by_reason": {
+    "thickness": 282
+   },
+   "optimiser": "lbfgs",
+   "objective_evaluations": 355,
+   "topology_held_pixels": 75,
    "start": "(fallback: block pixel font resampled into this structure's zones)",
-   "error_at_16px": 0.08849344402551651
+   "error_at_16px": 0.06108669936656952,
+   "glance_error_at_16px": 0.034677937626838684
   },
   "vowel": {
-   "loss_start": 0.21720005571842194,
-   "loss_end": 0.2016134262084961,
-   "reverted_glyph_steps": 4,
-   "reverted_by_reason": {},
+   "loss_start": -0.022431910037994385,
+   "loss_end": -0.17281606793403625,
+   "reverted_glyph_steps": 103,
+   "reverted_by_reason": {
+    "writing": 265,
+    "thickness": 165,
+    "strokes": 112
+   },
+   "optimiser": "lbfgs",
+   "objective_evaluations": 361,
+   "topology_held_pixels": 116,
    "start": "(fallback: block pixel font resampled into this structure's zones)",
-   "error_at_16px": 3.6837398511124775e-05
+   "error_at_16px": 1.88064241228858e-05,
+   "glance_error_at_16px": 4.4630196498474106e-05
   },
   "final": {
-   "loss_start": 0.306490421295166,
-   "loss_end": 0.276301771402359,
-   "reverted_glyph_steps": 14,
-   "reverted_by_reason": {},
+   "loss_start": 0.14540357887744904,
+   "loss_end": -0.041824474930763245,
+   "reverted_glyph_steps": 117,
+   "reverted_by_reason": {
+    "thickness": 696
+   },
+   "optimiser": "lbfgs",
+   "objective_evaluations": 360,
+   "topology_held_pixels": 19,
    "start": "(fallback: block pixel font resampled into this structure's zones)",
-   "error_at_16px": 0.004719862714409828
+   "error_at_16px": 0.0019492892315611243,
+   "glance_error_at_16px": 0.0005297762691043317
   }
  },
  "structure": {
@@ -67,164 +97,164 @@
   "pitch": 1.35,
   "zones_px_at_comfortable": {
    "onset": [
-    22,
-    13
+    18,
+    11
    ],
    "medial": [
-    22,
-    5
+    18,
+    4
    ],
    "vowel": [
-    22,
-    8
+    18,
+    6
    ],
    "final": [
-    22,
-    4
+    18,
+    3
    ]
   }
  },
  "error_by_size": {
   "6": {
-   "onset": 4.3608,
-   "medial": 0.8119,
-   "vowel": 1.1389,
-   "final": 0.9097
+   "onset": 4.3913,
+   "medial": 0.8055,
+   "vowel": 0.9682,
+   "final": 0.8156
   },
   "7": {
-   "onset": 3.5753,
-   "medial": 0.6804,
-   "vowel": 0.9804,
-   "final": 0.6867
+   "onset": 3.6548,
+   "medial": 0.6951,
+   "vowel": 0.7806,
+   "final": 0.6009
   },
   "8": {
-   "onset": 1.4472,
-   "medial": 0.6129,
-   "vowel": 0.8595,
-   "final": 0.5148
+   "onset": 1.5839,
+   "medial": 0.599,
+   "vowel": 0.6745,
+   "final": 0.4231
   },
   "9": {
-   "onset": 0.4499,
-   "medial": 0.5376,
-   "vowel": 0.7345,
-   "final": 0.3803
+   "onset": 0.5236,
+   "medial": 0.4986,
+   "vowel": 0.5527,
+   "final": 0.3106
   },
   "10": {
-   "onset": 0.2936,
-   "medial": 0.4701,
-   "vowel": 0.6306,
-   "final": 0.3056
+   "onset": 0.3481,
+   "medial": 0.4308,
+   "vowel": 0.4537,
+   "final": 0.2392
   },
   "11": {
-   "onset": 0.0552,
-   "medial": 0.415,
-   "vowel": 0.1584,
-   "final": 0.2385
+   "onset": 0.0814,
+   "medial": 0.3667,
+   "vowel": 0.0782,
+   "final": 0.1768
   },
   "12": {
-   "onset": 0.009,
-   "medial": 0.3622,
-   "vowel": 0.0124,
-   "final": 0.182
+   "onset": 0.0134,
+   "medial": 0.321,
+   "vowel": 0.0047,
+   "final": 0.1321
   },
   "13": {
-   "onset": 0.0048,
-   "medial": 0.3193,
-   "vowel": 0.0064,
-   "final": 0.0172
+   "onset": 0.0071,
+   "medial": 0.2847,
+   "vowel": 0.0022,
+   "final": 0.0085
   },
   "14": {
-   "onset": 0.0003,
-   "medial": 0.2872,
-   "vowel": 0.0002,
-   "final": 0.122
+   "onset": 0.0007,
+   "medial": 0.2513,
+   "vowel": 0.0001,
+   "final": 0.0797
   },
   "15": {
-   "onset": 0.0001,
-   "medial": 0.1016,
-   "vowel": 0.0001,
-   "final": 0.0973
+   "onset": 0.0003,
+   "medial": 0.0729,
+   "vowel": 0.0,
+   "final": 0.0617
   },
   "16": {
    "onset": 0.0,
-   "medial": 0.0885,
+   "medial": 0.0611,
    "vowel": 0.0,
-   "final": 0.0047
+   "final": 0.0019
   },
   "17": {
    "onset": 0.0,
-   "medial": 0.078,
-   "vowel": 0.0,
-   "final": 0.0002
-  },
-  "18": {
-   "onset": 0.0,
-   "medial": 0.0312,
+   "medial": 0.0517,
    "vowel": 0.0,
    "final": 0.0001
   },
+  "18": {
+   "onset": 0.0,
+   "medial": 0.0123,
+   "vowel": 0.0,
+   "final": 0.0
+  },
   "19": {
    "onset": 0.0,
-   "medial": 0.0269,
+   "medial": 0.0097,
    "vowel": 0.0,
-   "final": 0.0015
+   "final": 0.0005
   },
   "20": {
    "onset": 0.0,
-   "medial": 0.0119,
+   "medial": 0.002,
    "vowel": 0.0,
    "final": 0.0
   },
   "21": {
    "onset": 0.0,
-   "medial": 0.0203,
+   "medial": 0.006,
    "vowel": 0.0,
    "final": 0.0
   },
   "22": {
    "onset": 0.0,
-   "medial": 0.0173,
+   "medial": 0.0047,
    "vowel": 0.0,
    "final": 0.0
   },
   "23": {
    "onset": 0.0,
-   "medial": 0.0067,
+   "medial": 0.0007,
    "vowel": 0.0,
    "final": 0.0
   },
   "24": {
    "onset": 0.0,
-   "medial": 0.0147,
+   "medial": 0.0037,
    "vowel": 0.0,
    "final": 0.0
   },
   "25": {
    "onset": 0.0,
-   "medial": 0.0125,
+   "medial": 0.0029,
    "vowel": 0.0,
    "final": 0.0
   },
   "26": {
    "onset": 0.0,
-   "medial": 0.0043,
+   "medial": 0.0004,
    "vowel": 0.0,
    "final": 0.0
   },
   "27": {
    "onset": 0.0,
-   "medial": 0.0035,
+   "medial": 0.0003,
    "vowel": 0.0,
    "final": 0.0
   },
   "28": {
    "onset": 0.0,
-   "medial": 0.0075,
+   "medial": 0.0015,
    "vowel": 0.0,
    "final": 0.0
   }
  },
- "comfortable_px_per_em": 23,
+ "comfortable_px_per_em": 19,
  "passage_px2_by_size": {
   "6": 17376,
   "7": 20475,
@@ -253,6 +283,6 @@
  "passage": {
   "chars": 543,
   "latin_px2_at_16": 97593.71875,
-  "ours_px2_at_comfortable": 201593
+  "ours_px2_at_comfortable": 139776
  }
 }

@@ -142,3 +142,21 @@ Plan: `~/.claude/plans/mossy-dreaming-bentley.md`. One entry per milestone, newe
   - Latin is measured on Globasa's 25 letters, weighted by Globasa frequency: comfortable at **18 px/em** (not 16), because Globasa's frequent letters are Latin's confusable ones.
   - **Block 19 px/em: 565 px² per syllable against Latin 524, i.e. 1.08×.** Baseline 23 px/em: 715 px², 1.36× (its 3-pixel mark and final zones are the bottleneck).
 - The full 1,000-step runs were stopped because the machine got hot; long runs are now capped at 2–4 threads with `nice`.
+
+## Optimiser, cleaner shapes, genus, glance (your requests)
+- **Optimiser:** L-BFGS (strong-Wolfe line search) on an augmented Lagrangian of the smooth rules (stroke thickness, zone fill, Eikonal), replacing Adam with rejected steps.
+  - Topology is kept exactly by a **topology-preserving level set** (Han, Xu & Prince 2003): a pixel changes sign only at a simple point.
+  - Each outer step is halved until the glyph passes the exact rules (≤ 2 strokes, corners, near-retrace); the field is then redistanced away from the outline.
+  - About 360 objective evaluations per slot, under a minute per structure, at 2 threads and `nice`.
+- **Cleaner shapes:** Euler's elastica energy ∫(1 + 4κ²) ds of each outline on the 32 px/em SDF (Chan, Kang & Shen 2002), weight 0.25. At 0.5 the baseline structure lost two size steps.
+- **Genus ≤ 2** (one counter per stroke): `pixel_lib.MAX_GENUS` in `valid()`. `open_counters()` opens the smallest counters of a start by removing one rim pixel; *m*, *w* and *x* had 3.
+- **At a glance:** a second observer keeping coarse shape only (Gaussian low-pass at 1.5 cycles/em, half the ~3 cycles/letter band of letter identification, Solomon & Pelli 1994), its noise calibrated so Latin lowercase at 16 px/em has 1% error. Its log error is in the objective (weight 0.03) and reported per slot.
+- **Result (per syllable, each script at its comfortable size; Latin = the 25 Globasa letters at 18 px/em):**
+
+  | | comfortable size | px² per syllable | vs Latin |
+  |---|---|---|---|
+  | baseline | 19 px/em | 494 | 0.94× |
+  | block | 19 px/em | 565 | 1.08× |
+
+  Baseline glance errors at 16 px/em: first consonant 0.07%, mark 3.5%, vowel 0%, final 0.05% (Latin 1% by calibration).
+- **Open problem: the glyphs don't look good yet.** Baseline finals are smudges in their 4-pixel-wide zone, the vowels are weak, and the first consonants are crude. Topology is fixed by the starts, and the baseline starts are only the block pixel font resampled. Next: starts made for each structure (`pixel_glyphs.py` per structure, or the stroke library), and a minimum zone width so finals can't shrink into blobs.

@@ -34,6 +34,11 @@ SETS = {
     "Hangul": (C.FONTS["Hangul"][0], "가나다라마바사아자차카타파하고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후한국어글"),
 }
 EYE_SIGMA = .6                 # optical blur of the eye in screen pixels (the viewing condition)
+# at a glance (user: letters should look different at a glance): a brief or parafoveal look keeps only
+# coarse shape. Letter identification uses a band near 3 cycles per letter (Solomon & Pelli 1994); the
+# glance observer keeps about half that, a Gaussian low-pass of GLANCE_SIGMA_EM = 1 / (2 pi x 1.5 cycles/em)
+# on top of the eye, with its own noise calibrated so Latin lowercase at LATIN_PX again has TARGET_ERROR.
+GLANCE_SIGMA_EM = 1 / (2 * math.pi * 1.5)
 TARGET_ERROR = .01             # "comfortable": 1% letter identification error, Latin lowercase at LATIN_PX
 
 
@@ -56,10 +61,16 @@ def pixel_letters(font, chars, px):
     return out
 
 
-def letter_distances(font, chars, px):
+def glance_sigma(px):
+    return math.hypot(EYE_SIGMA, GLANCE_SIGMA_EM * px)
+
+
+def letter_distances(font, chars, px, sigma=EYE_SIGMA):
     """Pairwise Euclidean distances of the eye-blurred pixel images (ideal-observer template distances)."""
     imgs = pixel_letters(font, chars, px)
-    blurred = np.stack([scipy.ndimage.gaussian_filter(im, EYE_SIGMA) for im in imgs]).reshape(len(imgs), -1)
+    pad = int(3 * sigma)
+    imgs = np.pad(imgs, ((0, 0), (pad, pad), (pad, pad)))
+    blurred = np.stack([scipy.ndimage.gaussian_filter(im, sigma) for im in imgs]).reshape(len(imgs), -1)
     D = torch.cdist(torch.from_numpy(blurred), torch.from_numpy(blurred)).numpy()
     np.fill_diagonal(D, np.inf)
     return D
@@ -78,6 +89,12 @@ for _ in range(60):
     mid = math.sqrt(lo * hi)
     lo, hi = (mid, hi) if identification_error(D_latin, mid) < TARGET_ERROR else (lo, mid)
 NOISE = lo
+D_glance = letter_distances(*SETS["Latin"], LATIN_PX, glance_sigma(LATIN_PX))
+lo, hi = 1e-4, 1e3
+for _ in range(60):
+    mid = math.sqrt(lo * hi)
+    lo, hi = (mid, hi) if identification_error(D_glance, mid) < TARGET_ERROR else (lo, mid)
+GLANCE_NOISE = lo
 
 
 def distinctness(font, chars, px):
@@ -87,7 +104,8 @@ def distinctness(font, chars, px):
 
 target = distinctness(*SETS["Latin"], LATIN_PX)
 result = {"anchor": f"Latin lowercase at {LATIN_PX} px/em, {TARGET_ERROR:.0%} error", "noise_sd": NOISE,
-          "eye_sigma_px": EYE_SIGMA, "target_distinctness": target, "scripts": {}}
+          "eye_sigma_px": EYE_SIGMA,
+          "glance_sigma_em": GLANCE_SIGMA_EM, "glance_noise_sd": GLANCE_NOISE, "target_distinctness": target, "scripts": {}}
 for name, (font, chars) in SETS.items():
     curve = {px: distinctness(font, chars, px) for px in SIZES}
     ok = [px for px, v in curve.items() if v >= target]

@@ -43,7 +43,7 @@
  "structures": {
   "block": {
    "comfortable_px_per_em": 19,
-   "steps_optimised": 4,
+   "steps_optimised": "30 outer x 10 L-BFGS",
    "mean_px2_per_element": {
     "ours": 564.7032601581433,
     "latin": 524.3893239992217,
@@ -158,117 +158,117 @@
    ]
   },
   "baseline": {
-   "comfortable_px_per_em": 23,
-   "steps_optimised": 4,
+   "comfortable_px_per_em": 19,
+   "steps_optimised": "30 outer x 10 L-BFGS",
    "mean_px2_per_element": {
-    "ours": 715.4523181970955,
+    "ours": 493.99310113035324,
     "latin": 524.3893239992217,
-    "ratio": 1.3643533257709064
+    "ratio": 0.9420350081938099
    },
    "most_frequent": [
     {
      "syllable": "te",
      "kind": "B",
      "share": 0.035,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 435.2
     },
     {
      "syllable": "na",
      "kind": "B",
      "share": 0.0243,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 538.5
     },
     {
      "syllable": "mi",
      "kind": "B",
      "share": 0.0241,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 540.9
     },
     {
      "syllable": "to",
      "kind": "B",
      "share": 0.0208,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 433.7
     },
     {
      "syllable": "le",
      "kind": "B",
      "share": 0.0198,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 385.8
     },
     {
      "syllable": "sen",
      "kind": "B",
      "share": 0.0194,
-     "ours_px2": 868,
+     "ours_px2": 598,
      "latin_px2": 764.7
     },
     {
      "syllable": "ji",
      "kind": "B",
      "share": 0.0183,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 240.1
     },
     {
      "syllable": "o",
      "kind": "B",
      "share": 0.0182,
-     "ours_px2": 279,
+     "ours_px2": 182,
      "latin_px2": 264.3
     },
     {
      "syllable": "a",
      "kind": "B",
      "share": 0.0181,
-     "ours_px2": 279,
+     "ours_px2": 182,
      "latin_px2": 264.8
     },
     {
      "syllable": "su",
      "kind": "B",
      "share": 0.0179,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 498.9
     },
     {
      "syllable": "fe",
      "kind": "B",
      "share": 0.0173,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 417.9
     },
     {
      "syllable": "lo",
      "kind": "B",
      "share": 0.0149,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 384.4
     },
     {
      "syllable": "ka",
      "kind": "B",
      "share": 0.0141,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 507.3
     },
     {
      "syllable": "ki",
      "kind": "B",
      "share": 0.0141,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 370.2
     },
     {
      "syllable": "ta",
      "kind": "B",
      "share": 0.0135,
-     "ours_px2": 713,
+     "ours_px2": 494,
      "latin_px2": 434.2
     }
    ]

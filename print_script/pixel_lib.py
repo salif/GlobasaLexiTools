@@ -10,6 +10,7 @@ import glyph_lib as GL
 
 MIN_HOLE = 2
 MAX_PARTS = 2                 # separate parts (calibrate_sdf.py: Latin i j, Kana ハ ニ)
+MAX_GENUS = 2                 # counters (user: genus limited to what two strokes take, one closed counter each)
 MAX_CORNERS = 4               # easy to write (user): at most this many corners
 CORNER_DEG = 35               # a turn of at least this between digital straight segments is a corner
 MIN_TURN_DEG = 20             # no near-retrace; sharp apexes like A (~40 deg) stay allowed (user)
@@ -56,6 +57,36 @@ def path_geometry(g):
     return corners, sharpest, t
 
 
+def open_counters(ink, max_genus=MAX_GENUS):
+    """Lower the genus to max_genus by opening counters, the smallest first, each by removing ONE ink pixel
+    on its rim that opens it without splitting the glyph (human simplification: remove a feature)."""
+    import scipy.ndimage
+    ink = ink.astype(bool).copy()
+
+    def counters(m):
+        bg, nb = scipy.ndimage.label(~m)
+        edge = set(np.unique(np.concatenate([bg[0], bg[-1], bg[:, 0], bg[:, -1]])))
+        return bg, [i for i in range(1, nb + 1) if i not in edge]
+
+    def parts(m):
+        return scipy.ndimage.label(m, structure=np.ones((3, 3)))[1]
+    p0 = parts(ink)
+    while True:
+        bg, holes = counters(ink)
+        if len(holes) <= max_genus:
+            return ink
+        holes.sort(key=lambda i: (bg == i).sum())
+        rim = scipy.ndimage.binary_dilation(bg == holes[0]) & ink
+        for y, x in zip(*np.nonzero(rim)):
+            trial = ink.copy()
+            trial[y, x] = False
+            if len(counters(trial)[1]) == len(holes) - 1 and parts(trial) <= p0:
+                ink = trial
+                break
+        else:
+            return ink                                          # (fallback: no single pixel opens it)
+
+
 def valid(g, part):
     """Hard constraints for one glyph (empty grids only for the empty symbol)."""
     if g.sum() == 0:
@@ -82,7 +113,7 @@ def valid(g, part):
     # counters: background components not touching the border must have >= MIN_HOLE pixels
     bg = ~g.astype(bool)
     lab = np.zeros(g.shape, dtype=int)
-    n = 0
+    n, genus = 0, 0
     for y in range(g.shape[0]):
         for x in range(g.shape[1]):
             if bg[y, x] and not lab[y, x]:
@@ -100,6 +131,9 @@ def valid(g, part):
                             stack.append((ny, nx))
                 if not edge and size < MIN_HOLE:
                     return False
+                genus += not edge
+    if genus > MAX_GENUS:
+        return False
     corners, sharpest, _ = path_geometry(g)                              # easy to write
     if corners > MAX_CORNERS or sharpest < MIN_TURN_DEG:
         return False

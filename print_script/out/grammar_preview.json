@@ -1,276 +1,200 @@
 [
  {
   "name": "sampled spirit 29",
-  "total": 146.47,
+  "total": 137.04400000000004,
   "score": {
-   "misses": 14,
-   "simplicity": 2.55,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.626,
-   "word_px": 19.2,
+   "misses": 13,
+   "simplicity": 2.83,
+   "coherence_bits": 40.0,
+   "eye_movement_vs_latin": 0.648,
+   "word_px": 19.9,
    "layout": {
     "vowel": "above",
     "medial": "below",
     "coda_sign": "below",
     "coda_form": "beside"
    },
-   "wasted_space": 0.13
+   "wasted_space": 0.058
   },
   "spirit": "bowl+diagonal+hook+sweep+vertical | frame 3x4 | crossings | mixing | curve 0.8 second 0.6 | cell 11x12, marks 5 px | layout: vowel above, medial below, coda sign below, coda form beside"
  },
  {
-  "name": "sampled spirit 23",
-  "total": 146.59199999999998,
+  "name": "sampled spirit 18",
+  "total": 137.50900000000001,
   "score": {
-   "misses": 14,
-   "simplicity": 2.87,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.533,
-   "word_px": 16.4,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "below",
-    "coda_form": "beside"
-   },
-   "wasted_space": 0.141
-  },
-  "spirit": "bowl+diagonal+hook | frame 3x4 | no crossings | no mixing | curve 0.3 second 0.3 | cell 9x12, marks 4 px | layout: vowel above, medial below, coda sign below, coda form beside"
- },
- {
-  "name": "sampled spirit 10",
-  "total": 146.656,
-  "score": {
-   "misses": 14,
-   "simplicity": 2.85,
+   "misses": 13,
+   "simplicity": 3.26,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.519,
-   "word_px": 15.9,
-   "layout": {
-    "vowel": "below",
-    "medial": "below",
-    "coda_sign": "above",
-    "coda_form": "below"
-   },
-   "wasted_space": 0.137
-  },
-  "spirit": "bowl+circle+diagonal+horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 4 px | layout: vowel below, medial below, coda sign above, coda form below"
- },
- {
-  "name": "Kana-like: Yong strokes, sweeps, hooks",
-  "total": 146.834,
-  "score": {
-   "misses": 14,
-   "simplicity": 3.12,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.535,
-   "word_px": 16.4,
+   "eye_movement_vs_latin": 0.655,
+   "word_px": 20.1,
    "layout": {
     "vowel": "above",
-    "medial": "below",
+    "medial": "above",
     "coda_sign": "above",
     "coda_form": "beside"
    },
-   "wasted_space": 0.135
+   "wasted_space": 0.058
   },
-  "spirit": "hook+horizontal+sweep+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
- },
- {
-  "name": "sampled spirit 31",
-  "total": 146.906,
-  "score": {
-   "misses": 14,
-   "simplicity": 2.58,
-   "coherence_bits": 46.4,
-   "eye_movement_vs_latin": 0.598,
-   "word_px": 18.4,
-   "layout": {
-    "vowel": "below",
-    "medial": "above",
-    "coda_sign": "below",
-    "coda_form": "below"
-   },
-   "wasted_space": 0.136
-  },
-  "spirit": "bowl+diagonal+horizontal+sweep+vertical | headline | frame 3x4 | crossings | mixing | curve 0.0 second 0.6 | cell 9x12, marks 6 px | layout: vowel below, medial above, coda sign below, coda form below"
+  "spirit": "bowl+diagonal+hook+sweep | frame 3x4 | crossings | mixing | curve 0.0 second 1.2 | cell 11x12, marks 5 px | layout: vowel above, medial above, coda sign above, coda form beside"
  },
  {
   "name": "sampled spirit 32",
-  "total": 146.917,
+  "total": 146.80700000000002,
   "score": {
    "misses": 14,
-   "simplicity": 2.57,
-   "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.671,
-   "word_px": 20.6,
+   "simplicity": 2.8,
+   "coherence_bits": 46.4,
+   "eye_movement_vs_latin": 0.581,
+   "word_px": 17.8,
    "layout": {
     "vowel": "above",
     "medial": "below",
     "coda_sign": "above",
     "coda_form": "beside"
    },
-   "wasted_space": 0.064
+   "wasted_space": 0.058
   },
   "spirit": "bowl+circle+diagonal+hook+horizontal+sweep | frame 3x4 | crossings | no mixing | curve 0.3 second 0.3 | cell 11x12, marks 4 px | layout: vowel above, medial below, coda sign above, coda form beside"
  },
  {
   "name": "sampled spirit 26",
-  "total": 146.945,
+  "total": 156.982,
   "score": {
-   "misses": 14,
-   "simplicity": 2.79,
+   "misses": 15,
+   "simplicity": 2.75,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.596,
-   "word_px": 18.3,
+   "eye_movement_vs_latin": 0.651,
+   "word_px": 20.0,
    "layout": {
     "vowel": "below",
     "medial": "below",
     "coda_sign": "above",
     "coda_form": "beside"
    },
-   "wasted_space": 0.125
+   "wasted_space": 0.059
   },
   "spirit": "bowl+horizontal+sweep+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.3 | cell 11x12, marks 5 px | layout: vowel below, medial below, coda sign above, coda form beside"
  },
  {
-  "name": "sampled spirit 21",
-  "total": 147.07,
-  "score": {
-   "misses": 14,
-   "simplicity": 2.95,
-   "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.586,
-   "word_px": 18.0,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "below",
-    "coda_form": "beside"
-   },
-   "wasted_space": 0.13
-  },
-  "spirit": "bowl+circle+horizontal+sweep+vertical | headline | frame 3x3 | no crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 6 px | layout: vowel above, medial below, coda sign below, coda form beside"
- },
- {
-  "name": "Brahmic-like: headline, stems, bowls, loops",
-  "total": 147.108,
-  "score": {
-   "misses": 14,
-   "simplicity": 3.11,
-   "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.558,
-   "word_px": 17.1,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "above",
-    "coda_form": "beside"
-   },
-   "wasted_space": 0.136
-  },
-  "spirit": "bowl+circle+horizontal+vertical | headline | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
- },
- {
-  "name": "sampled spirit 28",
-  "total": 147.204,
-  "score": {
-   "misses": 14,
-   "simplicity": 3.2,
-   "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.549,
-   "word_px": 16.9,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "above",
-    "coda_form": "below"
-   },
-   "wasted_space": 0.153
-  },
-  "spirit": "bowl+circle+diagonal+hook+horizontal+vertical | frame 3x4 | no crossings | mixing | curve 0.3 second 1.2 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form below"
- },
- {
   "name": "sampled spirit 22",
-  "total": 147.20600000000002,
+  "total": 177.49500000000003,
   "score": {
-   "misses": 14,
-   "simplicity": 3.03,
+   "misses": 17,
+   "simplicity": 3.46,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.602,
-   "word_px": 18.5,
+   "eye_movement_vs_latin": 0.575,
+   "word_px": 17.7,
    "layout": {
     "vowel": "below",
     "medial": "below",
     "coda_sign": "below",
     "coda_form": "beside"
    },
-   "wasted_space": 0.122
+   "wasted_space": 0.12
   },
   "spirit": "circle+horizontal+sweep+vertical | frame 3x3 | crossings | mixing | curve 0.8 second 0.3 | cell 11x12, marks 4 px | layout: vowel below, medial below, coda sign below, coda form beside"
  },
  {
-  "name": "sampled spirit 18",
-  "total": 147.456,
+  "name": "sampled spirit 31",
+  "total": 186.69699999999997,
   "score": {
-   "misses": 14,
-   "simplicity": 3.23,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.641,
-   "word_px": 19.7,
-   "layout": {
-    "vowel": "above",
-    "medial": "above",
-    "coda_sign": "above",
-    "coda_form": "beside"
-   },
-   "wasted_space": 0.129
-  },
-  "spirit": "bowl+diagonal+hook+sweep | frame 3x4 | crossings | mixing | curve 0.0 second 1.2 | cell 11x12, marks 5 px | layout: vowel above, medial above, coda sign above, coda form beside"
- },
- {
-  "name": "sampled spirit 3",
-  "total": 147.53,
-  "score": {
-   "misses": 14,
-   "simplicity": 3.55,
+   "misses": 18,
+   "simplicity": 2.64,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.558,
-   "word_px": 17.1,
+   "eye_movement_vs_latin": 0.571,
+   "word_px": 17.5,
    "layout": {
     "vowel": "below",
     "medial": "above",
+    "coda_sign": "below",
+    "coda_form": "below"
+   },
+   "wasted_space": 0.134
+  },
+  "spirit": "bowl+diagonal+horizontal+sweep+vertical | headline | frame 3x4 | crossings | mixing | curve 0.0 second 0.6 | cell 9x12, marks 6 px | layout: vowel below, medial above, coda sign below, coda form below"
+ },
+ {
+  "name": "sampled spirit 17",
+  "total": 207.751,
+  "score": {
+   "misses": 20,
+   "simplicity": 3.9,
+   "coherence_bits": 20.0,
+   "eye_movement_vs_latin": 0.614,
+   "word_px": 18.8,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
     "coda_sign": "above",
     "coda_form": "below"
    },
-   "wasted_space": 0.13
+   "wasted_space": 0.127
   },
-  "spirit": "bowl+horizontal+sweep+vertical | frame 3x4 | no crossings | no mixing | curve 0.8 second 0.3 | cell 9x12, marks 6 px | layout: vowel below, medial above, coda sign above, coda form below"
+  "spirit": "bowl+sweep | frame 3x3 | no crossings | mixing | curve 0.8 second 0.3 | cell 11x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form below"
  },
  {
   "name": "sampled spirit 34",
-  "total": 147.84,
+  "total": 237.592,
   "score": {
-   "misses": 14,
-   "simplicity": 3.55,
+   "misses": 23,
+   "simplicity": 3.46,
    "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.703,
-   "word_px": 21.6,
+   "eye_movement_vs_latin": 0.675,
+   "word_px": 20.7,
    "layout": {
     "vowel": "above",
     "medial": "above",
     "coda_sign": "below",
     "coda_form": "below"
    },
-   "wasted_space": 0.125
+   "wasted_space": 0.119
   },
   "spirit": "sweep+vertical | headline | frame 3x4 | crossings | no mixing | curve 0.8 second 1.2 | cell 11x12, marks 6 px | layout: vowel above, medial above, coda sign below, coda form below"
  },
  {
-  "name": "sampled spirit 17",
-  "total": 147.902,
+  "name": "sampled spirit 3",
+  "total": 237.61700000000002,
   "score": {
-   "misses": 14,
-   "simplicity": 3.95,
+   "misses": 23,
+   "simplicity": 3.86,
+   "coherence_bits": 40.0,
+   "eye_movement_vs_latin": 0.511,
+   "word_px": 15.7,
+   "layout": {
+    "vowel": "below",
+    "medial": "above",
+    "coda_sign": "above",
+    "coda_form": "below"
+   },
+   "wasted_space": 0.134
+  },
+  "spirit": "bowl+horizontal+sweep+vertical | frame 3x4 | no crossings | no mixing | curve 0.8 second 0.3 | cell 9x12, marks 6 px | layout: vowel below, medial above, coda sign above, coda form below"
+ },
+ {
+  "name": "sampled spirit 33",
+  "total": 237.624,
+  "score": {
+   "misses": 23,
+   "simplicity": 3.06,
+   "coherence_bits": 46.4,
+   "eye_movement_vs_latin": 0.657,
+   "word_px": 20.2,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "below",
+    "coda_form": "below"
+   },
+   "wasted_space": 0.117
+  },
+  "spirit": "bowl+diagonal+hook+horizontal+sweep+vertical | frame 2x3 | crossings | no mixing | curve 0.0 second 0.6 | cell 11x12, marks 6 px | layout: vowel above, medial below, coda sign below, coda form below"
+ },
+ {
+  "name": "sampled spirit 5",
+  "total": 256.935,
+  "score": {
+   "misses": 25,
+   "simplicity": 3.01,
    "coherence_bits": 20.0,
    "eye_movement_vs_latin": 0.633,
    "word_px": 19.4,
@@ -280,153 +204,304 @@
     "coda_sign": "above",
     "coda_form": "below"
    },
-   "wasted_space": 0.129
-  },
-  "spirit": "bowl+sweep | frame 3x3 | no crossings | mixing | curve 0.8 second 0.3 | cell 11x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form below"
- },
- {
-  "name": "sampled spirit 33",
-  "total": 147.98800000000003,
-  "score": {
-   "misses": 14,
-   "simplicity": 3.11,
-   "coherence_bits": 46.4,
-   "eye_movement_vs_latin": 0.718,
-   "word_px": 22.1,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "below",
-    "coda_form": "below"
-   },
    "wasted_space": 0.12
-  },
-  "spirit": "bowl+diagonal+hook+horizontal+sweep+vertical | frame 2x3 | crossings | no mixing | curve 0.0 second 0.6 | cell 11x12, marks 6 px | layout: vowel above, medial below, coda sign below, coda form below"
- },
- {
-  "name": "sampled spirit 5",
-  "total": 157.025,
-  "score": {
-   "misses": 15,
-   "simplicity": 2.87,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.676,
-   "word_px": 20.8,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "above",
-    "coda_form": "below"
-   },
-   "wasted_space": 0.125
   },
   "spirit": "horizontal+sweep | frame 3x3 | no crossings | no mixing | curve 0.3 second 0.3 | cell 11x12, marks 6 px | layout: vowel above, medial below, coda sign above, coda form below"
  },
  {
   "name": "sampled spirit 27",
-  "total": 168.074,
+  "total": 257.96500000000003,
   "score": {
-   "misses": 16,
-   "simplicity": 3.69,
+   "misses": 25,
+   "simplicity": 3.64,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.682,
-   "word_px": 20.9,
+   "eye_movement_vs_latin": 0.633,
+   "word_px": 19.4,
    "layout": {
     "vowel": "below",
     "medial": "below",
     "coda_sign": "below",
     "coda_form": "beside"
    },
-   "wasted_space": 0.058
+   "wasted_space": 0.12
   },
   "spirit": "bowl+circle+diagonal+vertical | frame 2x3 | crossings | mixing | curve 0.0 second 1.2 | cell 11x12, marks 5 px | layout: vowel below, medial below, coda sign below, coda form beside"
  },
  {
-  "name": "sampled spirit 39",
-  "total": 168.45600000000002,
+  "name": "Kana-like: Yong strokes, sweeps, hooks",
+  "total": 266.934,
   "score": {
-   "misses": 16,
-   "simplicity": 2.93,
-   "coherence_bits": 51.7,
-   "eye_movement_vs_latin": 0.716,
-   "word_px": 22.0,
-   "layout": {
-    "kind": "block-stack",
-    "bw": 15,
-    "bh": 17,
-    "v": 5,
-    "ch": 5
-   },
-   "wasted_space": 0.304
-  },
-  "spirit": "bowl+diagonal+hook+horizontal+sweep+vertical | frame 3x3 | block-stack 15x17 px, vowel 5 px, coda row 5 px"
- },
- {
-  "name": "Hangul-like: jamo strokes, circle",
-  "total": 196.47400000000002,
-  "score": {
-   "misses": 19,
-   "simplicity": 2.74,
+   "misses": 26,
+   "simplicity": 3.21,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.513,
-   "word_px": 15.8,
+   "eye_movement_vs_latin": 0.508,
+   "word_px": 15.6,
    "layout": {
     "vowel": "above",
     "medial": "below",
     "coda_sign": "above",
     "coda_form": "beside"
    },
-   "wasted_space": 0.123
+   "wasted_space": 0.128
   },
-  "spirit": "circle+diagonal+horizontal+vertical | frame 3x3 | no crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
+  "spirit": "hook+horizontal+sweep+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
  },
  {
-  "name": "Latin-like: stems, bowls, arches",
-  "total": 197.07699999999997,
+  "name": "sampled spirit 10",
+  "total": 276.96,
   "score": {
-   "misses": 19,
-   "simplicity": 3.42,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.523,
-   "word_px": 16.1,
+   "misses": 27,
+   "simplicity": 3.19,
+   "coherence_bits": 46.4,
+   "eye_movement_vs_latin": 0.488,
+   "word_px": 15.0,
+   "layout": {
+    "vowel": "below",
+    "medial": "below",
+    "coda_sign": "above",
+    "coda_form": "below"
+   },
+   "wasted_space": 0.134
+  },
+  "spirit": "bowl+circle+diagonal+horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 4 px | layout: vowel below, medial below, coda sign above, coda form below"
+ },
+ {
+  "name": "sampled spirit 28",
+  "total": 277.565,
+  "score": {
+   "misses": 27,
+   "simplicity": 3.58,
+   "coherence_bits": 51.7,
+   "eye_movement_vs_latin": 0.511,
+   "word_px": 15.7,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "above",
+    "coda_form": "below"
+   },
+   "wasted_space": 0.132
+  },
+  "spirit": "bowl+circle+diagonal+hook+horizontal+vertical | frame 3x4 | no crossings | mixing | curve 0.3 second 1.2 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form below"
+ },
+ {
+  "name": "sampled spirit 21",
+  "total": 287.267,
+  "score": {
+   "misses": 28,
+   "simplicity": 3.21,
+   "coherence_bits": 40.0,
+   "eye_movement_vs_latin": 0.571,
+   "word_px": 17.5,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "below",
+    "coda_form": "beside"
+   },
+   "wasted_space": 0.134
+  },
+  "spirit": "bowl+circle+horizontal+sweep+vertical | headline | frame 3x3 | no crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 6 px | layout: vowel above, medial below, coda sign below, coda form beside"
+ },
+ {
+  "name": "Brahmic-like: headline, stems, bowls, loops",
+  "total": 297.152,
+  "score": {
+   "misses": 29,
+   "simplicity": 3.21,
+   "coherence_bits": 40.0,
+   "eye_movement_vs_latin": 0.548,
+   "word_px": 16.8,
    "layout": {
     "vowel": "above",
     "medial": "below",
     "coda_sign": "above",
     "coda_form": "beside"
    },
-   "wasted_space": 0.136
+   "wasted_space": 0.134
   },
-  "spirit": "bowl+horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
+  "spirit": "bowl+circle+horizontal+vertical | headline | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
  },
  {
   "name": "sampled spirit 9",
-  "total": 228.135,
+  "total": 297.967,
   "score": {
-   "misses": 22,
-   "simplicity": 4.26,
+   "misses": 29,
+   "simplicity": 4.14,
    "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.611,
-   "word_px": 18.8,
+   "eye_movement_vs_latin": 0.602,
+   "word_px": 18.5,
    "layout": {
     "vowel": "below",
     "medial": "above",
     "coda_sign": "below",
     "coda_form": "beside"
    },
-   "wasted_space": 0.062
+   "wasted_space": 0.061
   },
   "spirit": "bowl+circle+hook+horizontal | frame 3x3 | crossings | mixing | curve 0.3 second 1.2 | cell 11x12, marks 4 px | layout: vowel below, medial above, coda sign below, coda form beside"
  },
  {
-  "name": "sampled spirit 2",
-  "total": 228.244,
+  "name": "sampled spirit 23",
+  "total": 316.146,
   "score": {
-   "misses": 22,
-   "simplicity": 3.26,
+   "misses": 31,
+   "simplicity": 2.75,
+   "coherence_bits": 31.7,
+   "eye_movement_vs_latin": 0.478,
+   "word_px": 14.7,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "below",
+    "coda_form": "beside"
+   },
+   "wasted_space": 0.124
+  },
+  "spirit": "bowl+diagonal+hook | frame 3x4 | no crossings | no mixing | curve 0.3 second 0.3 | cell 9x12, marks 4 px | layout: vowel above, medial below, coda sign below, coda form beside"
+ },
+ {
+  "name": "Latin-like: stems, bowls, arches",
+  "total": 316.896,
+  "score": {
+   "misses": 31,
+   "simplicity": 3.35,
+   "coherence_bits": 31.7,
+   "eye_movement_vs_latin": 0.502,
+   "word_px": 15.4,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "above",
+    "coda_form": "beside"
+   },
+   "wasted_space": 0.134
+  },
+  "spirit": "bowl+horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
+ },
+ {
+  "name": "Square: cardinal lines only",
+  "total": 325.921,
+  "score": {
+   "misses": 32,
+   "simplicity": 2.63,
+   "coherence_bits": 20.0,
+   "eye_movement_vs_latin": 0.499,
+   "word_px": 15.3,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "above",
+    "coda_form": "beside"
+   },
+   "wasted_space": 0.132
+  },
+  "spirit": "horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
+ },
+ {
+  "name": "Hangul-like: jamo strokes, circle",
+  "total": 326.33299999999997,
+  "score": {
+   "misses": 32,
+   "simplicity": 2.61,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.685,
-   "word_px": 21.0,
+   "eye_movement_vs_latin": 0.506,
+   "word_px": 15.5,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "above",
+    "coda_form": "beside"
+   },
+   "wasted_space": 0.131
+  },
+  "spirit": "circle+diagonal+horizontal+vertical | frame 3x3 | no crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
+ },
+ {
+  "name": "Runic: stems and diagonals",
+  "total": 335.75,
+  "score": {
+   "misses": 33,
+   "simplicity": 2.31,
+   "coherence_bits": 20.0,
+   "eye_movement_vs_latin": 0.572,
+   "word_px": 17.6,
+   "layout": {
+    "vowel": "above",
+    "medial": "below",
+    "coda_sign": "above",
+    "coda_form": "beside"
+   },
+   "wasted_space": 0.06
+  },
+  "spirit": "diagonal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
+ },
+ {
+  "name": "sampled spirit 7",
+  "total": 336.022,
+  "score": {
+   "misses": 33,
+   "simplicity": 3.07,
+   "coherence_bits": 20.0,
+   "eye_movement_vs_latin": 0.433,
+   "word_px": 13.3,
+   "layout": {
+    "vowel": "below",
+    "medial": "above",
+    "coda_sign": "above",
+    "coda_form": "below"
+   },
+   "wasted_space": 0.129
+  },
+  "spirit": "diagonal+hook | frame 2x3 | crossings | mixing | curve 0.8 second 0.3 | cell 7x12, marks 5 px | layout: vowel below, medial above, coda sign above, coda form below"
+ },
+ {
+  "name": "sampled spirit 37",
+  "total": 336.491,
+  "score": {
+   "misses": 33,
+   "simplicity": 3.12,
+   "coherence_bits": 20.0,
+   "eye_movement_vs_latin": 0.521,
+   "word_px": 16.0,
+   "layout": {
+    "vowel": "above",
+    "medial": "above",
+    "coda_sign": "above",
+    "coda_form": "below"
+   },
+   "wasted_space": 0.122
+  },
+  "spirit": "bowl+circle+horizontal | frame 3x3 | no crossings | no mixing | curve 0.0 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial above, coda sign above, coda form below"
+ },
+ {
+  "name": "sampled spirit 24",
+  "total": 337.502,
+  "score": {
+   "misses": 33,
+   "simplicity": 4.34,
+   "coherence_bits": 31.7,
+   "eye_movement_vs_latin": 0.469,
+   "word_px": 14.4,
+   "layout": {
+    "vowel": "below",
+    "medial": "above",
+    "coda_sign": "above",
+    "coda_form": "beside"
+   },
+   "wasted_space": 0.061
+  },
+  "spirit": "circle+hook+vertical | frame 3x4 | no crossings | no mixing | curve 0.3 second 1.2 | cell 9x12, marks 4 px | layout: vowel below, medial above, coda sign above, coda form beside"
+ },
+ {
+  "name": "sampled spirit 2",
+  "total": 397.944,
+  "score": {
+   "misses": 39,
+   "simplicity": 3.14,
+   "coherence_bits": 40.0,
+   "eye_movement_vs_latin": 0.649,
+   "word_px": 19.9,
    "layout": {
     "kind": "block-side",
     "bw": 15,
@@ -439,229 +514,14 @@
   "spirit": "bowl+circle+diagonal+hook | frame 3x3 | block-side 15x13 px, vowel 4 px, coda row 4 px"
  },
  {
-  "name": "Runic: stems and diagonals",
-  "total": 255.903,
-  "score": {
-   "misses": 25,
-   "simplicity": 2.45,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.535,
-   "word_px": 16.4,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "above",
-    "coda_form": "beside"
-   },
-   "wasted_space": 0.126
-  },
-  "spirit": "diagonal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
- },
- {
-  "name": "Hangul-like block: jamo strokes, circle, vowel beside",
-  "total": 257.642,
-  "score": {
-   "misses": 25,
-   "simplicity": 2.8,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.694,
-   "word_px": 21.3,
-   "layout": {
-    "kind": "block-side",
-    "bw": 15,
-    "bh": 17,
-    "v": 5,
-    "ch": 5
-   },
-   "wasted_space": 0.246
-  },
-  "spirit": "circle+diagonal+horizontal+vertical | frame 3x3 | block-side 15x17 px, vowel 5 px, coda row 5 px"
- },
- {
-  "name": "sampled spirit 37",
-  "total": 266.67299999999994,
-  "score": {
-   "misses": 26,
-   "simplicity": 3.14,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.59,
-   "word_px": 18.1,
-   "layout": {
-    "vowel": "above",
-    "medial": "above",
-    "coda_sign": "above",
-    "coda_form": "below"
-   },
-   "wasted_space": 0.061
-  },
-  "spirit": "bowl+circle+horizontal | frame 3x3 | no crossings | no mixing | curve 0.0 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial above, coda sign above, coda form below"
- },
- {
-  "name": "Square: cardinal lines only",
-  "total": 306.41499999999996,
-  "score": {
-   "misses": 30,
-   "simplicity": 2.98,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.526,
-   "word_px": 16.1,
-   "layout": {
-    "vowel": "above",
-    "medial": "below",
-    "coda_sign": "above",
-    "coda_form": "beside"
-   },
-   "wasted_space": 0.135
-  },
-  "spirit": "horizontal+vertical | frame 3x3 | crossings | mixing | curve 0.3 second 0.6 | cell 9x12, marks 5 px | layout: vowel above, medial below, coda sign above, coda form beside"
- },
- {
-  "name": "sampled spirit 13",
-  "total": 308.275,
-  "score": {
-   "misses": 30,
-   "simplicity": 3.4,
-   "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.611,
-   "word_px": 18.8,
-   "layout": {
-    "kind": "block-stack",
-    "bw": 13,
-    "bh": 15,
-    "v": 5,
-    "ch": 5
-   },
-   "wasted_space": 0.34
-  },
-  "spirit": "bowl+diagonal+horizontal+sweep | frame 3x3 | block-stack 13x15 px, vowel 5 px, coda row 5 px"
- },
- {
-  "name": "sampled spirit 15",
-  "total": 308.70500000000004,
-  "score": {
-   "misses": 30,
-   "simplicity": 3.91,
-   "coherence_bits": 46.4,
-   "eye_movement_vs_latin": 0.582,
-   "word_px": 17.9,
-   "layout": {
-    "kind": "block-side",
-    "bw": 13,
-    "bh": 13,
-    "v": 6,
-    "ch": 5
-   },
-   "wasted_space": 0.319
-  },
-  "spirit": "bowl+diagonal+hook+horizontal+sweep | frame 3x4 | block-side 13x13 px, vowel 6 px, coda row 5 px"
- },
- {
-  "name": "sampled spirit 24",
-  "total": 317.855,
-  "score": {
-   "misses": 31,
-   "simplicity": 4.48,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.511,
-   "word_px": 15.7,
-   "layout": {
-    "vowel": "below",
-    "medial": "above",
-    "coda_sign": "above",
-    "coda_form": "beside"
-   },
-   "wasted_space": 0.062
-  },
-  "spirit": "circle+hook+vertical | frame 3x4 | no crossings | no mixing | curve 0.3 second 1.2 | cell 9x12, marks 4 px | layout: vowel below, medial above, coda sign above, coda form beside"
- },
- {
-  "name": "sampled spirit 11",
-  "total": 327.276,
-  "score": {
-   "misses": 32,
-   "simplicity": 3.02,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.527,
-   "word_px": 16.2,
-   "layout": {
-    "kind": "block-stack",
-    "bw": 11,
-    "bh": 13,
-    "v": 5,
-    "ch": 4
-   },
-   "wasted_space": 0.329
-  },
-  "spirit": "bowl+diagonal+horizontal | frame 3x4 | block-stack 11x13 px, vowel 5 px, coda row 4 px"
- },
- {
-  "name": "sampled spirit 7",
-  "total": 336.356,
-  "score": {
-   "misses": 33,
-   "simplicity": 3.36,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.44,
-   "word_px": 13.5,
-   "layout": {
-    "vowel": "below",
-    "medial": "above",
-    "coda_sign": "above",
-    "coda_form": "below"
-   },
-   "wasted_space": 0.132
-  },
-  "spirit": "diagonal+hook | frame 2x3 | crossings | mixing | curve 0.8 second 0.3 | cell 7x12, marks 5 px | layout: vowel below, medial above, coda sign above, coda form below"
- },
- {
-  "name": "sampled spirit 25",
-  "total": 337.73900000000003,
-  "score": {
-   "misses": 33,
-   "simplicity": 3.73,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.513,
-   "word_px": 15.8,
-   "layout": {
-    "kind": "block-side",
-    "bw": 11,
-    "bh": 15,
-    "v": 4,
-    "ch": 5
-   },
-   "wasted_space": 0.27
-  },
-  "spirit": "bowl+horizontal+sweep | frame 3x4 | block-side 11x15 px, vowel 4 px, coda row 5 px"
- },
- {
-  "name": "sampled spirit 38",
-  "total": 348.01800000000003,
-  "score": {
-   "misses": 34,
-   "simplicity": 3.3,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.683,
-   "word_px": 21.0,
-   "layout": {
-    "kind": "block-side",
-    "bw": 15,
-    "bh": 15,
-    "v": 5,
-    "ch": 4
-   },
-   "wasted_space": 0.223
-  },
-  "spirit": "circle+diagonal+hook | frame 3x4 | block-side 15x15 px, vowel 5 px, coda row 4 px"
- },
- {
   "name": "sampled spirit 20",
-  "total": 367.793,
+  "total": 407.86299999999994,
   "score": {
-   "misses": 36,
-   "simplicity": 2.75,
+   "misses": 40,
+   "simplicity": 2.89,
    "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.695,
-   "word_px": 21.3,
+   "eye_movement_vs_latin": 0.681,
+   "word_px": 20.9,
    "layout": {
     "kind": "block-side",
     "bw": 15,
@@ -674,74 +534,34 @@
   "spirit": "bowl+diagonal+hook+horizontal+sweep | frame 3x3 | block-side 15x13 px, vowel 5 px, coda row 4 px"
  },
  {
-  "name": "sampled spirit 4",
-  "total": 368.702,
+  "name": "sampled spirit 25",
+  "total": 437.649,
   "score": {
-   "misses": 36,
-   "simplicity": 4.2,
-   "coherence_bits": 46.4,
-   "eye_movement_vs_latin": 0.527,
-   "word_px": 16.2,
-   "layout": {
-    "kind": "block-side",
-    "bw": 11,
-    "bh": 13,
-    "v": 5,
-    "ch": 5
-   },
-   "wasted_space": 0.313
-  },
-  "spirit": "bowl+diagonal+hook+horizontal+vertical | frame 2x3 | block-side 11x13 px, vowel 5 px, coda row 5 px"
- },
- {
-  "name": "sampled spirit 14",
-  "total": 377.19300000000004,
-  "score": {
-   "misses": 37,
-   "simplicity": 3.23,
+   "misses": 43,
+   "simplicity": 3.7,
    "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.499,
-   "word_px": 15.3,
+   "eye_movement_vs_latin": 0.501,
+   "word_px": 15.4,
    "layout": {
     "kind": "block-side",
     "bw": 11,
     "bh": 15,
-    "v": 6,
+    "v": 4,
     "ch": 5
    },
-   "wasted_space": 0.278
+   "wasted_space": 0.27
   },
-  "spirit": "diagonal+horizontal+sweep | frame 3x4 | block-side 11x15 px, vowel 6 px, coda row 5 px"
- },
- {
-  "name": "sampled spirit 6",
-  "total": 388.46000000000004,
-  "score": {
-   "misses": 38,
-   "simplicity": 3.46,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.683,
-   "word_px": 21.0,
-   "layout": {
-    "kind": "block-side",
-    "bw": 15,
-    "bh": 13,
-    "v": 5,
-    "ch": 5
-   },
-   "wasted_space": 0.317
-  },
-  "spirit": "bowl+diagonal+hook+sweep | frame 2x3 | block-side 15x13 px, vowel 5 px, coda row 5 px"
+  "spirit": "bowl+horizontal+sweep | frame 3x4 | block-side 11x15 px, vowel 4 px, coda row 5 px"
  },
  {
   "name": "sampled spirit 1",
-  "total": 408.883,
+  "total": 438.67799999999994,
   "score": {
-   "misses": 40,
-   "simplicity": 4.6,
+   "misses": 43,
+   "simplicity": 4.55,
    "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.611,
-   "word_px": 18.8,
+   "eye_movement_vs_latin": 0.58,
+   "word_px": 17.8,
    "layout": {
     "kind": "block-side",
     "bw": 13,
@@ -754,74 +574,14 @@
   "spirit": "bowl+circle+sweep | frame 2x3 | block-side 13x15 px, vowel 5 px, coda row 5 px"
  },
  {
-  "name": "sampled spirit 19",
-  "total": 427.561,
-  "score": {
-   "misses": 42,
-   "simplicity": 2.5,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.769,
-   "word_px": 23.6,
-   "layout": {
-    "kind": "block-stack",
-    "bw": 15,
-    "bh": 17,
-    "v": 6,
-    "ch": 4
-   },
-   "wasted_space": 0.272
-  },
-  "spirit": "bowl+vertical | frame 3x3 | block-stack 15x17 px, vowel 6 px, coda row 4 px"
- },
- {
-  "name": "sampled spirit 12",
-  "total": 448.82099999999997,
-  "score": {
-   "misses": 44,
-   "simplicity": 3.37,
-   "coherence_bits": 40.0,
-   "eye_movement_vs_latin": 0.755,
-   "word_px": 23.2,
-   "layout": {
-    "kind": "block-stack",
-    "bw": 15,
-    "bh": 15,
-    "v": 5,
-    "ch": 4
-   },
-   "wasted_space": 0.292
-  },
-  "spirit": "circle+diagonal+sweep+vertical | frame 2x3 | block-stack 15x15 px, vowel 5 px, coda row 4 px"
- },
- {
-  "name": "sampled spirit 16",
-  "total": 457.228,
-  "score": {
-   "misses": 45,
-   "simplicity": 3.42,
-   "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.468,
-   "word_px": 14.4,
-   "layout": {
-    "kind": "block-side",
-    "bw": 11,
-    "bh": 15,
-    "v": 6,
-    "ch": 5
-   },
-   "wasted_space": 0.278
-  },
-  "spirit": "bowl+diagonal+hook | frame 2x3 | block-side 11x15 px, vowel 6 px, coda row 5 px"
- },
- {
   "name": "sampled spirit 35",
-  "total": 459.17499999999995,
+  "total": 438.92499999999995,
   "score": {
-   "misses": 45,
-   "simplicity": 4.98,
+   "misses": 43,
+   "simplicity": 4.83,
    "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.606,
-   "word_px": 18.6,
+   "eye_movement_vs_latin": 0.586,
+   "word_px": 18.0,
    "layout": {
     "kind": "block-side",
     "bw": 13,
@@ -834,54 +594,54 @@
   "spirit": "circle+sweep | frame 2x3 | block-side 13x13 px, vowel 5 px, coda row 4 px"
  },
  {
-  "name": "sampled spirit 30",
-  "total": 475.834,
+  "name": "sampled spirit 38",
+  "total": 458.17299999999994,
   "score": {
-   "misses": 47,
-   "simplicity": 2.19,
-   "coherence_bits": 20.0,
-   "eye_movement_vs_latin": 0.482,
-   "word_px": 14.8,
-   "layout": {
-    "kind": "block-side",
-    "bw": 11,
-    "bh": 15,
-    "v": 6,
-    "ch": 5
-   },
-   "wasted_space": 0.278
-  },
-  "spirit": "circle+diagonal+hook | frame 3x3 | block-side 11x15 px, vowel 6 px, coda row 5 px"
- },
- {
-  "name": "sampled spirit 40",
-  "total": 518.107,
-  "score": {
-   "misses": 51,
-   "simplicity": 4.3,
+   "misses": 45,
+   "simplicity": 3.53,
    "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.517,
-   "word_px": 15.9,
+   "eye_movement_vs_latin": 0.668,
+   "word_px": 20.5,
    "layout": {
     "kind": "block-side",
-    "bw": 11,
-    "bh": 17,
+    "bw": 15,
+    "bh": 15,
     "v": 5,
     "ch": 4
    },
-   "wasted_space": 0.196
+   "wasted_space": 0.223
   },
-  "spirit": "circle+diagonal+sweep | frame 2x3 | block-side 11x17 px, vowel 5 px, coda row 4 px"
+  "spirit": "circle+diagonal+hook | frame 3x4 | block-side 15x15 px, vowel 5 px, coda row 4 px"
+ },
+ {
+  "name": "Hangul-like block: jamo strokes, circle, vowel beside",
+  "total": 487.357,
+  "score": {
+   "misses": 48,
+   "simplicity": 2.61,
+   "coherence_bits": 31.7,
+   "eye_movement_vs_latin": 0.675,
+   "word_px": 20.7,
+   "layout": {
+    "kind": "block-side",
+    "bw": 15,
+    "bh": 17,
+    "v": 5,
+    "ch": 5
+   },
+   "wasted_space": 0.246
+  },
+  "spirit": "circle+diagonal+horizontal+vertical | frame 3x3 | block-side 15x17 px, vowel 5 px, coda row 5 px"
  },
  {
   "name": "sampled spirit 36",
-  "total": 538.479,
+  "total": 508.499,
   "score": {
-   "misses": 53,
-   "simplicity": 3.94,
+   "misses": 50,
+   "simplicity": 4.05,
    "coherence_bits": 31.7,
-   "eye_movement_vs_latin": 0.661,
-   "word_px": 20.3,
+   "eye_movement_vs_latin": 0.643,
+   "word_px": 19.7,
    "layout": {
     "kind": "block-side",
     "bw": 15,

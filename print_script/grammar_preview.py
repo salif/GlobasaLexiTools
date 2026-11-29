@@ -2,12 +2,13 @@
 # script, from shared underlying principles as Latin and Kana have; quick previews to check the path).
 # A grammar = a stroke inventory + joining rules + orientation and terminal habits (like Latin's stems,
 # bowls and arches on shared lines, or the Eight Principles of Yong behind Kana and Han). Every letter is
-# 1-2 strokes of its grammar on a 3 x 3 node frame; vowels and marks come from a tiny mark sub-grammar in
-# the same style. A FAST greedy pass (no optimisation): consonants and vowels in order of frequency each
-# take the simplest shape whose confusion with every more frequent letter (pixel reader of script_sizes.py,
-# upright and turned 180 degrees) stays under EPS_PAIR. Rendered as a binary pixel font with a 2 px pen
-# (early system fonts) and a sample line: vowel sign above the consonant, medial subjoined below, final as
-# a half-width form beside it (the Brahmic structure). Four hand-made grammars, for judging the direction.
+# 1-2 strokes of its grammar on a node frame; vowels and signs come from a small mark sub-grammar in the same
+# style. A FAST greedy pass (no optimisation): letters in order of frequency each take the simplest shape
+# whose confusion with every more frequent letter stays under EPS_PAIR, judged by a human letter-
+# identification reader (located features: lines, curves, terminations, intersections; see below), upright,
+# turned and mirrored. Rendering checks keep letters legible at small sizes. Spirits (stroke inventory,
+# frame, joining rules, layout family) are sampled and ranked; each row shows the alphabet, signs, syllable
+# layouts and a sample line in a 2 px pixel font (early system fonts) next to Latin.
 # Writes out/grammar_preview.png.
 import json
 import math
@@ -21,18 +22,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blockgram as B
+import pixel_lib as PL
 import structures as S
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 stats = json.load(open(os.path.join(OUT, "block_stats.json"), encoding="utf8"))
-sizes = json.load(open(os.path.join(OUT, "script_sizes.json"), encoding="utf8"))
-NOISE, EYE = sizes["noise_sd"], sizes["eye_sigma_px"]
-GLANCE_EM, GLANCE_NOISE = sizes["glance_sigma_em"], sizes["glance_noise_sd"]
-# legibility at small sizes (user: stronger constraints): a letter must ALSO be distinct (a) at SMALL x the
-# design size with a 1 px pen (early system fonts at small point sizes), (b) at a glance (coarse low-pass
-# observer calibrated on Latin, script_sizes.py), and (c) keep its topology at the small size (same parts and
-# counters as at the design size: no counter fills in, no strokes merge)
+# legibility at small sizes (user): the letter's topology must survive rendering at SMALL x the design size
+# with a 1 px pen (early system fonts at small point sizes), and strokes must not merge (see views)
 SMALL = .75
 DESIGN_PX_PER_EM = 16                 # the 12 px consonant cell is about .75 em at 16 px/em
 EPS_PAIR = .0025
@@ -229,38 +226,6 @@ def raster(lines, w, h, pen=PEN):
     return (a > .5).astype(np.float32)
 
 
-def blurred(img, sigma=None):
-    sigma = sigma or EYE
-    return scipy.ndimage.gaussian_filter(np.pad(img, int(3 * sigma) + 1), sigma)
-
-
-SHIFT = 1                        # position tolerance in pixels (human letter recognition is position-tolerant)
-
-
-def shift_dist(A, Bb, shift=SHIFT):
-    """Smallest Euclidean distance over small shifts of B (arrays padded, so rolling is safe)."""
-    return min(np.linalg.norm(A - np.roll(np.roll(Bb, dy, 0), dx, 1))
-               for dy in range(-shift, shift + 1) for dx in range(-shift, shift + 1))
-
-
-def confusion(a, b, sigma=None, noise=None, rotated=True):
-    """Reader confusion of two glyphs (position-tolerant), upright and, for boustrophedon, with either turned
-    180 degrees."""
-    noise = noise or NOISE
-    A, Bb = blurred(a, sigma), blurred(b, sigma)
-    d = [shift_dist(A, Bb)]
-    if rotated:
-        d += [shift_dist(A[::-1, ::-1], Bb), shift_dist(A, Bb[::-1, ::-1])]
-    return sum(scipy.stats.norm.cdf(-x / (2 * noise)) for x in d)
-
-
-def coarse(img):
-    """Half resolution, area-averaged (a coarse look at the letter)."""
-    h, w = img.shape
-    p = np.pad(img, ((0, h % 2), (0, w % 2)))
-    return p.reshape(p.shape[0] // 2, 2, p.shape[1] // 2, 2).mean((1, 3))
-
-
 def topo(img):
     _, parts = scipy.ndimage.label(img > .5, structure=np.ones((3, 3)))
     bg, nb = scipy.ndimage.label(img <= .5)
@@ -268,135 +233,182 @@ def topo(img):
     return parts, sum(1 for i in range(1, nb + 1) if i not in edge)
 
 
-GLANCE_SIGMA = math.hypot(EYE, GLANCE_EM * DESIGN_PX_PER_EM)
-
-
 def views(lines, w, h):
-    """The images a letter is judged on: design size (2 px pen), small size (1 px pen), glance."""
+    """Rendering checks (human acuity limits, not letter identification): the letter at the design size
+    (2 px pen) and at SMALL x the size (1 px pen) must show the same topology (no counter fills in, no strokes
+    merge), and strokes must not merge into a thicker spot (no solid 3 x 3 / 2 x 2 block)."""
     big = raster(lines, w, h)
     small = raster(lines, max(3, round(w * SMALL)), max(3, round(h * SMALL)), pen=1)
-    # writable (user): strokes must not merge as if the letter were thicker in a spot: no solid 3 x 3 ink
-    # block with the 2 px pen, no solid 2 x 2 block with the 1 px pen
     thick = bool(scipy.ndimage.minimum_filter(big, 3, mode="constant").any()
                  or scipy.ndimage.minimum_filter(small, 2, mode="constant").any())
-    return {"design": big, "small": small, "coarse": coarse(big), "topology_ok": topo(small) == topo(big) and not thick}
+    return {"design": big, "small": small, "topology_ok": topo(small) == topo(big) and not thick}
 
 
-def distinct(va, vb):
-    """Worst confusion over the three position-tolerant readers: design size, small size, coarse."""
-    return max(confusion(va["design"], vb["design"], noise=NOISE_R["design"]),
-               confusion(va["small"], vb["small"], noise=NOISE_R["small"]),
-               confusion(va["coarse"], vb["coarse"], noise=NOISE_R["coarse"]))
+# ---------------- the human letter-identification reader ----------------
+# Letter similarity as humans identify letters (user: remove readers whose letter perception differs from
+# humans'). Pelli et al. (2006): people do not template-match (ideal observers do); they detect a handful of
+# features and decide from those. The features measured to matter (Fiset et al. 2008, Bubbles; the "ten
+# features" of Wiley et al. 2016): lines by orientation (horizontal, vertical, two slants), curves by the side
+# they open to (left, right, up, down), terminations (free line ends: the most important) and intersections
+# (where strokes meet, cross, or turn sharply). Each feature is located on a 3 x 3 grid of positions (top /
+# middle / bottom x left / centre / right; Gaussian, sigma .25, so position is tolerant). Terminations and
+# intersections are weighted up (Fiset: terminations first). Turns and mirrors are applied to the strokes.
+# Identification error: union bound under independent feature noise, calibrated so Latin lowercase (DejaVu
+# Sans skeletons) has 1% error.
+FEATURE_W = {"lines": 1., "curves": 1., "terminations": 1.5, "intersections": 1.2}
+CURVE_TURN = math.radians(4)             # turning per .05 step above which a stretch counts as curved (radius < ~.7)
 
 
-# V1 complex-cell energy (user: better perceptual metrics): early vision responds to oriented edges,
-# insensitive to their exact phase and position; Gabor filters at 4 orientations (wavelength GABOR_LAMBDA px),
-# response magnitude (quadrature pair, phase-invariant), pooled (Gaussian, sigma GABOR_POOL) and sampled at
-# stride 2: the C1 stage of HMAX (Riesenhuber & Poggio 1999), cf. the oriented-filter observers of letter
-# identification (Watson & Ahumada). Transforms (turns, mirrors) are applied to the image before features.
-GABOR_LAMBDA, GABOR_POOL = 4., 1.2
+def _resample_line(l, step=.05):
+    p = np.array(l, dtype=float)
+    if len(p) == 1:
+        return p
+    seg = np.linalg.norm(np.diff(p, axis=0), axis=1)
+    sc = np.concatenate([[0], np.cumsum(seg)])
+    if sc[-1] < 1e-9:
+        return p[:1]
+    u = np.linspace(0, sc[-1], max(2, int(sc[-1] / step) + 1))
+    p = np.stack([np.interp(u, sc, p[:, 0]), np.interp(u, sc, p[:, 1])], 1)
+    if len(p) > 4:                                                        # light smoothing (skeleton polygons)
+        p[1:-1] = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4
+    return p
 
 
-def _gabor_kernels():
-    r = 4
-    yy, xx = np.mgrid[-r:r + 1, -r:r + 1].astype(float)
-    sig = .56 * GABOR_LAMBDA
-    out = []
-    for th in np.arange(4) * np.pi / 4:
-        u = xx * np.cos(th) + yy * np.sin(th)
-        env = np.exp(-(xx ** 2 + yy ** 2) / (2 * sig ** 2))
-        ev, od = env * np.cos(2 * np.pi * u / GABOR_LAMBDA), env * np.sin(2 * np.pi * u / GABOR_LAMBDA)
-        out.append((ev - ev.mean(), od))
+# the reader sees letters as rendered (user: squashed letters are not distinct): features are located in
+# SCREEN PIXELS of the letter's zone, on a fixed grid of GRID_PX cells with GRID_SIGMA px position tolerance,
+# lengths count in pixels; a letter squashed into a flat zone has its features in one or two rows
+GRID_PX, GRID_SIGMA = 4., 2.
+
+
+def _grid(gw, gh):
+    xs = np.arange(GRID_PX / 2, gw, GRID_PX) if gw > GRID_PX else np.array([gw / 2])
+    ys = np.arange(GRID_PX / 2, gh, GRID_PX) if gh > GRID_PX else np.array([gh / 2])
+    return np.array([(x, y) for y in ys for x in xs])
+
+
+def _splat(points, grid, weights=None):
+    if not len(points):
+        return np.zeros(len(grid))
+    P = np.array(points)
+    k = np.exp(-((P[:, None] - grid[None]) ** 2).sum(-1) / (2 * GRID_SIGMA ** 2))
+    return (k * (np.ones(len(P)) if weights is None else np.array(weights))[:, None]).sum(0)
+
+
+def struct_desc(lines, w=CW, h=CH, gw=None, gh=None):
+    """Ten located features of a letter (see above) on the pixel grid of a w x h px zone (gw x gh: a common
+    canvas for letters of different widths)."""
+    grid = _grid(gw or w, gh or h)
+    scale = np.array([w, h], dtype=float)
+    L_ = [_resample_line(l) for l in lines if len(l)]
+    ends, inter = [], []
+    line_pts = [[] for _ in range(4)]
+    line_w = [[] for _ in range(4)]
+    curve_pts = [[] for _ in range(4)]
+    curve_w = [[] for _ in range(4)]
+    for i, p in enumerate(L_):
+        others = np.concatenate([q for j, q in enumerate(L_) if j != i]) if len(L_) > 1 else np.zeros((0, 2))
+        if len(p) == 1:                                                   # a dot: a termination
+            ends.append(p[0])
+            continue
+        for k_end, idx in ((0, slice(4, None)), (-1, slice(None, -4))):
+            e = p[k_end]
+            near = np.concatenate([others, p[idx]]) if len(p) > 8 else others
+            dmin = np.sqrt(((near - e) ** 2).sum(1)).min() if len(near) else 9
+            (ends if dmin > .08 else inter).append(e)
+        if len(L_) > 1:
+            d = np.sqrt(((p[:, None] - others[None]) ** 2).sum(-1))
+            inter += [p[a_] for a_, _ in zip(*np.nonzero(d < .04))]
+        v = np.diff(p, axis=0)
+        ln = np.linalg.norm(v * scale, axis=1)                            # segment lengths in pixels
+        th = np.arctan2(v[:, 1], v[:, 0])
+        turn = np.zeros(len(th))
+        if len(th) > 1:
+            t = (np.diff(th) + np.pi) % (2 * np.pi) - np.pi
+            turn[1:] += t / 2
+            turn[:-1] += t / 2
+        for k in range(1, len(th) - 2):                                   # sharp turns are intersections (L)
+            t2 = abs((th[k + 1] - th[k - 1] + np.pi) % (2 * np.pi) - np.pi)
+            if t2 > math.radians(50):
+                inter.append(p[k + 1])
+        mid = (p[1:] + p[:-1]) / 2
+        for k in range(len(th)):
+            if abs(turn[k]) < CURVE_TURN:                                 # a line: orientation, axial
+                b_ = int(round(((th[k] % np.pi) / (np.pi / 4)))) % 4
+                line_pts[b_].append(mid[k])
+                line_w[b_].append(ln[k])
+            else:                                                         # a curve: the side it opens to
+                n = th[k] + np.sign(turn[k]) * np.pi / 2
+                b_ = int(round((n % (2 * np.pi)) / (np.pi / 2))) % 4
+                curve_pts[b_].append(mid[k])
+                curve_w[b_].append(ln[k])
+
+    def merge(pts):
+        out = []
+        for q in pts:
+            if all(np.hypot(*(q - r)) > .12 for r in out):
+                out.append(q)
+        return out
+    px = lambda pts: [np.asarray(q) * scale for q in pts]
+    parts = []
+    for b_ in range(4):
+        parts.append(FEATURE_W["lines"] * _splat(px(line_pts[b_]), grid, [l_ / 4 for l_ in line_w[b_]]))
+    for b_ in range(4):
+        parts.append(FEATURE_W["curves"] * _splat(px(curve_pts[b_]), grid, [l_ / 4 for l_ in curve_w[b_]]))
+    parts += [FEATURE_W["terminations"] * _splat(px(merge(ends)), grid),
+              FEATURE_W["intersections"] * _splat(px(merge(inter)), grid)]
+    return np.concatenate(parts).astype(np.float32)
+
+
+def line_transforms(lines):
+    """(lines, weight) as the reader compares them: as is, turned 180 deg (twice: both reading directions of
+    boustrophedon), quarter turns, mirrors at MIRROR_W (unit box)."""
+    f = lambda fn: [[fn(x, y) for x, y in l] for l in lines]
+    return [(lines, 1.), (f(lambda x, y: (1 - x, 1 - y)), 2.), (f(lambda x, y: (1 - y, x)), 1.),
+            (f(lambda x, y: (y, 1 - x)), 1.), (f(lambda x, y: (1 - x, y)), MIRROR_W), (f(lambda x, y: (x, 1 - y)), MIRROR_W)]
+
+
+def struct_conf(S_, lines, w=CW, h=CH, noise=None):
+    """(n,) confusion of letters with descriptors S_ (n, d) with one letter given by its strokes, all in a
+    w x h px zone."""
+    noise = noise or HUMAN_NOISE
+    out = np.zeros(len(S_))
+    for t, wgt in line_transforms(lines):
+        out += wgt * scipy.stats.norm.cdf(-np.sqrt(((S_ - struct_desc(t, w, h)) ** 2).sum(1)) / (2 * noise))
     return out
 
 
-GABOR_K = _gabor_kernels()
-
-
-def gabor_feat(img):
-    """Pooled complex-cell energy maps of a glyph image, flattened."""
-    p = np.pad(img.astype(float), 5)
-    maps = []
-    for ev, od in GABOR_K:
-        e = np.hypot(scipy.ndimage.convolve(p, ev, mode="constant"), scipy.ndimage.convolve(p, od, mode="constant"))
-        maps.append(scipy.ndimage.gaussian_filter(e, GABOR_POOL)[::2, ::2])
-    return np.concatenate([m.ravel() for m in maps]).astype(np.float32)
-
-
-def transforms(img):
-    """(image, weight) the reader compares against: as is, turned 180 deg (both reading directions), quarter
-    turns (resampled to the cell), mirrors at MIRROR_W."""
-    out = [(img, 1.), (img[::-1, ::-1], 2.)]
-    if img.any():
-        for k in (1, 3):
-            r = np.rot90(img, k)
-            out.append((scipy.ndimage.zoom(r, (img.shape[0] / r.shape[0], img.shape[1] / r.shape[1]), order=1)
-                        [:img.shape[0], :img.shape[1]], 1.))
-        out += [(np.ascontiguousarray(img[:, ::-1]), MIRROR_W), (np.ascontiguousarray(img[::-1, :]), MIRROR_W)]
-    return out
-
-
-def gabor_conf(F, img, noise):
-    """(C,) V1-energy confusion of every candidate (features F) with one glyph image."""
-    out = np.zeros(len(F))
-    for t, wgt in transforms(img):
-        f = gabor_feat(t)
-        out += wgt * scipy.stats.norm.cdf(-np.sqrt(((F - f) ** 2).sum(1)) / (2 * noise))
-    return out
-
-
-def latin_views(px=16):
-    """Latin lowercase (DejaVu Sans) as the same kind of binary pixel letters, in one common cell."""
+def latin_skeleton_lines(px=64, screen=16):
+    """Latin lowercase skeletons (DejaVu Sans) and each letter's size in screen px at `screen` px/em."""
     fpath = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    out = {}
-    for name, size, pen_px in (("design", px, None), ("small", round(px * SMALL), None)):
-        f = ImageFont.truetype(fpath, size * SS)
-        asc, desc = f.getmetrics()
-        imgs = []
-        for ch in "abcdefghijklmnopqrstuvwxyz":
-            wd = int(math.ceil(f.getlength(ch) / SS)) + 1
-            im = Image.new("L", (wd * SS, (asc + desc + SS - 1) // SS * SS), 0)
-            ImageDraw.Draw(im).text((0, 0), ch, fill=255, font=f)
-            a = np.asarray(im, dtype=np.float32)
-            a = a.reshape(a.shape[0] // SS, SS, a.shape[1] // SS, SS).mean((1, 3)) / 255
-            imgs.append((a > .5).astype(np.float32))
-        H = max(i.shape[0] for i in imgs)
-        W = max(i.shape[1] for i in imgs)
-        out[name] = [np.pad(i, ((0, H - i.shape[0]), (0, W - i.shape[1]))) for i in imgs]
-    out["coarse"] = [coarse(i) for i in out["design"]]
+    f = ImageFont.truetype(fpath, px)
+    asc, desc = f.getmetrics()
+    out = []
+    for ch in "abcdefghijklmnopqrstuvwxyz":
+        wd = max(8, int(math.ceil(f.getlength(ch))))
+        im = Image.new("L", (wd, asc + desc), 0)
+        ImageDraw.Draw(im).text((0, 0), ch, fill=255, font=f)
+        out.append((PL.skeleton_lines(PL.zhang_suen(np.asarray(im) > 127)), wd * screen / px, (asc + desc) * screen / px))
     return out
 
 
-def calibrate_reader(imgs):
-    """Noise at which Latin lowercase has 1% mean identification error (union bound, upright only: Latin is
-    not read turned) under this position-tolerant reader."""
-    n = len(imgs)
-    D = np.zeros((n, n))
-    for i in range(n):
-        for j in range(i + 1, n):
-            D[i, j] = D[j, i] = shift_dist(blurred(imgs[i]), blurred(imgs[j]))
-    np.fill_diagonal(D, np.inf)
-    lo, hi = 1e-4, 1e3
-    for _ in range(60):
-        mid = math.sqrt(lo * hi)
-        err = np.mean(np.minimum(1, scipy.stats.norm.cdf(-D / (2 * mid)).sum(1)))
-        lo, hi = (mid, hi) if err < .01 else (lo, mid)
-    return lo
-
-
-_lat = latin_views()
-NOISE_R = {k: calibrate_reader(v) for k, v in _lat.items()}
-_Fl = np.stack([gabor_feat(i) for i in _lat["design"]])
-_Dl = np.sqrt(((_Fl[:, None] - _Fl[None]) ** 2).sum(-1))
+MIRROR_W = float(os.environ.get("PREVIEW_MIRROR_W", .5))
+_lat_sk = latin_skeleton_lines()
+_gw, _gh = max(w_ for _, w_, _ in _lat_sk), max(h_ for _, _, h_ in _lat_sk)
+_Sl = np.stack([struct_desc(l, w_, h_, _gw, _gh) for l, w_, h_ in _lat_sk])
+_Dl = np.sqrt(((_Sl[:, None] - _Sl[None]) ** 2).sum(-1))
 np.fill_diagonal(_Dl, np.inf)
 _lo, _hi = 1e-4, 1e4
 for _ in range(60):
     _mid = math.sqrt(_lo * _hi)
     _err = np.mean(np.minimum(1, scipy.stats.norm.cdf(-_Dl / (2 * _mid)).sum(1)))
     _lo, _hi = (_mid, _hi) if _err < .01 else (_lo, _mid)
-NOISE_R["v1"] = _lo
-print("readers calibrated on Latin lowercase (1% error; pixel readers position-tolerant, V1 energy):",
-      {k: round(v, 4) for k, v in NOISE_R.items()}, flush=True)
+HUMAN_NOISE = _lo
+print(f"human feature reader calibrated on Latin lowercase (1% error): noise {HUMAN_NOISE:.4f}", flush=True)
+
+
+def distinct_lines(la, lb, w=CW, h=CH):
+    """Human-reader confusion of two letters given by their strokes, in a w x h px zone."""
+    return float(struct_conf(struct_desc(la, w, h)[None], lb, w, h)[0])
 
 
 CHARACTERISTIC = ("arc", "sweep", "hook", "circle")
@@ -407,85 +419,27 @@ def tier(names):
     return int(any(n.startswith(CHARACTERISTIC) for n in names))
 
 
-# mirror images (user: somewhat of a penalty): a letter's left-right (b/d) and top-bottom (b/p) mirrors count
-# toward pair confusion at MIRROR_W of the weight of an exact or rotated match
-MIRROR_W = float(os.environ.get("PREVIEW_MIRROR_W", .5))
-SHIFTS = [(dy, dx) for dy in range(-SHIFT, SHIFT + 1) for dx in range(-SHIFT, SHIFT + 1)]
-READERS = ("design", "small", "coarse")
-
-
-def _min_dist(Xf, Ys):
-    """(n,) smallest distance of each row of Xf (n, D) to any row of Ys (m, D): |x|^2 + |y|^2 - 2 x.y."""
-    d2 = (Xf ** 2).sum(1)[:, None] + (Ys ** 2).sum(1)[None] - 2 * Xf @ Ys.T
-    return np.sqrt(np.maximum(d2.min(1), 0))
-
-
-def quarter_turns(b):
-    """b turned 90 and 270 degrees, resampled to b's cell proportions (a shape turned sideways)."""
-    out = []
-    for k in (1, 3):
-        r = np.rot90(b, k)
-        out.append(scipy.ndimage.zoom(r, (b.shape[0] / r.shape[0], b.shape[1] / r.shape[1]), order=1)[:b.shape[0], :b.shape[1]])
-    return out
-
-
-def conf_against(A, Ar, b, br, noise):
-    """(C,) confusion of every candidate (blurred stack A, turned stack Ar) with one glyph (b, turned br),
-    position-tolerant (b shifted by up to SHIFT): upright, with either turned 180 degrees (boustrophedon),
-    and with b turned a quarter either way (user: distinct under rotations)."""
-    def shifted(x):
-        return np.stack([np.roll(np.roll(x, dy, 0), dx, 1) for dy, dx in SHIFTS]).reshape(len(SHIFTS), -1)
-    Bs, Brs = shifted(b), shifted(br)
-    Af, Arf = A.reshape(len(A), -1), Ar.reshape(len(A), -1)
-    dists = [_min_dist(Af, Bs), _min_dist(Arf, Bs), _min_dist(Af, Brs)]
-    mirrored = []
-    if b.any():
-        dists += [_min_dist(Af, shifted(q)) for q in quarter_turns(b)]
-        mirrored = [_min_dist(Af, shifted(np.ascontiguousarray(b[:, ::-1]))),
-                    _min_dist(Af, shifted(np.ascontiguousarray(b[::-1, :])))]
-    return sum(scipy.stats.norm.cdf(-d / (2 * noise)) for d in dists) \
-        + MIRROR_W * sum(scipy.stats.norm.cdf(-d / (2 * noise)) for d in mirrored)
-
-
 def greedy(cands, order, w, h, load=None, against=None):
     """Letters in order of frequency take the simplest candidate distinct from those already placed.
     The spirit's characteristic strokes are a FALLBACK (user): plain shapes first; a characteristic stroke
     only when no plain shape keeps the letter distinct from the more common letters, preferring a more
     common one-stroke letter plus one characteristic stroke (the featural pattern of Hangul ㄱ -> ㅋ).
-    Vectorised: every candidate is blurred once per reader; when a letter is placed, the confusion of ALL
-    candidates with it is computed in one matrix product and kept as a running worst, so each choice is a
-    masked look-up."""
+    Similarity is the human feature reader's; candidates' descriptors are computed once, and when a letter
+    is placed the confusion of ALL candidates with it is computed at once and kept as a running worst."""
     vs = [views(c[0], w, h) for c in cands]
     imgs = [v["design"] for v in vs]
     C = len(cands)
-    stacks = {}
-    for r in READERS:
-        A = np.stack([blurred(v[r]) for v in vs]).astype(np.float32)
-        stacks[r] = (A, np.ascontiguousarray(A[:, ::-1, ::-1]))
+    S_st = np.stack([struct_desc(c[0], w, h) for c in cands])            # human feature descriptors
 
-    F_v1 = np.stack([gabor_feat(im) for im in imgs])
-
-    def conf_with(k=None):
-        out = np.zeros(C)
-        for r in READERS:
-            A, Ar = stacks[r]
-            b, br = (A[k], Ar[k]) if k is not None else (np.zeros_like(A[0]), np.zeros_like(A[0]))
-            out = np.maximum(out, conf_against(A, Ar, b, br, NOISE_R[r]))
-        return np.maximum(out, gabor_conf(F_v1, imgs[k] if k is not None else np.zeros_like(imgs[0]), NOISE_R["v1"]))
+    def conf_with(k):
+        return struct_conf(S_st, cands[k][0], w, h)
     worst = np.zeros(C)
     per_letter = {}                     # confusion of every candidate with each placed letter (pair limits)
     for j, lines in enumerate(against or []):                             # signs already sharing the band
-        v_ = views(lines, w, h)
-        cv = np.zeros(C)
-        for r in READERS:
-            A, Ar = stacks[r]
-            b_ = blurred(v_[r]).astype(np.float32)
-            cv = np.maximum(cv, conf_against(A, Ar, b_, np.ascontiguousarray(b_[::-1, ::-1]), NOISE_R[r]))
-        cv = np.maximum(cv, gabor_conf(F_v1, v_["design"], NOISE_R["v1"]))
+        cv = struct_conf(S_st, lines, w, h)
         per_letter[f"_band{j}"] = cv
         worst = np.maximum(worst, cv)
     admissible = np.array([im.any() and v["topology_ok"] for im, v in zip(imgs, vs)])
-    admissible &= conf_with(None) <= EPS_PAIR                             # distinct from the blank
     used = np.zeros(C, dtype=bool)
     names_of = [c[2] if isinstance(c[2], list) else [c[2]] for c in cands]
     T = np.array([tier(n) for n in names_of])
@@ -493,28 +447,14 @@ def greedy(cands, order, w, h, load=None, against=None):
     chosen = {}
     # shared strokes (user): if two letters share a stroke, the other stroke of each must be distinct
     # enough on its own; a one-stroke letter inside a two-stroke one leaves the added stroke to be distinct
-    # from nothing. Single-stroke images, blurred once per reader, compared like whole letters.
+    # from nothing (a stroke always has features, so that holds unless it is degenerate)
     poly = {}
     for c, nm in zip(cands, names_of):
         for n, l in zip(nm, c[0][-len(nm):]):
             poly.setdefault(n, l)
     singles = list(poly)
     s_index = {n: i for i, n in enumerate(singles)}
-    s_views = [views([poly[n]], w, h) for n in singles]
-    s_stacks = {}
-    for r in READERS:
-        A = np.stack([blurred(v[r]) for v in s_views]).astype(np.float32)
-        s_stacks[r] = (A, np.ascontiguousarray(A[:, ::-1, ::-1]))
-
-    def single_conf(j=None):
-        """(S,) confusion of every single stroke with stroke j (None = the blank)."""
-        out = np.zeros(len(singles))
-        for r in READERS:
-            A, Ar = s_stacks[r]
-            b, br = (A[j], Ar[j]) if j is not None else (np.zeros_like(A[0]), np.zeros_like(A[0]))
-            out = np.maximum(out, conf_against(A, Ar, b, br, NOISE_R[r]))
-        return out
-    blank_single = single_conf(None)
+    S_single = np.stack([struct_desc([poly[n]], w, h) for n in singles])
     sets = [set(n) for n in names_of]
 
     def shared_stroke_conf(k):
@@ -527,16 +467,12 @@ def greedy(cands, order, w, h, load=None, against=None):
             if not sh or c == k:
                 continue
             oc, ok_ = sets[c] - sh, Nk - sh
-            if len(oc) != 1:
-                continue                                                  # identical stroke sets: whole-letter test
-            jc = s_index[next(iter(oc))]
-            if not ok_:
-                out[c] = blank_single[jc]
-            elif len(ok_) == 1:
-                jk = s_index[next(iter(ok_))]
-                if jk not in cache:
-                    cache[jk] = single_conf(jk)
-                out[c] = cache[jk][jc]
+            if len(oc) != 1 or len(ok_) != 1:
+                continue                                                  # whole-letter test covers the rest
+            jc, jk = s_index[next(iter(oc))], s_index[next(iter(ok_))]
+            if jk not in cache:
+                cache[jk] = struct_conf(S_single, [poly[singles[jk]]], w, h)
+            out[c] = cache[jk][jc]
         return out
     for x in order:
         placed_single = {names_of[k][0] for k in chosen.values() if len(names_of[k]) == 1}
@@ -1013,18 +949,25 @@ def coda_allomorphs(cons):
             if rule == "first stroke":
                 body = [l for l in lines if l[0][1] > 0 or l[-1][1] > 0] or lines   # not the headline
                 lines = body[-1:] if len(body) > 1 else body
-            forms[x] = views(lines, CODA_W, CH)
-        clash = sum(distinct(forms[a], forms[b]) > EPS_PAIR for i, a in enumerate(forms) for b in list(forms)[i + 1:])
-        ink = sum(v["design"].sum() for v in forms.values())
+            forms[x] = lines
+        names_ = list(forms)
+        clash = sum(distinct_lines(forms[a], forms[b], CODA_W, CH) > EPS_PAIR for i, a in enumerate(names_) for b in names_[i + 1:])
+        imgs_ = {k: raster(v, CODA_W, CH) for k, v in forms.items()}
+        ink = sum(v.sum() for v in imgs_.values())
         if best is None or (clash, ink) < best[0]:
-            best = ((clash, ink), {k: v["design"] for k, v in forms.items()}, rule)
+            best = ((clash, ink), imgs_, rule)
     return best[1], f"{best[2]} ({best[0][0]} confusable pairs)"
+
+
+MIN_ONSET_ZONE = (6, 8)          # a consonant zone smaller than this (w, h px) cannot hold letters
 
 
 def build_block(g, cands):
     """A block-layout spirit: consonants at the onset zone's size, vowels as parts in the vowel zone (tall:
     transposed marks), reduced medial and coda signs in the bottom row's halves; scored like build()."""
     Z_ = block_zones(g["block"])
+    if Z_["onset"][0] < MIN_ONSET_ZONE[0] or Z_["onset"][1] < MIN_ONSET_ZONE[1]:
+        return None                                                       # degenerate block, sample skipped
     cons, _ = greedy(cands, consonants, *Z_["onset"])
     vz = Z_["vowel"]
     vmarks = transposed(marks(g)) if vz[1] > vz[0] else marks(g)

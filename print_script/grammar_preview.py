@@ -327,6 +327,9 @@ def tier(names):
     return int(any(n.startswith(CHARACTERISTIC) for n in names))
 
 
+# mirror images (user: somewhat of a penalty): a letter's left-right (b/d) and top-bottom (b/p) mirrors count
+# toward pair confusion at MIRROR_W of the weight of an exact or rotated match
+MIRROR_W = float(os.environ.get("PREVIEW_MIRROR_W", .5))
 SHIFTS = [(dy, dx) for dy in range(-SHIFT, SHIFT + 1) for dx in range(-SHIFT, SHIFT + 1)]
 READERS = ("design", "small", "coarse")
 
@@ -337,13 +340,31 @@ def _min_dist(Xf, Ys):
     return np.sqrt(np.maximum(d2.min(1), 0))
 
 
+def quarter_turns(b):
+    """b turned 90 and 270 degrees, resampled to b's cell proportions (a shape turned sideways)."""
+    out = []
+    for k in (1, 3):
+        r = np.rot90(b, k)
+        out.append(scipy.ndimage.zoom(r, (b.shape[0] / r.shape[0], b.shape[1] / r.shape[1]), order=1)[:b.shape[0], :b.shape[1]])
+    return out
+
+
 def conf_against(A, Ar, b, br, noise):
     """(C,) confusion of every candidate (blurred stack A, turned stack Ar) with one glyph (b, turned br),
-    position-tolerant (b shifted by up to SHIFT), upright and with either turned 180 degrees."""
-    Bs = np.stack([np.roll(np.roll(b, dy, 0), dx, 1) for dy, dx in SHIFTS]).reshape(len(SHIFTS), -1)
-    Brs = np.stack([np.roll(np.roll(br, dy, 0), dx, 1) for dy, dx in SHIFTS]).reshape(len(SHIFTS), -1)
+    position-tolerant (b shifted by up to SHIFT): upright, with either turned 180 degrees (boustrophedon),
+    and with b turned a quarter either way (user: distinct under rotations)."""
+    def shifted(x):
+        return np.stack([np.roll(np.roll(x, dy, 0), dx, 1) for dy, dx in SHIFTS]).reshape(len(SHIFTS), -1)
+    Bs, Brs = shifted(b), shifted(br)
     Af, Arf = A.reshape(len(A), -1), Ar.reshape(len(A), -1)
-    return sum(scipy.stats.norm.cdf(-d / (2 * noise)) for d in (_min_dist(Af, Bs), _min_dist(Arf, Bs), _min_dist(Af, Brs)))
+    dists = [_min_dist(Af, Bs), _min_dist(Arf, Bs), _min_dist(Af, Brs)]
+    mirrored = []
+    if b.any():
+        dists += [_min_dist(Af, shifted(q)) for q in quarter_turns(b)]
+        mirrored = [_min_dist(Af, shifted(np.ascontiguousarray(b[:, ::-1]))),
+                    _min_dist(Af, shifted(np.ascontiguousarray(b[::-1, :])))]
+    return sum(scipy.stats.norm.cdf(-d / (2 * noise)) for d in dists) \
+        + MIRROR_W * sum(scipy.stats.norm.cdf(-d / (2 * noise)) for d in mirrored)
 
 
 def greedy(cands, order, w, h):
